@@ -106,7 +106,7 @@ body {
 /* หน้าซ้าย: ธงราชนาวี + กระบี่ใหญ่เต็มหน้า */
 .left-art-box { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .left-flag-art { width: 78%; height: auto; border: 2px solid var(--gold-mid); border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.9); }
-.left-sword-art { width: 20%; height: 410px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.95)); }
+.left-sword-art { width: 22%; height: 420px; object-fit: contain; transform: scale(1.65); filter: drop-shadow(0 6px 10px rgba(0,0,0,.95)); }
 
 /* ป้ายเลขหน้า */
 .page-badge-num { background: linear-gradient(180deg, #ffe680 0%, #c89d28 100%); color: #051124; font-weight: 800; font-size: 0.92rem; padding: 3px 16px; border: 1.5px solid #fff3b8; clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%); box-shadow: 0 3px 8px rgba(0,0,0,.85); z-index: 6; }
@@ -123,11 +123,12 @@ body {
 /* ตราสมอกองทัพเรือด้านขวาของสมุด (ลอยเด่นไม่ดันสมุดเบี้ยว) */
 .stage-wrapper > img[src*="anchor"] {
     position: absolute;
-    right: 15px;
-    width: 240px !important;
+    right: -40px;
+    width: 520px !important;
     height: auto !important;
     margin-left: 0 !important;
     pointer-events: none;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.95));
 }
 
 /* แถบป้ายสีทองด้านล่างกึ่งกลาง */
