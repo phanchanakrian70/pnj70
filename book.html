@@ -10,18 +10,22 @@
 :root { --navy-dark:#051124; --gold-light:#ffe680; --gold-mid:#d4af37; --gold-dark:#8f6810; }
 * { box-sizing:border-box; margin:0; padding:0; }
 body {
-    font-family:'Prompt','Sarabun',sans-serif;
-    background: url('รูปเรือจักรี.png') center/cover no-repeat fixed;
-    color:#fff;
-    min-height:100vh;
-    padding:16px 15px 40px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    overflow-x:hidden;
+    font-family: 'Prompt', 'Sarabun', sans-serif;
+    background-color: #07152b;
+    background-image: url('ship-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+    padding: 16px 15px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
 }
 
-/* 1. วิดีโอธงราชนาวีเคลื่อนไหวฝั่งซ้าย (อยู่ด้านหลังสมุด) */
+/* 1. วิดีโอธงราชนาวีเคลื่อนไหวฝั่งซ้าย */
 .bg-flag-video {
     position: fixed;
     top: 0;
@@ -37,18 +41,15 @@ body {
     mask-composite: intersect;
 }
 
-.rope-frame { position:relative; z-index:10; width:100%; max-width:1150px; }
+.rope-frame { position: relative; z-index: 10; width: 100%; max-width: 1150px; }
+.top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.btn-back { background: linear-gradient(180deg, #ffe680, #d4af37); color: #051124; text-decoration: none; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 0.88rem; box-shadow: 0 3px 10px rgba(0,0,0,.7); border: 1.5px solid #fff3b8; }
 
-/* 2. ปุ่มกลับหน้าเลือกห้องมุมซ้ายบน */
-.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-.btn-back { background:linear-gradient(180deg,#ffe680,#d4af37); color:#051124; text-decoration:none; padding:6px 18px; border-radius:20px; font-weight:700; font-size:0.88rem; box-shadow:0 3px 10px rgba(0,0,0,.7); border:1.5px solid #fff3b8; }
-
-/* 3. ป้ายหัวข้อกรอบทองหรูหราด้านบน */
-.header-bar { display:flex; justify-content:center; margin-bottom:12px; }
+/* ป้ายหัวข้อกรอบทอง */
+.header-bar { display: flex; justify-content: center; margin-bottom: 12px; }
 .title-banner {
     background: linear-gradient(180deg, #1b365d 0%, #09172e 100%);
     border: 3px solid var(--gold-mid);
-    outline: 2px solid #593e05;
     box-shadow: 0 8px 25px rgba(0,0,0,.85), inset 0 0 12px rgba(212,175,55,.4);
     padding: 8px 48px;
     font-size: 1.55rem;
@@ -58,192 +59,67 @@ body {
     clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
 }
 
-/* 4. ช่องค้นหาขอบทอง */
-.search-row { display:flex; justify-content:center; margin:0 auto 18px; max-width:480px; }
-.search-input-group {
-    width:100%; display:flex; align-items:center;
-    border: 2.5px solid var(--gold-mid);
-    border-radius: 30px;
-    background: linear-gradient(180deg, #0b1930 0%, #050d1a 100%);
-    box-shadow: 0 6px 18px rgba(0,0,0,.8);
-    padding: 2px;
-}
-.search-input-group input { flex:1; border:none; background:transparent; color:#fff; padding:8px 18px; font-family:'Sarabun',sans-serif; font-size:0.95rem; outline:none; }
-.search-input-group button { background:linear-gradient(180deg,#ffe680,#d4af37); border:none; border-radius:25px; padding:7px 18px; cursor:pointer; font-size:1rem; color:#051124; font-weight:bold; }
-#bookSearchResults { position:absolute; top:108%; left:0; right:0; background:#091d3e; border:2px solid var(--gold-mid); border-radius:12px; max-height:260px; overflow-y:auto; z-index:999; box-shadow:0 10px 25px rgba(0,0,0,.9); }
+/* ช่องค้นหา */
+.search-row { display: flex; justify-content: center; margin: 0 auto 18px; max-width: 480px; }
+.search-input-group { width: 100%; display: flex; align-items: center; border: 2.5px solid var(--gold-mid); border-radius: 30px; background: linear-gradient(180deg, #0b1930 0%, #050d1a 100%); box-shadow: 0 6px 18px rgba(0,0,0,.8); padding: 2px; }
+.search-input-group input { flex: 1; border: none; background: transparent; color: #fff; padding: 8px 18px; font-family: 'Sarabun', sans-serif; font-size: 0.95rem; outline: none; }
+.search-input-group button { background: linear-gradient(180deg, #ffe680, #d4af37); border: none; border-radius: 25px; padding: 7px 18px; cursor: pointer; font-size: 1rem; color: #051124; font-weight: bold; }
+#bookSearchResults { position: absolute; top: 108%; left: 0; right: 0; background: #091d3e; border: 2px solid var(--gold-mid); border-radius: 12px; max-height: 260px; overflow-y: auto; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,.9); }
 
-/* 5. โซนเล่มสมุดเปิดหน้าคู่ + ตราสมอเรือด้านขวา */
-.stage-wrapper {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 18px;
-}
+/* เล่มสมุดเปิดหน้าคู่พร้อมขอบสันกระดาษสีขาวซ้อนชั้น */
+.stage-wrapper { position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 18px; }
 .book-container {
     display: flex;
     width: 100%;
-    max-width: 780px;
-    min-height: 450px;
+    max-width: 800px;
+    min-height: 460px;
     background: linear-gradient(135deg, #1b3458 0%, #0d1d36 50%, #152b4a 100%);
-    border: 5px solid #c99d28;
-    outline: 3px solid #4a3506;
-    border-radius: 10px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.95), inset 0 0 30px rgba(0,0,0,.8);
+    border: 4px solid #c99d28;
+    border-left: 10px solid #e2e8f0;
+    border-right: 10px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 22px 50px rgba(0,0,0,.95), inset 0 0 25px rgba(0,0,0,.85);
     position: relative;
     overflow: hidden;
 }
-/* สันกลางสมุด */
-.book-spine {
-    width: 18px;
-    background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(255,230,128,0.2) 50%, rgba(0,0,0,0.75) 100%);
-    box-shadow: 0 0 15px rgba(0,0,0,.9);
-    z-index: 5;
-}
+.book-spine { width: 16px; background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(255,230,128,0.25) 50%, rgba(0,0,0,0.75) 100%); z-index: 5; }
+.book-page { flex: 1; padding: 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid rgba(212, 175, 55, 0.5); margin: 5px; overflow: hidden; }
 
-/* หน้ากระดาษซ้าย-ขวา (พื้นหลังสีน้ำเงินเข้มลวดลายหรู) */
-.book-page {
-    flex: 1;
-    padding: 18px 20px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 1.5px solid rgba(212, 175, 55, 0.45);
-    margin: 6px;
-}
+/* หน้าซ้าย: ธงราชนาวี + กระบี่โปร่งใส */
+.left-art-box { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.left-flag-art { width: 76%; height: auto; border: 2px solid var(--gold-mid); border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.85); }
+.left-sword-art { width: 22%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.9)); }
 
-/* องค์ประกอบหน้าซ้าย: ธงราชนาวี + กระบี่วางคู่กัน */
-.left-art-box {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px;
-}
-.left-flag-art {
-    width: 74%;
-    height: auto;
-    border: 2px solid var(--gold-mid);
-    border-radius: 6px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.85);
-}
-.left-sword-art {
-    height: 360px;
-    width: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,.9));
-}
-
-/* ป้ายเลขหน้าสีทองมุมซ้ายล่าง และมุมขวาบน */
-.page-badge-num {
-    background: linear-gradient(180deg, #ffe680 0%, #c89d28 100%);
-    color: #051124;
-    font-weight: 800;
-    font-size: 0.9rem;
-    padding: 3px 16px;
-    border: 1.5px solid #fff3b8;
-    clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
-    box-shadow: 0 3px 8px rgba(0,0,0,.8);
-    z-index: 6;
-}
+/* ป้ายเลขหน้า */
+.page-badge-num { background: linear-gradient(180deg, #ffe680 0%, #c89d28 100%); color: #051124; font-weight: 800; font-size: 0.9rem; padding: 3px 16px; border: 1.5px solid #fff3b8; clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%); box-shadow: 0 3px 8px rgba(0,0,0,.8); z-index: 6; }
 .badge-bottom-left { position: absolute; bottom: 10px; left: 10px; }
-.badge-top-right { align-self: flex-end; margin-bottom: 4px; }
 
-/* องค์ประกอบหน้าขวา: กรอบรูปทอง + ข้อมูลบุคคลสีขาว-ทอง */
-.photo-frame {
-    width: 165px;
-    height: 205px;
-    margin: 2px auto 12px;
-    border: 4px solid var(--gold-mid);
-    outline: 2px solid #593e05;
-    box-shadow: 0 8px 20px rgba(0,0,0,.9);
-    background: #09172e;
-    overflow: hidden;
-}
-.photo-frame img { width:100%; height:100%; object-fit:cover; }
-.member-name {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #ffffff;
-    text-shadow: 0 2px 5px rgba(0,0,0,.95);
-    text-align: center;
-    margin-bottom: 8px;
-    line-height: 1.3;
-}
-.member-info {
-    font-family: 'Sarabun', sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: #e2e8f0;
-    text-align: center;
-}
+/* หน้าขวา: กรอบรูปทอง + ข้อมูลบุคคล */
+.photo-frame { width: 165px; height: 205px; margin: 4px auto 12px; border: 4px solid var(--gold-mid); outline: 2px solid #593e05; box-shadow: 0 8px 20px rgba(0,0,0,.9); background: #09172e; overflow: hidden; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.member-name { font-size: 1.35rem; font-weight: 800; color: #ffffff; text-shadow: 0 2px 5px rgba(0,0,0,.95); text-align: center; margin-bottom: 8px; }
+.member-info { font-family: 'Sarabun', sans-serif; font-size: 0.95rem; line-height: 1.55; color: #e2e8f0; text-align: center; }
 .member-info p { margin-bottom: 4px; }
 .quote-text { font-style: italic; color: var(--gold-light); font-weight: 700; margin-top: 4px; }
-/* ตราสมอเรือด้านขวาของสมุด */
-.right-anchor-crest {
-    width: 175px;
-    height: auto;
-    margin-left: 18px;
-    filter: drop-shadow(0 12px 25px rgba(0,0,0,.95));
-}
 
-/* 6. แถบป้ายสีทองด้านล่าง + ปุ่มลูกศร */
-.bottom-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    max-width: 780px;
-    margin: 0 auto;
-}
-.nav-arrow {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 2.5px solid #fff3b8;
-    background: linear-gradient(180deg, #ffe680 0%, #c89d28 100%);
-    color: #051124;
-    font-size: 1.25rem;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,.85);
-    transition: transform .2s;
-}
-.nav-arrow:hover:not(:disabled) { transform: scale(1.1); }
+/* แถบป้ายสีทองด้านล่าง */
+.bottom-controls { display: flex; justify-content: center; align-items: center; gap: 18px; max-width: 780px; margin: 0 auto; }
+.nav-arrow { width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #fff3b8; background: linear-gradient(180deg, #ffe680 0%, #c89d28 100%); color: #051124; font-size: 1.25rem; font-weight: 900; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,.85); }
 .nav-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
-.bottom-gold-ribbon {
-    background: linear-gradient(180deg, #fce8a6 0%, #d4af37 55%, #9c7615 100%);
-    color: #051124;
-    font-weight: 800;
-    font-size: 1.05rem;
-    padding: 8px 46px;
-    border: 2px solid #fff3b8;
-    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-    box-shadow: 0 6px 18px rgba(0,0,0,.85);
-}
+.bottom-gold-ribbon { background: linear-gradient(180deg, #fce8a6 0%, #d4af37 55%, #9c7615 100%); color: #051124; font-weight: 800; font-size: 1.05rem; padding: 8px 46px; border: 2px solid #fff3b8; clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%); box-shadow: 0 6px 18px rgba(0,0,0,.85); }
 
-@media (max-width: 1024px) {
-    .right-anchor-crest { display: none; }
-}
 @media (max-width: 750px) {
-    .book-container { flex-direction: column; }
+    .book-container { flex-direction: column; border-left-width: 4px; border-right-width: 4px; }
     .book-spine { width: 100%; height: 10px; }
-    .left-sword-art { height: 220px; }
-    .title-banner { font-size: 1.15rem; padding: 8px 24px; }
-    .bottom-gold-ribbon { font-size: 0.9rem; padding: 8px 22px; }
+    .left-sword-art { max-height: 200px; }
 }
 </style>
 </head>
 <body>
 
 <video class="bg-flag-video" autoplay loop muted playsinline>
-    <source src="วีดิโอbackgroundหลังสมุดรุ่น.mp4" type="video/mp4">
+    <source src="flag-video.mp4" type="video/mp4">
+
 </video>
 
 <div class="rope-frame">
@@ -270,7 +146,9 @@ body {
             <div class="book-page left" id="leftPage">
                 <div class="left-art-box">
                     <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="left-flag-art">
-                    <img src="รูปกระบี่.png" alt="กระบี่" class="left-sword-art">
+                  
+                    <img src="sword.png" alt="กระบี่" class="left-sword-art">
+
                 </div>
                 <span class="page-badge-num badge-bottom-left" id="leftPageNum">430</span>
             </div>
