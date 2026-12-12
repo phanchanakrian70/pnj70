@@ -354,7 +354,7 @@ firebase.auth().onAuthStateChanged(async (user) => {
         if (targetNo) {
             const foundIndex = filteredList.findIndex(m => String(m.no) === String(targetNo));
             if (foundIndex !== -1) {
-                currentSpread = Math.floor(foundIndex / 2);
+            currentSpread = foundIndex;
             }
         }
 
@@ -366,17 +366,21 @@ firebase.auth().onAuthStateChanged(async (user) => {
 });
 
 function renderBook() {
-    const leftIdx = currentSpread * 2;
-    const rightIdx = leftIdx + 1;
+    const total = filteredList.length;
+    if (currentSpread < 0) currentSpread = 0;
+    if (currentSpread >= total && total > 0) currentSpread = total - 1;
 
-    document.getElementById('leftPage').innerHTML = createPageHTML(filteredList[leftIdx], 'left');
-    document.getElementById('rightPage').innerHTML = createPageHTML(filteredList[rightIdx], 'right');
+    const member = filteredList[currentSpread];
+    document.getElementById('rightPage').innerHTML = createPageHTML(member, 'right');
 
-    const totalSpreads = Math.ceil(filteredList.length / 2) || 1;
-    document.getElementById('pageIndicator').innerText = `แผ่นที่ ${currentSpread + 1} / ${totalSpreads}`;
-    document.getElementById('prevBtn').disabled = currentSpread === 0;
-    document.getElementById('nextBtn').disabled = rightIdx >= filteredList.length - 1;
+    const leftBadge = document.getElementById('leftPageNum');
+    if (leftBadge) leftBadge.innerText = member ? member.no : '-';
+
+    document.getElementById('pageIndicator').innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
+    document.getElementById('prevBtn').disabled = (currentSpread <= 0);
+    document.getElementById('nextBtn').disabled = (currentSpread >= total - 1 || total === 0);
 }
+
 
 function createPageHTML(member, side) {
     if (!member) {
