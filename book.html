@@ -77,6 +77,19 @@ body {
     border: 1.5px solid #fff3b8;
 }
 
+.room-crest-corner {
+    position: absolute;
+    top: 1.5%;
+    right: 1.2%;
+    width: 4.5cqw;
+    height: auto;
+    z-index: 10;
+    border-radius: 10px;
+    border: 1.5px solid rgba(212, 175, 55, 0.7);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+}
+
 #pageIndicator {
     position: absolute;
     top: 2.5%;
@@ -399,6 +412,7 @@ body {
     <!-- 3. แถบนำทางและหัวข้อ -->
     <a href="directory.html" class="btn-back">⬅ กลับหน้าเลือกห้อง</a>
     <span id="pageIndicator">แผ่นที่ 1</span>
+    <img id="roomCrest" class="room-crest-corner" src="ตราห้อง4.png" alt="ตราประจำห้อง">
     <div class="title-banner-text" id="roomTitle">ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔</div>
 
     <!-- 4. ช่องค้นหา -->
@@ -453,7 +467,18 @@ const groupTitles = {
     'room4': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔'
 };
 document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่น พันจ่านักเรียน';
-
+const groupCrests = {
+    'commander': 'รูปตราผู้บังคับบัญชา.png',
+    'admin': 'นักเรียนปกครอง.png',
+    'room1': 'ตราห้อง1.png',
+    'room2': 'ตราห้อง2.png',
+    'room3': 'ตราห้อง3.png',
+    'room4': 'ตราห้อง4.png'
+};
+const roomCrestEl = document.getElementById('roomCrest');
+if (roomCrestEl) {
+    roomCrestEl.src = groupCrests[group] || 'ตราห้อง4.png';
+}
 let allMembersData = [];
 let groupMembers = [];
 let filteredList = [];
