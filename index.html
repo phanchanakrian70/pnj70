@@ -198,7 +198,7 @@ function startLockCooldown(seconds = 180) {
         btn.innerText = "ยืนยันรหัสผ่าน";
       }
       if (errorEl) {
-        errorEl.innerText = "🔓 ครบกำหนด 3 นาทีแล้ว สามารถกรอกรหัสผ่านใหม่อีกครั้งได้";
+        errorEl.innerText = "🔓 ครบกำหนด 1 นาทีแล้ว สามารถกรอกรหัสผ่านใหม่อีกครั้งได้";
         errorEl.style.display = 'block';
       }
       return;
@@ -254,7 +254,7 @@ async function initFirebaseAndLogin(pass) {
 
 if (failedAttempts >= 2) {
   sendLockAlert("member@pnj70.com", failedAttempts, "กรอกรหัสผ่านเข้าสู่ระบบผิดครบ 2 ครั้ง");
-  startLockCooldown(180);
+  startLockCooldown(60);
       return;
 }
         errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง (" + (error.code || "เชื่อมต่อไม่สำเร็จ") + ")";
