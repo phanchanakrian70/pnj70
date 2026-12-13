@@ -191,7 +191,7 @@ body {
 /* เลขหน้าบนป้ายมุมล่างซ้ายของสมุด */
 .left-badge-text {
     position: absolute;
-   left: 25.60%;
+    left: 25.60%;
     top: 83.65%;
     width: 3.18%;
     height: 3.94%;
@@ -284,6 +284,90 @@ body {
     font-weight: 600;
 }
 
+/* เอฟเฟกต์พลิกหน้าสมุด 3 มิติ (3D Page-Flip) */
+.page-flip-stage {
+    position: absolute;
+    left: 49.4%;
+    top: 29.8%;
+    width: 25.5%;
+    height: 59.2%;
+    perspective: 1800px;
+    pointer-events: none;
+    z-index: 12;
+}
+.flip-sheet {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+.flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+}
+.flip-front {
+    background: linear-gradient(90deg, #040d21 0%, #071632 14%, #091d40 60%, #06132b 100%);
+    border-right: 2px solid rgba(212, 175, 55, 0.55);
+    box-shadow: -4px 0 18px rgba(0, 0, 0, 0.55), inset 14px 0 24px rgba(0, 0, 0, 0.45);
+}
+.flip-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 55%, rgba(255,230,128,0.09) 85%, rgba(0,0,0,0.22) 100%);
+    pointer-events: none;
+}
+.flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(270deg, #040d21 0%, #081836 18%, #0a1f44 70%, #051126 100%);
+    border-left: 2px solid rgba(212, 175, 55, 0.5);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6), inset -16px 0 28px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.flip-back::before {
+    content: "";
+    width: 72%;
+    height: 82%;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 4px;
+    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+}
+.flip-inner {
+    position: absolute;
+    left: 10.82%;
+    top: 14.10%;
+    width: 81.80%;
+    height: 79.39%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: #fff;
+}
+.flip-sheet.anim-next {
+    animation: bookFlipNext 0.65s cubic-bezier(0.42, 0.08, 0.25, 1) forwards;
+}
+.flip-sheet.anim-prev {
+    animation: bookFlipPrev 0.65s cubic-bezier(0.42, 0.08, 0.25, 1) forwards;
+}
+@keyframes bookFlipNext {
+    0%   { transform: rotateY(0deg);   filter: brightness(1); }
+    45%  { transform: rotateY(-88deg); filter: brightness(0.92); }
+    100% { transform: rotateY(-180deg); filter: brightness(0.75); opacity: 0.92; }
+}
+@keyframes bookFlipPrev {
+    0%   { transform: rotateY(-180deg); filter: brightness(0.75); opacity: 0.92; }
+    55%  { transform: rotateY(-88deg);  filter: brightness(0.92); }
+    100% { transform: rotateY(0deg);    filter: brightness(1); opacity: 1; }
+}
+
 /* ปุ่มลูกศรซ้าย/ขวา วางตรงกับปุ่มสีทองของต้นฉบับ */
 .nav-arrow {
     position: absolute;
@@ -327,6 +411,7 @@ body {
     <div class="left-badge-text" id="leftPageNum">430</div>
     <div class="right-badge-top" id="rightPageNum">430</div>
     <div class="right-page-slot" id="rightPage"></div>
+    <div class="page-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
 
     <!-- 6. ปุ่มลูกศรเปลี่ยนหน้า -->
     <button class="nav-arrow" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า"></button>
@@ -446,9 +531,54 @@ function createPageHTML(member) {
     `;
 }
 
+let isFlipping = false;
+
+function triggerPageFlip(direction, fromMember, toMember, onFinish) {
+    const stage = document.getElementById('pageFlipStage');
+    if (!stage || isFlipping) {
+        onFinish();
+        return;
+    }
+    isFlipping = true;
+    const sheet = document.createElement('div');
+    sheet.className = 'flip-sheet ' + (direction > 0 ? 'anim-next' : 'anim-prev');
+    const faceMember = direction > 0 ? fromMember : toMember;
+
+    sheet.innerHTML = `
+        <div class="flip-face flip-front">
+            <div class="flip-inner">${createPageHTML(faceMember)}</div>
+        </div>
+        <div class="flip-face flip-back"></div>
+    `;
+    stage.innerHTML = '';
+    stage.appendChild(sheet);
+
+    if (direction > 0) {
+        onFinish();
+    }
+
+    setTimeout(() => {
+        if (direction < 0) {
+            onFinish();
+        }
+        stage.innerHTML = '';
+        isFlipping = false;
+    }, 660);
+}
+
 function changeSpread(step) {
-    currentSpread += step;
-    renderBook();
+    if (isFlipping) return;
+    const total = filteredList.length;
+    const nextIdx = currentSpread + step;
+    if (nextIdx < 0 || nextIdx >= total) return;
+
+    const prevMember = filteredList[currentSpread];
+    const nextMember = filteredList[nextIdx];
+    currentSpread = nextIdx;
+
+    triggerPageFlip(step, prevMember, nextMember, () => {
+        renderBook();
+    });
 }
 
 window.filterBook = function () {
@@ -525,11 +655,21 @@ window.jumpToMemberInRoom = function (targetMemberNo) {
 
     if (typeof groupMembers === "undefined" || typeof renderBook !== "function") return;
 
+    const prevMember = filteredList[currentSpread];
+    const prevIdx = currentSpread;
     filteredList = [...groupMembers];
     const foundIndex = filteredList.findIndex((m) => String(m.no) === String(targetMemberNo));
-    currentSpread = foundIndex !== -1 ? foundIndex : 0;
+    const nextIdx = foundIndex !== -1 ? foundIndex : 0;
 
-    renderBook();
+    if (nextIdx === prevIdx) {
+        renderBook();
+        return;
+    }
+    const nextMember = filteredList[nextIdx];
+    currentSpread = nextIdx;
+    triggerPageFlip(nextIdx > prevIdx ? 1 : -1, prevMember, nextMember, () => {
+        renderBook();
+    });
 };
 
 document.addEventListener("click", function (e) {
@@ -538,6 +678,12 @@ document.addEventListener("click", function (e) {
     if (groupBox && dropdown && !groupBox.contains(e.target)) {
         dropdown.style.display = "none";
     }
+});
+
+document.addEventListener("keydown", function (e) {
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") changeSpread(1);
+    if (e.key === "ArrowLeft") changeSpread(-1);
 });
 </script>
 
