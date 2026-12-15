@@ -560,14 +560,7 @@ function createPageHTML(member) {
         <div class="photo-frame">
             <img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">
         </div>
-        <div class="member-name">${member.name || ''}</div>
-        <div class="member-nick">${member.nickname ? `(${member.nickname})` : ''}</div>
-        <div class="divider-line"></div>
-        <div class="member-info">
-            <p>${member.unit || ''}</p>
-            <p>${quote1Formatted}</p>
-            <p class="quote-text">${member.quote2 ? `" ${member.quote2} "` : ''}</p>
-        </div>
+       
     `;
 }
 
