@@ -618,10 +618,12 @@ if (rightBadge) rightBadge.innerText = roomSeqNo;
 const wreathBadge = document.getElementById('wreathPageNum');
 if (wreathBadge) wreathBadge.innerText = roomSeqNo;
 
-    document.getElementById('pageIndicator').innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
-    document.getElementById('prevBtn').disabled = (currentSpread <= 0);
-    document.getElementById('nextBtn').disabled = (currentSpread >= total - 1 || total === 0);
-}
+const pageIndicatorEl = document.getElementById('pageIndicator');
+if (pageIndicatorEl) pageIndicatorEl.innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
+const prevBtnEl = document.getElementById('prevBtn');
+if (prevBtnEl) prevBtnEl.disabled = (currentSpread <= 0);
+const nextBtnEl = document.getElementById('nextBtn');
+if (nextBtnEl) nextBtnEl.disabled = (currentSpread >= total - 1 || total === 0);
 
 function createPageHTML(member) {
     if (!member) {
