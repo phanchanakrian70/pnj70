@@ -534,11 +534,22 @@ firebase.auth().onAuthStateChanged(async (user) => {
 
         const getSortKey = (noVal) => {
             const s = toArabicDigits(noVal).replace(/\D/g, '');
-            return s ? parseInt(s, 10) : 999999;
+            return s ? parseInt(s, 10) : null;
         };
+        const isStudentRoom = ['room1', 'room2', 'room3', 'room4'].includes(group);
+        const seenNos = new Set();
         groupMembers = allMembersData
-            .filter(m => m && m.group === group)
-            .sort((a, b) => getSortKey(a.no) - getSortKey(b.no));
+            .filter(m => {
+                if (!m || m.group !== group) return false;
+                const num = getSortKey(m.no);
+                if (isStudentRoom && num === null) return false;
+                if (num !== null) {
+                    if (seenNos.has(num)) return false;
+                    seenNos.add(num);
+                }
+                return true;
+            })
+            .sort((a, b) => (getSortKey(a.no) ?? 999999) - (getSortKey(b.no) ?? 999999));
         filteredList = [...groupMembers];
         currentSpread = 0;
 
