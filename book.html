@@ -607,8 +607,8 @@ function renderBook() {
     const member = filteredList[currentSpread];
     document.getElementById('rightPage').innerHTML = createPageHTML(member);
 
-   const roomSeqNo = member
-  ? ((member.roomNo && member.seqNo) ? `${member.roomNo}${member.seqNo}` : (member.displayNo || member.no || '-'))
+ const roomSeqNo = member
+  ? ((member.roomNo && member.seqNo) ? `${member.roomNo}${String(member.seqNo).padStart(2, '0')}` : (member.displayNo || member.no || '-'))
   : '-';
 
 const leftBadge = document.getElementById('leftPageNum');
