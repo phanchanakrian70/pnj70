@@ -62,26 +62,50 @@ body {
 
 /* แถบนำทางด้านบนสุด */
 .btn-back {
-            position: absolute;
-            top: 2.0%;
-            left: 1.5%;
-            z-index: 10;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 72' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23e8c252'/%3E%3Cstop offset='25%25' stop-color='%23c5942c'/%3E%3Cstop offset='55%25' stop-color='%23fae898'/%3E%3Cstop offset='85%25' stop-color='%23e2b849'/%3E%3Cstop offset='100%25' stop-color='%23c5942c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24,3 L286,3 Q288,12 296,14 L307,36 L296,58 Q288,60 286,69 L24,69 Q22,60 14,58 L3,36 L14,14 Q22,12 24,3 Z' fill='url(%23g)' stroke='%23b5841f' stroke-width='2'/%3E%3Cpath d='M27,7 L283,7 Q285,15 292,17 L302,36 L292,55 Q285,57 283,65 L27,65 Q25,57 18,55 L8,36 L18,17 Q25,15 27,7 Z' fill='none' stroke='%23fff4b8' stroke-width='1.4' opacity='0.85'/%3E%3C/svg%3E") no-repeat center center / 100% 100%;
-            color: #051124;
-            text-decoration: none;
-            padding: 0.72cqw 2.1cqw;
-            font-weight: 700;
-            font-size: 0.95cqw;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            filter: drop-shadow(0 3px 8px rgba(0,0,0,0.75));
-            transition: transform 0.15s ease, filter 0.15s ease;
-      }
-        .btn-back:hover {
-            transform: scale(1.03);
-            filter: drop-shadow(0 4px 12px rgba(255,215,100,0.65));
-        } 
+    position: absolute;
+    top: 1.6%;
+    left: 1.4%;
+    z-index: 25;
+    width: 15.5cqw;
+    height: 3.6cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #051124;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92cqw;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 72'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23fff3b0'/><stop offset='45%' stop-color='%23e8c252'/><stop offset='100%' stop-color='%23c5942c'/></linearGradient></defs><rect x='4' y='4' width='302' height='64' rx='32' fill='url(%23g)' stroke='%23fff7cc' stroke-width='3'/><rect x='10' y='10' width='290' height='52' rx='26' fill='none' stroke='%2378550b' stroke-width='1.5' stroke-dasharray='6 3'/></svg>");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85));
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.btn-back:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 12px rgba(255, 230, 128, 0.75));
+}
+.btn-gallery-room {
+    position: absolute;
+    top: 6.0%;
+    left: 1.4%;
+    z-index: 25;
+    padding: 0.42cqw 1.15cqw;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1b3668 0%, #0d1f3d 100%);
+    border: 1.5px solid #e5c158;
+    color: #ffe680;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.86cqw;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-gallery-room:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(229, 193, 88, 0.55);
+}
+
 
 .room-crest-corner {
     position: absolute;
@@ -214,7 +238,8 @@ body {
     top: 83.65%;
     width: 3.18%;
     height: 3.94%;
-    z-index: 10;
+    z-index: 25;
+    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -245,7 +270,8 @@ body {
     top: 31.75%;
     width: 2.75%;
     height: 2.25%;
-    z-index: 10;
+    z-index: 25;
+    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -253,20 +279,7 @@ body {
     font-weight: 800;
     font-size: 0.95cqw;
 }
-.wreath-badge-bottom {
-  position: absolute;
-  left: 71.35%;
-  top: 84.5%;
-  min-width: 2.75%;
-  height: 2.25%;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #051124;
-  font-weight: 800;
-  font-size: 0.95cqw;
-}
+
 .photo-frame {
     width: 10.86cqw;
     height: 13.15cqw;
@@ -316,16 +329,8 @@ body {
     color: var(--gold-light);
     font-weight: 600;
 }
-.phone-link {
-    color: #08cbf2;
-    text-decoration: none;
-    border-bottom: 1px dashed rgba(213, 173, 13, 0.55);
-    transition: opacity 0.2s ease, color 0.2s ease;
-}
-.phone-link:hover {
-    color: #ffffff;
-    opacity: 0.85;
-}
+
+
 /* เอฟเฟกต์พลิกหน้าสมุด 3 มิติ (3D Page-Flip) */
 .page-flip-stage {
     position: absolute;
@@ -424,54 +429,10 @@ body {
 .nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
 #prevBtn { left: 22.3%; }
 #nextBtn { left: 73.0%; }
-.bottom-seq-badge {
-  position: absolute;
-  bottom: 11%;
-  left: 73%;
-  transform: translateX(-50%);
-  color: #ffd84d;
-  font-weight: 700;
-  font-size: clamp(18px, 2.2vw, 32px);
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(255, 216, 77, 0.45);
-  pointer-events: none;
-  z-index: 15;
-}
-
-.left-form-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 15;
-}
-
-.left-form-overlay .form-field-row {
-  position: absolute;
-  left: 16%;
-  width: 28%;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  color: #fff3c4;
-  font-size: clamp(13px, 1.35vw, 20px);
-  font-weight: 600;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-}
-
-.left-form-overlay .field-label {
-  color: #f6c445;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.left-form-overlay .field-rank { top: 19.5%; left: 10.5%; width: 34%; }
-.left-form-overlay .field-nickname { top: 26.2%; left: 16.5%; }
-.left-form-overlay .field-batch { top: 39.8%; left: 16.5%; }
 </style>
-
 </head>
 <body>
- 
+
 <div class="stage">
     <!-- 1. วิดีโอธงราชนาวีมุมบนซ้าย -->
     <video class="bg-flag-video" autoplay loop muted playsinline>
@@ -483,7 +444,9 @@ body {
 
     <!-- 3. แถบนำทางและหัวข้อ -->
     <a href="directory.html" class="btn-back">⬅ กลับหน้าเลือกห้อง</a>
-<a id="roomGalleryBtn" href="gallery.html?group=room1" class="btn-back" style="position:absolute; top:2.2%; left:auto; right:7.6%; width:auto; max-width:none; transform:scale(0.82); transform-origin:right top; z-index:10; text-decoration:none;">📷 ภาพกิจกรรมห้องนี้</a>    <img id="roomCrest" class="room-crest-corner" src="ตราห้อง4.png" alt="ตราประจำห้อง">
+    <a id="roomGalleryBtn" href="gallery.html?group=room1" class="btn-gallery-room">📸 ภาพกิจกรรมห้องนี้</a>
+    <span id="pageIndicator">แผ่นที่ 1</span>
+    <img id="roomCrest" class="room-crest-corner" src="ตราห้อง4.png" alt="ตราประจำห้อง">
     <div class="title-banner-text" id="roomTitle">ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔</div>
 
     <!-- 4. ช่องค้นหา -->
@@ -494,13 +457,10 @@ body {
     </div>
 
     <!-- 5. เลขหน้าฝั่งซ้าย + เนื้อหาฝั่งขวาของสมุด -->
-   <div class="left-badge-text" id="leftPageNum" style="display:none;"></div>
-         <div class="left-form-overlay" id="leftFormOverlay"></div>
-
-<div class="right-badge-top" id="rightPageNum" style="display:none;"></div>
-<div class="right-page-slot" id="rightPage"></div>
-<div class="wreath-badge-bottom" id="wreathPageNum" style="display:none;"></div>
-   <div class="bottom-seq-badge" id="bottomSeqNum" style="display:none;"></div>
+    <div class="left-badge-text" id="leftPageNum">-</div>
+    <div class="right-badge-top" id="rightPageNum">-</div>
+    <div class="right-page-slot" id="rightPage"></div>
+    <div class="page-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
 
     <!-- 6. ปุ่มลูกศรเปลี่ยนหน้า -->
     <button class="nav-arrow" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า"></button>
@@ -530,8 +490,17 @@ if (!firebase.apps.length) {
 
 const urlParams = new URLSearchParams(window.location.search);
 const group = urlParams.get('group') || 'room1';
-document.getElementById('roomGalleryBtn').href = 'gallery.html?group=' + encodeURIComponent(group);
 const targetNo = urlParams.get('no');
+const roomGalleryBtn = document.getElementById('roomGalleryBtn');
+if (roomGalleryBtn) {
+    roomGalleryBtn.href = 'gallery.html?group=' + encodeURIComponent(group);
+}
+
+function toArabicDigits(val) {
+    if (val === null || val === undefined) return '';
+    const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
+    return String(val).replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+}
 
 const groupTitles = {
     'commander': 'ทำเนียบรุ่น ผู้บังคับบัญชา',
@@ -542,6 +511,7 @@ const groupTitles = {
     'room4': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔'
 };
 document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่น พันจ่านักเรียน';
+
 const groupCrests = {
     'commander': 'รูปตราผู้บังคับบัญชา.png',
     'admin': 'นักเรียนปกครอง.png',
@@ -554,6 +524,7 @@ const roomCrestEl = document.getElementById('roomCrest');
 if (roomCrestEl) {
     roomCrestEl.src = groupCrests[group] || 'ตราห้อง4.png';
 }
+
 let allMembersData = [];
 let groupMembers = [];
 let filteredList = [];
@@ -574,82 +545,19 @@ firebase.auth().onAuthStateChanged(async (user) => {
             ? rawData.filter(Boolean)
             : (rawData ? Object.values(rawData).filter(Boolean) : []);
 
-        let baseRoomPages = [];
-try {
-  const resPages = await fetch('pages-all-rooms.json');
-  if (resPages.ok) {
-    const allRoomPages = await resPages.json();
-    baseRoomPages = allRoomPages.filter(p => String(p.roomNo) === String(group) || p.roomKey === group);
-  }
-} catch (e) {
-  console.warn("ไม่พบไฟล์ pages-all-rooms.json ใช้ข้อมูลจาก Firebase ตามปกติ:", e);
-}
+        groupMembers = allMembersData.filter(m => m && m.group === group);
+        filteredList = [...groupMembers];
+        currentSpread = 0;
 
-const roomRawMembers = allMembersData.filter(m => m && String(m.group) === String(group));
-
-const toArabicNum = (val) =>
-  String(val ?? '').replace(/[๐-๙]/g, (d) => String(d.charCodeAt(0) - 0x0e50)).trim();
-
-if (baseRoomPages.length > 0) {
-  groupMembers = baseRoomPages.map(slot => {
-    const slotRoomNo = toArabicNum(slot.roomNo);
-    const slotSeqNo = toArabicNum(slot.seqNo);
-    const roomSeqCode = (slotRoomNo && slotSeqNo)
-      ? `${slotRoomNo}${slotSeqNo.padStart(2, '0')}`
-      : toArabicNum(slot.displayNo || slot.no || '');
-
-    const matched = roomRawMembers.find(m => {
-      const mDisp = toArabicNum(m.displayNo);
-      const mNo = toArabicNum(m.no);
-      const mSeq = toArabicNum(m.seqNo);
-      return (
-        (mDisp && roomSeqCode && mDisp === roomSeqCode) ||
-        (mNo && roomSeqCode && mNo === roomSeqCode) ||
-        (mSeq && slotSeqNo && mSeq === slotSeqNo) ||
-        (mNo && slotSeqNo && mNo === slotSeqNo)
-      );
-    });
-
-    return matched
-      ? {
-          ...slot,
-          ...matched,
-          roomNo: slot.roomNo,
-          seqNo: slot.seqNo,
-          displayNo: roomSeqCode,
-          no: roomSeqCode
+        if (targetNo) {
+            const foundIndex = filteredList.findIndex(m => toArabicDigits(m.no) === toArabicDigits(targetNo));
+            if (foundIndex !== -1) {
+                currentSpread = foundIndex;
+            }
         }
-      : {
-          ...slot,
-          displayNo: roomSeqCode,
-          no: roomSeqCode,
-          name: "",
-          nickname: "",
-          photo: ""
-        };
-  });
-} else {
-  groupMembers = roomRawMembers.map((m, idx) => {
-    const fallbackSeq = m.seqNo || (idx + 1);
-    const fallbackCode = m.displayNo || (group ? `${String(group).replace(/\D/g, '')}${fallbackSeq}` : m.no);
-    return { ...m, displayNo: fallbackCode, no: fallbackCode };
-  });
-}
 
-filteredList = [...groupMembers];
-currentSpread = 0;
-
-if (targetNo) {
-  const normTarget = toArabicNum(targetNo);
-  const foundIndex = filteredList.findIndex(
-    m => toArabicNum(m.no) === normTarget || toArabicNum(m.displayNo) === normTarget
-  );
-  if (foundIndex !== -1) {
-    currentSpread = foundIndex;
-  }
-}
-    renderBook();
-  } catch (err) {
+        renderBook();
+    } catch (err) {
         console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
         document.getElementById('rightPage').innerHTML = `<div style="margin:auto; color:#ff8a80; text-align:center;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ</div>`;
     }
@@ -663,75 +571,35 @@ function renderBook() {
     const member = filteredList[currentSpread];
     document.getElementById('rightPage').innerHTML = createPageHTML(member);
 
- const roomSeqNo = member
-  ? ((member.roomNo && member.seqNo) ? `${member.roomNo}${String(member.seqNo).padStart(2, '0')}` : (member.displayNo || member.no || '-'))
-  : '-';
+    const leftBadge = document.getElementById('leftPageNum');
+    if (leftBadge) leftBadge.innerText = member ? toArabicDigits(member.no) : '-';
+    const rightBadge = document.getElementById('rightPageNum');
+    if (rightBadge) rightBadge.innerText = member ? toArabicDigits(member.no) : '-';
 
-const leftBadge = document.getElementById('leftPageNum');
-if (leftBadge) leftBadge.innerText = roomSeqNo;
-
-const rightBadge = document.getElementById('rightPageNum');
-if (rightBadge) rightBadge.innerText = roomSeqNo;
-
-const wreathBadge = document.getElementById('wreathPageNum');
-if (wreathBadge) wreathBadge.innerText = roomSeqNo;
-const bottomSeqEl = document.getElementById('bottomSeqNum');
-      if (bottomSeqEl) bottomSeqEl.textContent = member ? roomSeqNo : '';
-
-      const leftOverlayEl = document.getElementById('leftFormOverlay');
-      if (leftOverlayEl) {
-        if (!member) {
-          leftOverlayEl.innerHTML = '';
-        } else {
-          const rawName = (member.name || '').trim();
-      const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
-      const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
-      const cleanFullName = rawName
-        .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|หญิง)\s*/u, '')
-        .trim();
-          const cleanNickname = (member.nickname || '').trim();
-          const cleanBatch = (member.batch || '').toString().replace(/[^\d]/g, '');
-
-          leftOverlayEl.innerHTML = `
-            <div class="form-field-row field-rank"><span class="field-label">${rankLabel}</span><span class="field-val">${cleanFullName}</span></div>
-            <div class="form-field-row field-nickname"><span class="field-val">${cleanNickname}</span></div>
-            <div class="form-field-row field-batch"><span class="field-val">${cleanBatch}</span></div>
-          `;
-        }
-      }
-const pageIndicatorEl = document.getElementById('pageIndicator');
-if (pageIndicatorEl) pageIndicatorEl.innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
-const prevBtnEl = document.getElementById('prevBtn');
-if (prevBtnEl) prevBtnEl.disabled = (currentSpread <= 0);
-const nextBtnEl = document.getElementById('nextBtn');
-if (nextBtnEl) nextBtnEl.disabled = (currentSpread >= total - 1 || total === 0);
+    document.getElementById('pageIndicator').innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
+    document.getElementById('prevBtn').disabled = (currentSpread <= 0);
+    document.getElementById('nextBtn').disabled = (currentSpread >= total - 1 || total === 0);
 }
 
 function createPageHTML(member) {
-  if (!member) {
-    return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
-  }
-const phoneIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffe680" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin: 0 3px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
+    if (!member) {
+        return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
+    }
+    const phoneIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffe680" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin: 0 3px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
+    const quote1Formatted = (member.quote1 || '').replace(/\s*\|\s*(โทร\.?\s*)?/g, ' ' + phoneIcon + ' ');
 
- const quote1Formatted = (member.quote1 || '')
-        .replace(/(0\d[\d\s-]{7,11}\d)/g, (match) => {
-            const cleanTel = match.replace(/[\s-]/g, '');
-            return `<a href="tel:${cleanTel}" class="phone-link" title="กดเพื่อโทรออก">${match}</a>`;
-        })
-        .replace(/\s*\|\s*(โทร\.?\s*)?/g, ' ' + phoneIcon + ' ');
-const rawName = (member.name || '').trim();
-const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
-const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
-const cleanFullName = rawName
-  .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.|หญิง)\s*/u, '')
-  .trim();
-const cleanNickname = (member.nickname || '').trim();
-const cleanBatch = (member.batch || '').toString().replace(/[^\d]/g, '');
     return `
         <div class="photo-frame">
             <img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">
         </div>
-       
+        <div class="member-name">${member.name || ''}</div>
+        <div class="member-nick">${member.nickname ? `(${member.nickname})` : ''}</div>
+        <div class="divider-line"></div>
+        <div class="member-info">
+            <p>${member.unit || ''}</p>
+            <p>${quote1Formatted}</p>
+            <p class="quote-text">${member.quote2 ? `" ${member.quote2} "` : ''}</p>
+        </div>
     `;
 }
 
@@ -809,8 +677,9 @@ window.filterBook = function () {
             const pureName = stripRank(m.name).toLowerCase();
             const nickname = (m.nickname || "").toLowerCase();
             const no = (m.no || "").toString().toLowerCase();
+            const noArabic = toArabicDigits(m.no).toLowerCase();
             const unit = (m.unit || "").toLowerCase();
-            return name.includes(keyword) || pureName.includes(keyword) || nickname.includes(keyword) || no.includes(keyword) || unit.includes(keyword);
+            return name.includes(keyword) || pureName.includes(keyword) || nickname.includes(keyword) || no.includes(keyword) || noArabic.includes(keyword) || unit.includes(keyword);
         })
         .sort((a, b) => {
             if (keyword) {
@@ -819,7 +688,7 @@ window.filterBook = function () {
                 if (aStarts && !bStarts) return -1;
                 if (!aStarts && bStarts) return 1;
             }
-            return (a.no || "").toString().localeCompare((b.no || "").toString(), undefined, { numeric: true });
+            return toArabicDigits(a.no).localeCompare(toArabicDigits(b.no), undefined, { numeric: true });
         });
 
     if (filtered.length === 0) {
@@ -838,7 +707,7 @@ window.filterBook = function () {
 
             html +=
                 '<div class="b-result-item" onclick="jumpToMemberInRoom(\'' + (m.no || "") + '\')">' +
-                    '<div class="b-res-no">' + (m.no || "-") + '</div>' +
+                    '<div class="b-res-no">' + (toArabicDigits(m.no) || "-") + '</div>' +
                     '<div class="b-res-info">' +
                         '<div class="b-res-name">' + (m.name || "-") + nickText + '</div>' +
                         unitText +
@@ -862,7 +731,7 @@ window.jumpToMemberInRoom = function (targetMemberNo) {
     const prevMember = filteredList[currentSpread];
     const prevIdx = currentSpread;
     filteredList = [...groupMembers];
-    const foundIndex = filteredList.findIndex((m) => String(m.no) === String(targetMemberNo));
+    const foundIndex = filteredList.findIndex((m) => toArabicDigits(m.no) === toArabicDigits(targetMemberNo));
     const nextIdx = foundIndex !== -1 ? foundIndex : 0;
 
     if (nextIdx === prevIdx) {
