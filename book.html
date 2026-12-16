@@ -253,7 +253,20 @@ body {
     font-weight: 800;
     font-size: 0.95cqw;
 }
-
+.wreath-badge-bottom {
+  position: absolute;
+  left: 71.35%;
+  top: 84.5%;
+  min-width: 2.75%;
+  height: 2.25%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #051124;
+  font-weight: 800;
+  font-size: 0.95cqw;
+}
 .photo-frame {
     width: 10.86cqw;
     height: 13.15cqw;
@@ -439,9 +452,11 @@ body {
     </div>
 
     <!-- 5. เลขหน้าฝั่งซ้าย + เนื้อหาฝั่งขวาของสมุด -->
-    <div class="left-badge-text" id="leftPageNum">430</div>
-    <div class="right-badge-top" id="rightPageNum">430</div>
-    <div class="right-page-slot" id="rightPage"></div>
+   <div class="left-badge-text" id="leftPageNum">-</div>
+<div class="right-badge-top" id="rightPageNum">-</div>
+<div class="right-page-slot" id="rightPage"></div>
+<div class="wreath-badge-bottom" id="wreathPageNum">-</div>
+```
     <div class="page-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
 
     <!-- 6. ปุ่มลูกศรเปลี่ยนหน้า -->
@@ -516,8 +531,58 @@ firebase.auth().onAuthStateChanged(async (user) => {
             ? rawData.filter(Boolean)
             : (rawData ? Object.values(rawData).filter(Boolean) : []);
 
-        groupMembers = allMembersData.filter(m => m && m.group === group);
-        filteredList = [...groupMembers];
+        let baseRoomPages = [];
+try {
+  const resPages = await fetch('pages-all-rooms.json');
+  if (resPages.ok) {
+    const allRoomPages = await resPages.json();
+    baseRoomPages = allRoomPages.filter(p => String(p.roomNo) === String(group) || p.roomKey === group);
+  }
+} catch (e) {
+  console.warn("ไม่พบไฟล์ pages-all-rooms.json ใช้ข้อมูลจาก Firebase ตามปกติ:", e);
+}
+
+const roomRawMembers = allMembersData.filter(m => m && String(m.group) === String(group));
+
+if (baseRoomPages.length > 0) {
+  groupMembers = baseRoomPages.map(slot => {
+  const roomSeqCode = (slot.roomNo && slot.seqNo)
+  ? `${slot.roomNo}${String(slot.seqNo).padStart(2, '0')}`
+  : (slot.displayNo || slot.no || '');
+
+    const matched = roomRawMembers.find(m =>
+      String(m.displayNo || '') === String(roomSeqCode) ||
+      String(m.no || '') === String(slot.seqNo) ||
+      String(m.no || '') === String(roomSeqCode)
+    );
+
+    return matched
+      ? {
+          ...slot,
+          ...matched,
+          roomNo: slot.roomNo,
+          seqNo: slot.seqNo,
+          displayNo: roomSeqCode,
+          no: roomSeqCode
+        }
+      : {
+          ...slot,
+          displayNo: roomSeqCode,
+          no: roomSeqCode,
+          name: "",
+          nickname: "",
+          photo: ""
+        };
+  });
+} else {
+  groupMembers = roomRawMembers.map((m, idx) => {
+    const fallbackSeq = m.seqNo || (idx + 1);
+    const fallbackCode = m.displayNo || (group ? `${String(group).replace(/\D/g, '')}${fallbackSeq}` : m.no);
+    return { ...m, displayNo: fallbackCode, no: fallbackCode };
+  });
+}
+
+filteredList = [...groupMembers];
         currentSpread = 0;
 
         if (targetNo) {
@@ -542,10 +607,18 @@ function renderBook() {
     const member = filteredList[currentSpread];
     document.getElementById('rightPage').innerHTML = createPageHTML(member);
 
-    const leftBadge = document.getElementById('leftPageNum');
-    if (leftBadge) leftBadge.innerText = member ? member.no : '-';
-    const rightBadge = document.getElementById('rightPageNum');
-    if (rightBadge) rightBadge.innerText = member ? member.no : '-';
+   const roomSeqNo = member
+  ? ((member.roomNo && member.seqNo) ? `${member.roomNo}${member.seqNo}` : (member.displayNo || member.no || '-'))
+  : '-';
+
+const leftBadge = document.getElementById('leftPageNum');
+if (leftBadge) leftBadge.innerText = roomSeqNo;
+
+const rightBadge = document.getElementById('rightPageNum');
+if (rightBadge) rightBadge.innerText = roomSeqNo;
+
+const wreathBadge = document.getElementById('wreathPageNum');
+if (wreathBadge) wreathBadge.innerText = roomSeqNo;
 
     document.getElementById('pageIndicator').innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
     document.getElementById('prevBtn').disabled = (currentSpread <= 0);

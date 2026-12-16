@@ -19,9 +19,8 @@ for (const cfg of roomsConfig) {
       roomLabel: cfg.roomLabel,
       seqNo: seq,
       codeNo: codeNo,
-      displayNo: String(seq),
-      hasProfile: false,
-      name: "",
+displayNo: `${cfg.roomNo}${seq}`,      
+name: "",
       nickname: "",
       photo: "",
       note: ""
