@@ -587,17 +587,28 @@ try {
 
 const roomRawMembers = allMembersData.filter(m => m && String(m.group) === String(group));
 
+const toArabicNum = (val) =>
+  String(val ?? '').replace(/[๐-๙]/g, (d) => String(d.charCodeAt(0) - 0x0e50)).trim();
+
 if (baseRoomPages.length > 0) {
   groupMembers = baseRoomPages.map(slot => {
-  const roomSeqCode = (slot.roomNo && slot.seqNo)
-  ? `${slot.roomNo}${String(slot.seqNo).padStart(2, '0')}`
-  : (slot.displayNo || slot.no || '');
+    const slotRoomNo = toArabicNum(slot.roomNo);
+    const slotSeqNo = toArabicNum(slot.seqNo);
+    const roomSeqCode = (slotRoomNo && slotSeqNo)
+      ? `${slotRoomNo}${slotSeqNo.padStart(2, '0')}`
+      : toArabicNum(slot.displayNo || slot.no || '');
 
-    const matched = roomRawMembers.find(m =>
-      String(m.displayNo || '') === String(roomSeqCode) ||
-      String(m.no || '') === String(slot.seqNo) ||
-      String(m.no || '') === String(roomSeqCode)
-    );
+    const matched = roomRawMembers.find(m => {
+      const mDisp = toArabicNum(m.displayNo);
+      const mNo = toArabicNum(m.no);
+      const mSeq = toArabicNum(m.seqNo);
+      return (
+        (mDisp && roomSeqCode && mDisp === roomSeqCode) ||
+        (mNo && roomSeqCode && mNo === roomSeqCode) ||
+        (mSeq && slotSeqNo && mSeq === slotSeqNo) ||
+        (mNo && slotSeqNo && mNo === slotSeqNo)
+      );
+    });
 
     return matched
       ? {
@@ -626,15 +637,17 @@ if (baseRoomPages.length > 0) {
 }
 
 filteredList = [...groupMembers];
-        currentSpread = 0;
+currentSpread = 0;
 
-        if (targetNo) {
-            const foundIndex = filteredList.findIndex(m => String(m.no) === String(targetNo));
-            if (foundIndex !== -1) {
-                currentSpread = foundIndex;
-            }
-        }
-
+if (targetNo) {
+  const normTarget = toArabicNum(targetNo);
+  const foundIndex = filteredList.findIndex(
+    m => toArabicNum(m.no) === normTarget || toArabicNum(m.displayNo) === normTarget
+  );
+  if (foundIndex !== -1) {
+    currentSpread = foundIndex;
+  }
+}
     renderBook();
   } catch (err) {
         console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
