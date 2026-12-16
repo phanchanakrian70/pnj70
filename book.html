@@ -532,7 +532,13 @@ firebase.auth().onAuthStateChanged(async (user) => {
             ? rawData.filter(Boolean)
             : (rawData ? Object.values(rawData).filter(Boolean) : []);
 
-        groupMembers = allMembersData.filter(m => m && m.group === group);
+        const getSortKey = (noVal) => {
+            const s = toArabicDigits(noVal).replace(/\D/g, '');
+            return s ? parseInt(s, 10) : 999999;
+        };
+        groupMembers = allMembersData
+            .filter(m => m && m.group === group)
+            .sort((a, b) => getSortKey(a.no) - getSortKey(b.no));
         filteredList = [...groupMembers];
         currentSpread = 0;
 
