@@ -590,8 +590,8 @@ filteredList = [...groupMembers];
             }
         }
 
-        renderBook();
-    } catch (err) {
+    renderBook();
+  } catch (err) {
         console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
         document.getElementById('rightPage').innerHTML = `<div style="margin:auto; color:#ff8a80; text-align:center;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ</div>`;
     }
