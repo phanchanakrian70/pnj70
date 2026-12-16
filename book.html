@@ -672,11 +672,11 @@ const bottomSeqEl = document.getElementById('bottomSeqNum');
           leftOverlayEl.innerHTML = '';
         } else {
           const rawName = (member.name || '').trim();
-          const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
-          const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
-          const cleanFullName = rawName
-            .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.|หญิง)\s*/u, '')
-            .trim();
+      const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
+      const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
+      const cleanFullName = rawName
+        .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|หญิง)\s*/u, '')
+        .trim();
           const cleanNickname = (member.nickname || '').trim();
           const cleanBatch = (member.batch || '').toString().replace(/[^\d]/g, '');
 
