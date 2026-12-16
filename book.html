@@ -536,13 +536,21 @@ firebase.auth().onAuthStateChanged(async (user) => {
             const s = toArabicDigits(noVal).replace(/\D/g, '');
             return s ? parseInt(s, 10) : null;
         };
+        const isValidRoomNo = (grp, num) => {
+            if (num === null) return false;
+            if (grp === 'room1') return num >= 101 && num <= 187;
+            if (grp === 'room2') return num >= 201 && num <= 285;
+            if (grp === 'room3') return (num >= 301 && num <= 399) || (num >= 3100 && num <= 3105);
+            if (grp === 'room4') return (num >= 401 && num <= 499) || (num >= 4100 && num <= 4110);
+            return true;
+        };
         const isStudentRoom = ['room1', 'room2', 'room3', 'room4'].includes(group);
         const seenNos = new Set();
         groupMembers = allMembersData
             .filter(m => {
                 if (!m || m.group !== group) return false;
                 const num = getSortKey(m.no);
-                if (isStudentRoom && num === null) return false;
+                if (isStudentRoom && !isValidRoomNo(group, num)) return false;
                 if (num !== null) {
                     if (seenNos.has(num)) return false;
                     seenNos.add(num);
