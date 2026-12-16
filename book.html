@@ -425,6 +425,49 @@ body {
 #prevBtn { left: 22.3%; }
 #nextBtn { left: 73.0%; }
 </style>
+.bottom-seq-badge {
+  position: absolute;
+  bottom: 11%;
+  left: 73%;
+  transform: translateX(-50%);
+  color: #ffd84d;
+  font-weight: 700;
+  font-size: clamp(18px, 2.2vw, 32px);
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(255, 216, 77, 0.45);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.left-form-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.left-form-overlay .form-field-row {
+  position: absolute;
+  left: 16%;
+  width: 28%;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #fff3c4;
+  font-size: clamp(13px, 1.35vw, 20px);
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.left-form-overlay .field-label {
+  color: #f6c445;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.left-form-overlay .field-rank { top: 19.5%; left: 10.5%; width: 34%; }
+.left-form-overlay .field-nickname { top: 26.2%; left: 16.5%; }
+.left-form-overlay .field-batch { top: 39.8%; left: 16.5%; }
 </head>
 <body>
  
@@ -453,8 +496,9 @@ body {
    <div class="left-badge-text" id="leftPageNum">-</div>
 <div class="right-badge-top" id="rightPageNum">-</div>
 <div class="right-page-slot" id="rightPage"></div>
-<div class="wreath-badge-bottom" id="wreathPageNum">-</div>
-```
+<div class="wreath-badge-bottom" id="wreathPageNum"></div>
+      <div class="bottom-seq-badge" id="bottomSeqNum"></div>
+      <div class="left-form-overlay" id="leftFormOverlay"></div>
     <div class="page-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
 
     <!-- 6. ปุ่มลูกศรเปลี่ยนหน้า -->
@@ -617,7 +661,30 @@ if (rightBadge) rightBadge.innerText = roomSeqNo;
 
 const wreathBadge = document.getElementById('wreathPageNum');
 if (wreathBadge) wreathBadge.innerText = roomSeqNo;
+const bottomSeqEl = document.getElementById('bottomSeqNum');
+      if (bottomSeqEl) bottomSeqEl.textContent = member ? roomSeqNo : '';
 
+      const leftOverlayEl = document.getElementById('leftFormOverlay');
+      if (leftOverlayEl) {
+        if (!member) {
+          leftOverlayEl.innerHTML = '';
+        } else {
+          const rawName = (member.name || '').trim();
+          const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
+          const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
+          const cleanFullName = rawName
+            .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.|หญิง)\s*/u, '')
+            .trim();
+          const cleanNickname = (member.nickname || '').trim();
+          const cleanBatch = (member.batch || '').toString().replace(/[^\d]/g, '');
+
+          leftOverlayEl.innerHTML = `
+            <div class="form-field-row field-rank"><span class="field-label">${rankLabel}</span><span class="field-val">${cleanFullName}</span></div>
+            <div class="form-field-row field-nickname"><span class="field-val">${cleanNickname}</span></div>
+            <div class="form-field-row field-batch"><span class="field-val">${cleanBatch}</span></div>
+          `;
+        }
+      }
 const pageIndicatorEl = document.getElementById('pageIndicator');
 if (pageIndicatorEl) pageIndicatorEl.innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
 const prevBtnEl = document.getElementById('prevBtn');
@@ -638,7 +705,14 @@ const phoneIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" s
             return `<a href="tel:${cleanTel}" class="phone-link" title="กดเพื่อโทรออก">${match}</a>`;
         })
         .replace(/\s*\|\s*(โทร\.?\s*)?/g, ' ' + phoneIcon + ' ');
-
+const rawName = (member.name || '').trim();
+const isFemale = /พ\.จ\.อ\.หญิง|หญิง/.test(rawName);
+const rankLabel = isFemale ? 'พ.จ.อ.หญิง' : 'พ.จ.อ.';
+const cleanFullName = rawName
+  .replace(/^(พ\.จ\.อ\.หญิง|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.|หญิง)\s*/u, '')
+  .trim();
+const cleanNickname = (member.nickname || '').trim();
+const cleanBatch = (member.batch || '').toString().replace(/[^\d]/g, '');
     return `
         <div class="photo-frame">
             <img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">
