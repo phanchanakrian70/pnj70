@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังภาพกิจกรรม - ทำเนียบรุ่น พันจ่านักเรียน รุ่น ๗๐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-bg: #040d1d;
+            --navy-panel: #08152b;
+            --navy-card: #0c1d3a;
+            --gold-main: #e6c25b;
+            --gold-bright: #ffe896;
+            --gold-border: rgba(230, 194, 91, 0.32);
+            --cream-bg: #f6e7c8;
+            --cream-border: #d9b86c;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: radial-gradient(circle at top right, #0f254a 0%, var(--navy-bg) 70%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 330px;
+            background: linear-gradient(180deg, #071429 0%, #030914 100%);
+            border-right: 1px solid var(--gold-border);
+            padding: 22px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .brand-box {
+            text-align: center;
+            padding: 8px 6px 18px;
+            border-bottom: 1px solid rgba(230,194,91,0.18);
+            margin-bottom: 8px;
+        }
+        .brand-box img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+            margin-bottom: 10px;
+        }
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+        .brand-sub {
+            font-size: 0.85rem;
+            color: var(--gold-main);
+            opacity: 0.9;
+        }
+
+        .nav-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding: 8px 12px 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 1.12rem;
+            font-weight: 700;
+            gap: 14px;
+            padding: 10px 14px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .nav-item:hover {
+            background: rgba(230, 194, 91, 0.1);
+            color: var(--gold-bright);
+        }
+        .nav-item.active {
+            background: linear-gradient(90deg, #d4a638 0%, #f3d778 50%, #b58724 100%);
+            color: #051124;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(212, 166, 56, 0.35);
+        }
+        .nav-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid rgba(230, 194, 91, 0.7);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            flex-shrink: 0;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(230,194,91,0.18);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .btn-outline-gold {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-border);
+            background: rgba(230, 194, 91, 0.08);
+            color: var(--gold-bright);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline-gold:hover {
+            background: rgba(230, 194, 91, 0.2);
+        }
+
+        /* Main Area */
+        .main {
+            flex: 1;
+            padding: 20px 26px 40px;
+            overflow-y: auto;
+            max-width: 1400px;
+        }
+
+        /* Top Bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--navy-panel);
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .topbar-left img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 224, 110, 0.65));
+        }
+        .topbar-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .date-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--gold-border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+        .admin-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--gold-border);
+            padding: 4px 14px 4px 6px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--gold-bright);
+        }
+        .admin-pill img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--gold-main);
+        }
+
+        /* Stat Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(16, 36, 72, 0.9) 0%, rgba(8, 20, 42, 0.95) 100%);
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .stat-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: 2px solid #f3d977;
+            background: radial-gradient(circle at 30% 25%, #243b6b 0%, #0b1830 70%, #060e1f 100%);
+            box-shadow: inset 0 2px 6px rgba(255, 240, 170, 0.35), inset 0 -3px 6px rgba(0, 0, 0, 0.7), 0 0 14px rgba(230, 194, 91, 0.35), 0 4px 10px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px; }
+        .stat-value { font-size: 1.85rem; font-weight: 700; color: #ffffff; line-height: 1.1; }
+        .stat-sub { font-size: 0.82rem; color: #4ade80; margin-top: 4px; }
+
+        /* Security + Upload & Add Drive Link Panel */
+        .upload-panel {
+            background: linear-gradient(180deg, #faf0d7 0%, #f1dfb4 100%);
+            border: 2px solid var(--cream-border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            color: #1e293b;
+            margin-bottom: 22px;
+        }
+        .security-banner {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 5px solid #d97706;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            color: #78350f;
+            line-height: 1.5;
+        }
+        .security-banner strong { color: #92400e; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 160px 1fr 180px;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 180px auto;
+            gap: 12px;
+            align-items: end;
+        }
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: #0f172a;
+        }
+        .btn-gold-solid {
+            background: linear-gradient(180deg, #e5b842 0%, #c08e20 100%);
+            color: #0f172a;
+            border: 1px solid #a17412;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .btn-gold-solid:hover { filter: brightness(1.06); }
+
+        .file-check-row {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #cba85a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .file-check-status {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .status-ok { color: #15803d; }
+        .status-err { color: #b91c1c; }
+
+        /* Table Panel */
+        .table-panel {
+            background: var(--navy-panel);
+            border: 1px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .table-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-group input, .filter-group select {
+            background: #0d1e3a;
+            border: 1px solid var(--gold-border);
+            color: #f1f5f9;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 11px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            font-size: 0.92rem;
+        }
+        th {
+            color: var(--gold-main);
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+        .badge-type {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .type-drive { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+        .type-photo { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+        .type-pdf   { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+        .type-video { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.4); }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--gold-border);
+            background: rgba(230, 194, 91, 0.14);
+            color: var(--gold-bright);
+            margin-right: 6px;
+        }
+        .btn-action:hover { background: rgba(230, 194, 91, 0.28); }
+        .btn-del {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+        .btn-del:hover { background: rgba(239, 68, 68, 0.32); }
+
+        @media (max-width: 980px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--gold-border); }
+            .stats-grid { grid-template-columns: 1fr; }
+            .form-grid, .form-grid-2 { grid-template-columns: 1fr; }
+            table { display: block; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand-box">
+            <img src="pnj-school-crest.png" onerror="this.src='navy-anchor-icon.png'" alt="โรงเรียนพันจ่า">
+            <div class="brand-title">โรงเรียนพันจ่า</div>
+            <div class="brand-sub">กรมยุทธศึกษาทหารเรือ</div>
+        </div>
+
+        <div class="nav-label">คลังกิจกรรม</div>
+        <a class="nav-item" data-group="all" onclick="switchGroup('all')"><img src="pnj-school-crest.png" onerror="this.src='navy-anchor-icon.png'" alt=""> รวมรุ่น พจน.๗๐</a>
+        <a class="nav-item" data-group="room1" onclick="switchGroup('room1')"><img src="ตราห้อง1.png" alt=""> ห้อง ๑</a>
+        <a class="nav-item" data-group="room2" onclick="switchGroup('room2')"><img src="ตราห้อง2.png" alt=""> ห้อง ๒</a>
+        <a class="nav-item" data-group="room3" onclick="switchGroup('room3')"><img src="ตราห้อง3.png" alt=""> ห้อง ๓</a>
+        <a class="nav-item" data-group="room4" onclick="switchGroup('room4')"><img src="ตราห้อง4.png" alt=""> ห้อง ๔</a>
+        <a class="nav-item" data-group="admin" onclick="switchGroup('admin')"><img src="นักเรียนปกครอง.png" alt=""> นักเรียนปกครอง</a>
+        <a class="nav-item" data-group="commander" onclick="switchGroup('commander')"><img src="รูปตราผู้บังคับบัญชา.png" alt=""> ผู้บังคับบัญชา</a>
+
+        <div class="sidebar-footer">
+            <a id="bookBackLink" href="book.html?group=room1" class="btn-outline-gold">📖 เปิดสมุดทำเนียบห้องนี้</a>
+            <a href="directory.html" class="btn-outline-gold">← กลับหน้าเลือกห้อง</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <img src="navy-anchor-icon.png" onerror="this.src='anchor.png'" alt="ตราทหารเรือ">
+                <div class="topbar-title" id="pageTitle">แดชบอร์ดภาพรวมกิจกรรม — รวมรุ่น พจน.๗๐</div>
+            </div>
+            <div class="topbar-right">
+                <div class="date-pill" id="thaiDatePill">📅 ...</div>
+                <div class="admin-pill">
+                    <img src="nuy_navy_badge.png" onerror="this.src='anchor.png'" alt="admin">
+                    <span>admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stat Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d1)" stroke="#fff4ba" stroke-width="0.4" d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM12 10C10.34 10 9 11.34 9 13C9 14.66 10.34 16 12 16C13.66 16 15 14.66 15 13C15 11.34 13.66 10 12 10Z"/></svg></div>
+                <div>
+                    <div class="stat-label">รายการกิจกรรมทั้งหมด</div>
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-sub" id="statGroupLabel">หมวดหมู่ปัจจุบัน</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d2)" stroke="#fff4ba" stroke-width="0.4" d="M17 10.5V7C17 6.45 16.55 6 16 6H4C3.45 6 3 6.45 3 7V17C3 17.55 3.45 18 4 18H16C16.55 18 17 17.55 17 17V13.5L21 17.5V6.5L17 10.5Z"/></svg></div>
+                <div>
+                    <div class="stat-label">โฟลเดอร์ Google Drive / วิดีโอ</div>
+                    <div class="stat-value" id="statDrive">0</div>
+                    <div class="stat-sub">พร้อมเปิดดูและดาวน์โหลด</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><svg width="38" height="38" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d3)" stroke="#fff4ba" stroke-width="0.35" d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2ZM10.94 15.54L7.4 12L8.81 10.59L10.93 12.71L15.17 8.47L16.58 9.88L10.94 15.54Z"/></svg></div>
+                <div>
+                    <div class="stat-label">อัปเดตล่าสุด</div>
+                    <div class="stat-value" style="font-size:1.25rem;" id="statLatest">-</div>
+                    <div class="stat-sub">ซิงค์ข้อมูลผ่าน Firebase</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Activity & Security Validation Panel -->
+        <section class="upload-panel">
+            <div class="security-banner">
+                <strong>🛡️ คำแนะนำและข้อกำหนดความปลอดภัย (มาตรฐานสากล):</strong><br>
+                • <strong>รองรับเฉพาะไฟล์มาตรฐาน:</strong> รูปภาพ (<code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>), เอกสาร (<code>.pdf</code>) และวิดีโอ (<code>.mp4</code>, <code>.mov</code>) เท่านั้น<br>
+                • <strong>มาตรการความปลอดภัย:</strong> ระบบไม่อนุญาตไฟล์สคริปต์หรือโปรแกรมอันตรายทุกชนิด (<code>.php</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code>, <code>.exe</code>) และตรวจสอบลิงก์เฉพาะ <code>https://drive.google.com/</code> เท่านั้น<br>
+                • <strong>คำแนะนำสำหรับภาพจำนวนมาก:</strong> ให้อัปโหลดภาพลง Google Drive (ตั้งค่าแชร์เป็น <em>ทุกคนที่มีลิงก์ดูได้</em>) แล้วนำลิงก์มาเพิ่มในระบบด้านล่างนี้
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>วันที่กิจกรรม</label>
+                    <input type="date" id="actDate">
+                </div>
+                <div class="field">
+                    <label>ชื่อกิจกรรม / รายละเอียด</label>
+                    <input type="text" id="actTitle" placeholder="เช่น ฝึกภาคสนาม / กิจกรรมรวมรุ่น พจน.70">
+                </div>
+                <div class="field">
+                    <label>ประเภทสื่อ</label>
+                    <select id="actType">
+                        <option value="drive">Google Drive (รวมภาพ/วิดีโอ)</option>
+                        <option value="photo">รูปภาพ (.jpg / .png)</option>
+                        <option value="pdf">เอกสาร (.pdf)</option>
+                        <option value="video">วิดีโอ (.mp4 / .mov)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label>ลิงก์ Google Drive (ต้องขึ้นต้นด้วย https://drive.google.com/...)</label>
+                    <input type="url" id="actUrl" placeholder="https://drive.google.com/drive/folders/...">
+                </div>
+                <div class="field">
+                    <label>ผู้บันทึก / ช่างภาพ</label>
+                    <input type="text" id="actAuthor" value="admin" placeholder="ชื่อผู้ลงข้อมูล">
+                </div>
+                <button type="button" class="btn-gold-solid" onclick="saveActivity()">+ บันทึกกิจกรรม</button>
+            </div>
+
+            <div class="file-check-row">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <input type="file" id="safeFileInput" accept=".jpg,.jpeg,.png,.pdf,.mp4,.mov" style="display:none;" onchange="validateSelectedFile(this)">
+                    <button type="button" class="btn-gold-solid" style="background:#ffffff;" onclick="document.getElementById('safeFileInput').click()">📁 เลือกไฟล์จากเครื่องโดยตรง (.jpg / .png / .pdf)</button>
+                    <span id="fileCheckStatus" class="file-check-status"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Table -->
+        <section class="table-panel">
+            <div class="table-header">
+                <div class="table-title">ประวัติและรายการกิจกรรมล่าสุด</div>
+                <div class="filter-group">
+                    <input type="text" id="searchAct" placeholder="🔍 ค้นหาชื่อกิจกรรม / ผู้บันทึก..." oninput="renderTable()">
+                    <select id="filterType" onchange="renderTable()">
+                        <option value="all">ทุกประเภท</option>
+                        <option value="drive">Google Drive</option>
+                        <option value="photo">รูปภาพ</option>
+                        <option value="pdf">เอกสาร PDF</option>
+                        <option value="video">วิดีโอ</option>
+                    </select>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:130px;">วันที่</th>
+                        <th>กิจกรรม</th>
+                        <th style="width:150px;">ประเภท</th>
+                        <th style="width:140px;">ผู้บันทึก</th>
+                        <th style="width:190px;">จัดการ / ดาวน์โหลด</th>
+                    </tr>
+                </thead>
+                <tbody id="activityTableBody">
+                    <tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:24px;">กำลังโหลดข้อมูล...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfeH0wRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+            authDomain: "pnj70-ceb3c.firebaseapp.com",
+            databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "pnj70-ceb3c",
+            storageBucket: "pnj70-ceb3c.firebasestorage.app",
+            messagingSenderId: "68600044676",
+            appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+            measurementId: "G-64TJ55CZP9"
+        };
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const groupTitles = {
+            all: 'รวมรุ่น พจน.๗๐',
+            room1: 'ห้อง ๑',
+            room2: 'ห้อง ๒',
+            room3: 'ห้อง ๓',
+            room4: 'ห้อง ๔',
+            admin: 'นักเรียนปกครอง',
+            commander: 'ผู้บังคับบัญชา'
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let currentGroup = groupTitles[urlParams.get('group')] ? urlParams.get('group') : 'all';
+        let activityList = [];
+        let pendingFileData = null;
+        let pendingFileType = null;
+
+        // Set today's date in input & Thai header pill
+        const now = new Date();
+        document.getElementById('actDate').value = now.toISOString().split('T')[0];
+        document.getElementById('thaiDatePill').innerText = '📅 ' + now.toLocaleDateString('th-TH', {
+            weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+        });
+
+        function updateHeaderAndNav() {
+            document.getElementById('pageTitle').innerText = 'แดชบอร์ดภาพรวมกิจกรรม — ' + (groupTitles[currentGroup] || 'รวมรุ่น พจน.๗๐');
+            document.getElementById('statGroupLabel').innerText = groupTitles[currentGroup] || '';
+            const bookBtn = document.getElementById('bookBackLink');
+            if (currentGroup === 'all') {
+                bookBtn.style.display = 'none';
+            } else {
+                bookBtn.style.display = 'flex';
+                bookBtn.href = 'book.html?group=' + encodeURIComponent(currentGroup);
+            }
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.toggle('active', el.dataset.group === currentGroup);
+            });
+        }
+
+        function switchGroup(groupKey) {
+            currentGroup = groupKey;
+            const newUrl = window.location.pathname + '?group=' + encodeURIComponent(groupKey);
+            window.history.replaceState({}, '', newUrl);
+            updateHeaderAndNav();
+            loadActivities();
+        }
+
+        // Strict file extension & MIME check + direct safe encoding for JPG/PNG/PDF
+        function validateSelectedFile(input) {
+            const statusEl = document.getElementById('fileCheckStatus');
+            const file = input.files[0];
+            pendingFileData = null;
+            pendingFileType = null;
+            if (!file) { statusEl.innerText = ''; return; }
+
+            const allowedExts = ['jpg', 'jpeg', 'png', 'pdf'];
+            const allowedMimes = ['image/jpeg', 'image/png', 'application/pdf'];
+            const ext = file.name.split('.').pop().toLowerCase();
+
+            if (!allowedExts.includes(ext) || (file.type && !allowedMimes.includes(file.type))) {
+                statusEl.className = 'file-check-status status-err';
+                statusEl.innerText = `❌ ไม่อนุญาตไฟล์ ".${ext}" หรือไฟล์วิดีโอขนาดใหญ่ (อัปโหลดตรงรองรับเฉพาะ .jpg, .png, .pdf ส่วนวิดีโอให้ใช้ลิงก์ Google Drive)`;
+                input.value = '';
+                return;
+            }
+
+            if (ext === 'pdf') {
+                if (file.size > 2 * 1024 * 1024) {
+                    statusEl.className = 'file-check-status status-err';
+                    statusEl.innerText = '❌ ไฟล์ PDF ใหญ่เกิน 2 MB (กรุณาอัปโหลดลง Google Drive แล้ววางลิงก์แทน)';
+                    input.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = e => {
+                    pendingFileData = e.target.result;
+                    pendingFileType = 'pdf';
+                    document.getElementById('actType').value = 'pdf';
+                    statusEl.className = 'file-check-status status-ok';
+                    statusEl.innerText = `✅ พร้อมบันทึกไฟล์ "${file.name}" (กรอกชื่อกิจกรรมแล้วกด + บันทึกกิจกรรม ได้เลย)`;
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+
+            // Re-encode JPG/PNG via canvas (strips EXIF/payloads & keeps size compact)
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 1280;
+                    const scale = img.width > maxW ? maxW / img.width : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    pendingFileData = canvas.toDataURL('image/jpeg', 0.82);
+                    pendingFileType = 'photo';
+                    document.getElementById('actType').value = 'photo';
+                    statusEl.className = 'file-check-status status-ok';
+                    statusEl.innerText = `✅ พร้อมบันทึกรูป "${file.name}" (กรอกชื่อกิจกรรมแล้วกด + บันทึกกิจกรรม ได้เลย ไม่ต้องวางลิงก์)`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Validate strictly Google Drive HTTPS URLs
+        function isValidDriveUrl(url) {
+            try {
+                const parsed = new URL(url.trim());
+                return parsed.protocol === 'https:' && parsed.hostname === 'drive.google.com';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function loadActivities() {
+            const ref = firebase.database().ref('activities/' + currentGroup);
+            ref.off();
+            ref.on('value', snapshot => {
+                const val = snapshot.val() || {};
+                activityList = Object.keys(val).map(key => ({ id: key, ...val[key] }));
+                activityList.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+                updateStats();
+                renderTable();
+            }, err => {
+                console.error(err);
+                document.getElementById('activityTableBody').innerHTML =
+                    '<tr><td colspan="5" style="text-align:center; color:#fca5a5; padding:24px;">ไม่สามารถโหลดข้อมูลได้ (โปรดตรวจสอบ Firebase Rules สำหรับ /activities)</td></tr>';
+            });
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').innerText = activityList.length.toLocaleString();
+            const driveCount = activityList.filter(x => x.type === 'drive' || x.type === 'video').length;
+            document.getElementById('statDrive').innerText = driveCount.toLocaleString();
+            document.getElementById('statLatest').innerText = activityList.length > 0 ? formatThaiDate(activityList[0].date) : 'ยังไม่มีข้อมูล';
+        }
+
+        function formatThaiDate(isoDate) {
+            if (!isoDate) return '-';
+            const d = new Date(isoDate + 'T00:00:00');
+            if (isNaN(d)) return isoDate;
+            return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+        }
+
+        function renderTable() {
+            const q = (document.getElementById('searchAct').value || '').trim().toLowerCase();
+            const fType = document.getElementById('filterType').value;
+            const tbody = document.getElementById('activityTableBody');
+
+            const filtered = activityList.filter(item => {
+                const matchType = fType === 'all' || item.type === fType;
+                const matchText = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
+                return matchType && matchText;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:24px;">ยังไม่มีรายการกิจกรรมในหมวดหมู่นี้</td></tr>';
+                return;
+            }
+
+            const typeMap = {
+                drive: { label: 'Google Drive', cls: 'type-drive' },
+                photo: { label: 'รูปภาพ', cls: 'type-photo' },
+                pdf:   { label: 'เอกสาร PDF', cls: 'type-pdf' },
+                video: { label: 'วิดีโอ', cls: 'type-video' }
+            };
+
+            tbody.innerHTML = filtered.map(item => {
+                const t = typeMap[item.type] || typeMap.drive;
+                const hasFile = item.fileData && (item.fileData.startsWith('data:image/') || item.fileData.startsWith('data:application/pdf'));
+                const safeUrl = isValidDriveUrl(item.url) ? encodeURI(item.url.trim()) : '#';
+                const viewBtn = hasFile
+                    ? `<button type="button" class="btn-action" onclick="openStoredFile('${escapeHtml(item.id)}')">👁️ เปิดดูรูป/ไฟล์</button>`
+                    : `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-action">👁️ เปิดดู / โหลด</a>`;
+                return `
+                    <tr>
+                        <td>📅 ${escapeHtml(formatThaiDate(item.date))}</td>
+                        <td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)}</td>
+                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
+                        <td>${escapeHtml(item.author || 'admin')}</td>
+                        <td>
+                            ${viewBtn}
+                            <button type="button" class="btn-action btn-del" onclick="deleteActivity('${escapeHtml(item.id)}')">ลบ</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openStoredFile(id) {
+            const item = activityList.find(x => x.id === id);
+            if (!item || !item.fileData) return;
+            const win = window.open('', '_blank');
+            if (!win) {
+                alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดดูไฟล์ครับ');
+                return;
+            }
+            win.document.title = item.title || 'ไฟล์กิจกรรม';
+            win.document.body.style.margin = '0';
+            if (item.fileData.startsWith('data:image/')) {
+                win.document.body.style.background = '#040d1d';
+                win.document.body.style.display = 'flex';
+                win.document.body.style.alignItems = 'center';
+                win.document.body.style.justifyContent = 'center';
+                win.document.body.style.minHeight = '100vh';
+                const img = win.document.createElement('img');
+                img.src = item.fileData;
+                img.style.maxWidth = '95vw';
+                img.style.maxHeight = '95vh';
+                img.style.borderRadius = '10px';
+                img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.8)';
+                win.document.body.appendChild(img);
+            } else if (item.fileData.startsWith('data:application/pdf')) {
+                const frame = win.document.createElement('iframe');
+                frame.src = item.fileData;
+                frame.style.width = '100vw';
+                frame.style.height = '100vh';
+                frame.style.border = 'none';
+                win.document.body.appendChild(frame);
+            }
+        }
+
+        function saveActivity() {
+            const date = document.getElementById('actDate').value;
+            const title = document.getElementById('actTitle').value.trim();
+            const type = pendingFileType || document.getElementById('actType').value;
+            const url = document.getElementById('actUrl').value.trim();
+            const author = document.getElementById('actAuthor').value.trim() || 'admin';
+
+            if (!date || !title) {
+                alert('กรุณากรอกวันที่และชื่อกิจกรรมให้ครบครับ');
+                return;
+            }
+            if (!pendingFileData && !isValidDriveUrl(url)) {
+                alert('กรุณาเลือกไฟล์รูป/PDF จากเครื่อง หรือวางลิงก์ Google Drive ที่ถูกต้อง (https://drive.google.com/...) อย่างใดอย่างหนึ่งครับ');
+                return;
+            }
+
+            const payload = {
+                date,
+                title,
+                type,
+                url: pendingFileData ? '' : url,
+                fileData: pendingFileData || '',
+                author,
+                createdAt: Date.now()
+            };
+
+            firebase.database().ref('activities/' + currentGroup).push(payload).then(() => {
+                document.getElementById('actTitle').value = '';
+                document.getElementById('actUrl').value = '';
+                document.getElementById('safeFileInput').value = '';
+                document.getElementById('fileCheckStatus').innerText = '';
+                pendingFileData = null;
+                pendingFileType = null;
+                alert('บันทึกกิจกรรมเรียบร้อยแล้วครับ!');
+            }).catch(err => {
+                alert('บันทึกไม่สำเร็จ: ' + err.message);
+            });
+        }
+
+        function deleteActivity(id) {
+            if (!confirm('ต้องการลบรายการกิจกรรมนี้ใช่หรือไม่?')) return;
+            firebase.database().ref('activities/' + currentGroup + '/' + id).remove()
+                .catch(err => alert('ลบไม่สำเร็จ: ' + err.message));
+        }
+
+        updateHeaderAndNav();
+        loadActivities();
+
+        firebase.auth().onAuthStateChanged(user => {
+            const adminLabel = document.querySelector('.admin-pill span');
+            if (user) {
+                if (adminLabel) adminLabel.innerText = 'admin';
+            } else {
+                if (adminLabel) adminLabel.innerText = 'ผู้เยี่ยมชม';
+            }
+        });
+    </script>
+</body>
+</html>
