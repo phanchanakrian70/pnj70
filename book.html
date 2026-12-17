@@ -714,7 +714,8 @@ window.filterBook = function () {
         return;
     }
 
-    const keyword = input.value.trim().toLowerCase();
+    const rawKeyword = input.value.trim().toLowerCase();
+    const keyword = toArabicDigits(rawKeyword);
     const stripRank = (fullName) => {
         return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
     };
@@ -722,18 +723,21 @@ window.filterBook = function () {
     const filtered = currentRoomData
         .filter((m) => {
             if (!keyword) return true;
-            const name = (m.name || "").toLowerCase();
-            const pureName = stripRank(m.name).toLowerCase();
-            const nickname = (m.nickname || "").toLowerCase();
-            const no = (m.no || "").toString().toLowerCase();
+            const name = toArabicDigits(m.name || "").toLowerCase();
+            const pureName = toArabicDigits(stripRank(m.name)).toLowerCase();
+            const nickname = toArabicDigits(m.nickname || "").toLowerCase();
             const noArabic = toArabicDigits(m.no).toLowerCase();
-            const unit = (m.unit || "").toLowerCase();
-            return name.includes(keyword) || pureName.includes(keyword) || nickname.includes(keyword) || no.includes(keyword) || noArabic.includes(keyword) || unit.includes(keyword);
+            const unit = toArabicDigits(m.unit || "").toLowerCase();
+            return name.includes(keyword) || pureName.includes(keyword) || nickname.includes(keyword) || noArabic.includes(keyword) || unit.includes(keyword);
         })
         .sort((a, b) => {
             if (keyword) {
-                const aStarts = stripRank(a.name).toLowerCase().startsWith(keyword) || (a.nickname || "").toLowerCase().startsWith(keyword) || (a.no || "").toString().startsWith(keyword);
-                const bStarts = stripRank(b.name).toLowerCase().startsWith(keyword) || (b.nickname || "").toLowerCase().startsWith(keyword) || (b.no || "").toString().startsWith(keyword);
+                const aNo = toArabicDigits(a.no).toLowerCase();
+                const bNo = toArabicDigits(b.no).toLowerCase();
+                if (aNo === keyword && bNo !== keyword) return -1;
+                if (aNo !== keyword && bNo === keyword) return 1;
+                const aStarts = aNo.startsWith(keyword) || toArabicDigits(stripRank(a.name)).toLowerCase().startsWith(keyword) || toArabicDigits(a.nickname || "").toLowerCase().startsWith(keyword);
+                const bStarts = bNo.startsWith(keyword) || toArabicDigits(stripRank(b.name)).toLowerCase().startsWith(keyword) || toArabicDigits(b.nickname || "").toLowerCase().startsWith(keyword);
                 if (aStarts && !bStarts) return -1;
                 if (!aStarts && bStarts) return 1;
             }
@@ -753,7 +757,8 @@ window.filterBook = function () {
 
         filtered.forEach((m) => {
             const nickText = m.nickname ? '<span class="b-res-nick">(' + m.nickname + ')</span>' : '';
-            const unitText = m.unit ? '<div class="b-res-unit">' + m.unit + '</div>' : '';
+            const rawUnit = group === 'commander' ? (m.unit || '').replace('ครูปกครองประจำห้อง', 'ครูประจำชั้นห้อง') : (m.unit || '');
+            const unitText = rawUnit ? '<div class="b-res-unit">' + toArabicDigits(rawUnit) + '</div>' : '';
             const idx = currentRoomData.findIndex((item) => String(item.no) === String(m.no));
             const pageNum = idx + 1;
 
