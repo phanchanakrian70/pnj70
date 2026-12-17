@@ -10,14 +10,177 @@
 html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; background:#06101e; color:#fff; overflow:hidden; display:flex; justify-content:center; align-items:center; }
 .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(3,8,16,.93); display:flex; justify-content:center; align-items:center; z-index:99999; padding:16px; }
 
-/* ป๊อปอัปต้อนรับ */
-.popup-box { position:relative; width:100%; max-width:420px; background:linear-gradient(180deg,#102542 0%,#071324 100%); border:3px solid #d4af37; border-radius:16px; padding:18px; text-align:center; box-shadow:0 10px 35px rgba(0,0,0,.9),0 0 20px rgba(212,175,55,.4); }
-.popup-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(212,175,55,.4); padding-bottom:10px; margin-bottom:12px; }
-.popup-title { font-size:1.15rem; font-weight:800; color:#ffe680; flex:1; text-align:center; padding-left:34px; }
-.btn-close-x { width:36px; height:36px; background:linear-gradient(180deg,#e63939 0%,#8a1111 100%); color:#fff; border:2px solid #ffe680; border-radius:50%; font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.8); transition:transform .2s; }
-.btn-close-x:hover { transform:scale(1.1); }
-.popup-img { width:100%; max-height:55vh; object-fit:contain; border-radius:8px; border:1px solid rgba(212,175,55,.4); background:#050d1a; display:block; margin:0 auto; }
-.btn-popup-enter { margin-top:14px; background:linear-gradient(180deg,#25528f 0%,#0c1f3a 100%); color:#fff; border:2.5px solid #ffe680; border-radius:50px; padding:10px 48px; font-family:'Sarabun',sans-serif; font-size:1.2rem; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.8); }
+/* ================= ป๊อปอัปต้อนรับแบบสไลด์โชว์ 3 ภาพ (เลื่อนอัตโนมัติทุก 3 วินาที + ปุ่มซ้าย/ขวา + กากบาทปิด) ================= */
+.popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    background: linear-gradient(180deg, #102542 0%, #071324 100%);
+    border: 3px solid #d4af37;
+    border-radius: 18px;
+    padding: 16px 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .95), 0 0 28px rgba(212, 175, 55, .45);
+    animation: popupCardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes popupCardIn {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.popup-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, .4);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+.popup-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffe680;
+    flex: 1;
+    text-align: center;
+    padding-left: 36px;
+    line-height: 1.35;
+}
+.btn-close-x {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+    color: #fff;
+    border: 2px solid #ffe680;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn-close-x:hover {
+    transform: scale(1.12) rotate(90deg);
+    box-shadow: 0 0 14px rgba(255, 230, 128, 0.85);
+}
+
+/* กรอบแสดงภาพสไลด์โชว์ + ลูกศรซ้าย (<) / ขวา (>) */
+.popup-carousel {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    border: 1.5px solid rgba(212, 175, 55, .55);
+    background: #040b16;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.popup-slide {
+    display: none;
+    width: 100%;
+    animation: slideFadeSmooth 0.45s ease;
+}
+.popup-slide.active {
+    display: block;
+}
+@keyframes slideFadeSmooth {
+    from { opacity: 0.25; transform: scale(1.015); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.popup-slide img {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: #040b16;
+}
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(16, 37, 66, 0.88) 0%, rgba(6, 16, 34, 0.94) 100%);
+    color: #ffe680;
+    border: 2px solid #d4af37;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    user-select: none;
+}
+.carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.12);
+    background: linear-gradient(180deg, #25528f 0%, #0d2240 100%);
+    box-shadow: 0 0 18px rgba(255, 224, 102, 0.85);
+}
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+.carousel-arrow.prev { left: 12px; }
+.carousel-arrow.next { right: 12px; }
+
+/* จุดบอกลำดับภาพ (1 / 2 / 3) */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.carousel-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 1.5px solid #d4af37;
+    background: rgba(212, 175, 55, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+.carousel-dot.active {
+    width: 28px;
+    background: linear-gradient(90deg, #ffe680, #d4af37);
+    box-shadow: 0 0 10px rgba(255, 224, 102, 0.85);
+}
+.btn-popup-enter {
+    margin-top: 12px;
+    background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+    color: #ffe680;
+    border: 2.5px solid #ffe680;
+    border-radius: 50px;
+    padding: 10px 48px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .8);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-popup-enter:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 6px 18px rgba(255, 224, 102, 0.55);
+}
+@media (max-width: 600px) {
+    .popup-box { padding: 12px 12px 14px; }
+    .popup-title { font-size: 0.98rem; padding-left: 28px; }
+    .carousel-arrow { width: 36px; height: 36px; font-size: 1.2rem; }
+    .carousel-arrow.prev { left: 6px; }
+    .carousel-arrow.next { right: 6px; }
+    .btn-popup-enter { padding: 8px 36px; font-size: 1.05rem; }
+}
 
 /* กล่องกรอกรหัสผ่านสไตล์เกราะเหล็กดุดัน */
 .tactical-frame { position:relative; width:100%; max-width:450px; background:linear-gradient(145deg,#7c8792 0%,#3a424a 45%,#1c2228 100%); padding:11px; clip-path:polygon(24px 0%,calc(100% - 24px) 0%,100% 24px,100% 34%,calc(100% - 6px) 38%,calc(100% - 6px) 62%,100% 66%,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0% calc(100% - 24px),0% 66%,6px 62%,6px 38%,0% 34%,0% 24px); filter:drop-shadow(0 22px 45px rgba(0,0,0,.95)); }
@@ -248,16 +411,40 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 </style>
 </head>
 <body>
-<div id="welcomePopup" class="modal-overlay">
+<!-- ป๊อปอัปต้อนรับแบบสไลด์โชว์ 3 ภาพ (เลื่อนอัตโนมัติทุก 3 วินาที + ปุ่ม < > + กากบาทปิด) -->
+<div id="welcomePopup" class="modal-overlay" onclick="if(event.target===this) closeWelcome()">
     <div class="popup-box">
         <div class="popup-top">
-            <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
-            <button type="button" class="btn-close-x" onclick="closeWelcome()">✕</button>
+            <div id="welcomeSlideTitle" class="popup-title">พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน</div>
+            <button type="button" class="btn-close-x" title="ปิดหน้าต่าง" onclick="closeWelcome()">✕</button>
         </div>
-        <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
+
+        <div class="popup-carousel">
+            <button type="button" class="carousel-arrow prev" title="ภาพก่อนหน้า" aria-label="ภาพก่อนหน้า" onclick="changeWelcomeSlide(-1)">&#10094;</button>
+
+            <div class="popup-slide active" data-title="พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน">
+                <img src="S__6119432.jpg" alt="พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน">
+            </div>
+            <div class="popup-slide" data-title="ผู้บังคับบัญชาและพันจ่านักเรียน หลักสูตรพันจ่านักเรียน ประจำปีงบประมาณ ๒๕๗๐ (พื้นที่สัตหีบ)">
+                <img src="popup-banner-sattahip.jpg" alt="ผู้บังคับบัญชาและพันจ่านักเรียน พื้นที่สัตหีบ">
+            </div>
+            <div class="popup-slide" data-title="โครงการศึกษาดูงานนอกสถานที่ ณ เรือนหมอพลอย ประจำปีงบประมาณ ๒๕๗๐">
+                <img src="S__6119433.jpg" alt="ศึกษาดูงานและเยี่ยมชม ณ เรือนหมอพลอย">
+            </div>
+
+            <button type="button" class="carousel-arrow next" title="ภาพถัดไป" aria-label="ภาพถัดไป" onclick="changeWelcomeSlide(1)">&#10095;</button>
+        </div>
+
+        <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="ภาพที่ 1" onclick="goToWelcomeSlide(0)"></button>
+            <button type="button" class="carousel-dot" aria-label="ภาพที่ 2" onclick="goToWelcomeSlide(1)"></button>
+            <button type="button" class="carousel-dot" aria-label="ภาพที่ 3" onclick="goToWelcomeSlide(2)"></button>
+        </div>
+
         <button type="button" class="btn-popup-enter" onclick="closeWelcome()">เข้าสู่เว็บไซต์</button>
     </div>
 </div>
+
 <div id="authPopup" class="modal-overlay" style="display:none;">
     <div class="tactical-frame">
         <span class="rivet r-tl"></span><span class="rivet r-tr"></span>
@@ -312,7 +499,63 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     </div>
 </div>
 <script>
-function closeWelcome() { document.getElementById('welcomePopup').style.display = 'none'; }
+/* สไลด์โชว์ป๊อปอัปต้อนรับ 3 ภาพ (เลื่อนอัตโนมัติทุก 3 วินาที + วนลูปกลับภาพแรก) */
+let welcomeSlideIndex = 0;
+let welcomeSlideTimer = null;
+
+function showWelcomeSlide(index) {
+    const slides = document.querySelectorAll('#welcomePopup .popup-slide');
+    const dots = document.querySelectorAll('#welcomePopup .carousel-dot');
+    const titleEl = document.getElementById('welcomeSlideTitle');
+    if (!slides.length) return;
+
+    welcomeSlideIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === welcomeSlideIndex);
+    });
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === welcomeSlideIndex);
+    });
+    if (titleEl && slides[welcomeSlideIndex].dataset.title) {
+        titleEl.textContent = slides[welcomeSlideIndex].dataset.title;
+    }
+}
+
+function resetWelcomeAutoSlide() {
+    if (welcomeSlideTimer) clearInterval(welcomeSlideTimer);
+    welcomeSlideTimer = setInterval(() => {
+        const popup = document.getElementById('welcomePopup');
+        if (popup && popup.style.display !== 'none') {
+            showWelcomeSlide(welcomeSlideIndex + 1);
+        } else {
+            clearInterval(welcomeSlideTimer);
+        }
+    }, 3000);
+}
+
+function changeWelcomeSlide(step) {
+    showWelcomeSlide(welcomeSlideIndex + step);
+    resetWelcomeAutoSlide();
+}
+
+function goToWelcomeSlide(index) {
+    showWelcomeSlide(index);
+    resetWelcomeAutoSlide();
+}
+
+function closeWelcome() {
+    if (welcomeSlideTimer) {
+        clearInterval(welcomeSlideTimer);
+        welcomeSlideTimer = null;
+    }
+    document.getElementById('welcomePopup').style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    showWelcomeSlide(0);
+    resetWelcomeAutoSlide();
+});
+
 function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
 function closeAuthModal() { document.getElementById('authPopup').style.display = 'none'; document.getElementById('authError').style.display = 'none'; }
 function openDevModal() { document.getElementById('devPopup').style.display = 'flex'; }
