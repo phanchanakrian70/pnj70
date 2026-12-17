@@ -1111,6 +1111,11 @@
                 provider.setCustomParameters({ prompt: 'select_account' });
                 const result = await firebase.auth().signInWithPopup(provider);
                 const user = result.user;
+                if (user) {
+                    document.getElementById('gateStepGoogle').style.display = 'none';
+                    document.getElementById('gateStepClaim').style.display = 'block';
+                    document.getElementById('gateGoogleEmail').innerText = user.email || user.displayName || 'Google Account';
+                }
                 await loadOrCheckUserProfile(user);
                 if (verifiedProfile) {
                     closeUploaderGate();
