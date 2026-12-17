@@ -1056,14 +1056,19 @@
             modal.style.display = 'flex';
 
             const user = firebase.auth().currentUser;
-            const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+            const isGoogleUser = user && !user.isAnonymous && user.email && user.email !== 'member@pnj70.com';
 
             if (isGoogleUser) {
                 document.getElementById('gateStepGoogle').style.display = 'none';
                 document.getElementById('gateStepClaim').style.display = 'block';
                 document.getElementById('gateGoogleEmail').innerText = user.email || user.displayName || 'Google Account';
-                await ensureMembersLoaded();
-                document.getElementById('claimStudentNo').focus();
+                try {
+                    await ensureMembersLoaded();
+                } catch (e) {
+                    console.warn('โหลดรายชื่อล่วงหน้าไม่สำเร็จ:', e);
+                }
+                const noInput = document.getElementById('claimStudentNo');
+                if (noInput) noInput.focus();
             } else {
                 document.getElementById('gateStepGoogle').style.display = 'block';
                 document.getElementById('gateStepClaim').style.display = 'none';
@@ -1270,7 +1275,7 @@
                 updateUploaderUI();
                 return;
             }
-            const isGoogleUser = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+            const isGoogleUser = !user.isAnonymous && user.email && user.email !== 'member@pnj70.com';
             if (isGoogleUser) {
                 try {
                     const snap = await firebase.database().ref('users/' + user.uid).once('value');
