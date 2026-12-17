@@ -617,18 +617,22 @@ function createPageHTML(member) {
         </div>
     `;
     if (member.group === 'commander') {
+        const roomLabel = (member.unit || '').replace('ครูปกครองประจำห้อง', 'ครูประจำชั้นห้อง');
         return `
             ${photoHtml}
-            <div class="member-name" style="margin-top:0.5cqw;">${member.name || ''}</div>
+            <div class="member-name" style="margin-top:0.45cqw;">${member.name || ''}</div>
+            <div class="member-info" style="margin-top:4.85cqw;">
+                <p style="font-weight:700; font-size:1.08cqw; color:#ffe680;">${roomLabel}</p>
+            </div>
         `;
     }
     if (member.group === 'admin') {
         return `
             ${photoHtml}
             <div class="member-name">${member.name || ''}</div>
-            <div class="member-nick" style="color:#ffe680;">หมายเลข ${toArabicDigits(member.no)}</div>
-            <div class="member-info">
-                <p style="font-weight:700; color:#f8fafc;">${member.unit || ''}</p>
+            <div class="member-nick" style="color:#ffe680; margin-bottom:0.35cqw;">หมายเลข ${toArabicDigits(member.no)}</div>
+            <div class="member-info" style="margin-top:2.45cqw;">
+                <p style="font-weight:700; font-size:1.05cqw; color:#f8fafc;">${member.unit || ''}</p>
             </div>
         `;
     }
