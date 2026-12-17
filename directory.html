@@ -436,7 +436,29 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     }
   });
 
-  // 3. ฟังก์ชันค้นหาและแสดงลิสต์รายชื่อรวมทุกกลุ่ม (พิมพ์ตัวอักษรเดียวก็เจอ)
+  function toArabicDigits(val) {
+    if (val === null || val === undefined) return "";
+    const thaiDigits = "๐๑๒๓๔๕๖๗๘๙";
+    return String(val).replace(/[๐-๙]/g, (d) => String(thaiDigits.indexOf(d)));
+  }
+
+  function getSortKey(noVal) {
+    const s = toArabicDigits(noVal).replace(/\D/g, "");
+    return s ? parseInt(s, 10) : null;
+  }
+
+  function isValidMemberRecord(m) {
+    if (!m || !m.group) return false;
+    const grp = m.group;
+    const num = getSortKey(m.no);
+    if (grp === "room1") return num !== null && num >= 101 && num <= 187;
+    if (grp === "room2") return num !== null && num >= 201 && num <= 285;
+    if (grp === "room3") return num !== null && ((num >= 301 && num <= 399) || (num >= 3100 && num <= 3105));
+    if (grp === "room4") return num !== null && ((num >= 401 && num <= 499) || (num >= 4100 && num <= 4110));
+    return grp === "commander" || grp === "admin";
+  }
+
+  // 3. ฟังก์ชันค้นหาและแสดงลิสต์รายชื่อรวมทุกกลุ่ม (ใช้เลขอารบิกทั้งหมด ค้นหาได้ทั้งเลขไทยและอารบิก)
   window.liveSearch = function () {
     const input = document.getElementById("searchInput");
     const dropdown = document.getElementById("searchResults");
@@ -448,49 +470,74 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
       return;
     }
 
-    const keyword = input.value.trim().toLowerCase();
+    const rawKeyword = input.value.trim().toLowerCase();
+    const keywordArabic = toArabicDigits(rawKeyword);
 
     const groupOrder = { commander: 1, admin: 2, room1: 3, room2: 4, room3: 5, room4: 6 };
     const groupLabels = {
       commander: "ผู้บังคับบัญชา",
       admin: "นักเรียนปกครอง",
-      room1: "ห้อง ๑",
-      room2: "ห้อง ๒",
-      room3: "ห้อง ๓",
-      room4: "ห้อง ๔"
+      room1: "ห้อง 1",
+      room2: "ห้อง 2",
+      room3: "ห้อง 3",
+      room4: "ห้อง 4"
     };
 
     const stripRank = (fullName) => {
       return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
     };
 
-    const filtered = allMembersData
+    const seenGroupNos = new Set();
+    const cleanMembers = allMembersData.filter((m) => {
+      if (!isValidMemberRecord(m)) return false;
+      const num = getSortKey(m.no);
+      const uniqueKey = m.group + ":" + (num !== null ? num : toArabicDigits(m.no));
+      if (seenGroupNos.has(uniqueKey)) return false;
+      seenGroupNos.add(uniqueKey);
+      return true;
+    });
+
+    const filtered = cleanMembers
       .filter((m) => {
-        if (!keyword) return true;
-        const name = (m.name || "").toLowerCase();
-        const pureName = stripRank(m.name).toLowerCase();
-        const nickname = (m.nickname || "").toLowerCase();
-        const no = (m.no || "").toString().toLowerCase();
-        const groupName = (m.groupName || groupLabels[m.group] || "").toLowerCase();
+        if (!keywordArabic) return true;
+        const name = toArabicDigits(m.name || "").toLowerCase();
+        const pureName = toArabicDigits(stripRank(m.name)).toLowerCase();
+        const nickname = toArabicDigits(m.nickname || "").toLowerCase();
+        const noArabic = toArabicDigits(m.no || "").toLowerCase();
+        const unitArabic = toArabicDigits(m.unit || "").toLowerCase();
+        const batchArabic = toArabicDigits(m.batch || "").toLowerCase();
+        const groupNameArabic = toArabicDigits(m.groupName || groupLabels[m.group] || "").toLowerCase();
         return (
-          name.includes(keyword) ||
-          pureName.includes(keyword) ||
-          nickname.includes(keyword) ||
-          no.includes(keyword) ||
-          groupName.includes(keyword)
+          noArabic.includes(keywordArabic) ||
+          name.includes(keywordArabic) ||
+          pureName.includes(keywordArabic) ||
+          nickname.includes(keywordArabic) ||
+          unitArabic.includes(keywordArabic) ||
+          batchArabic.includes(keywordArabic) ||
+          groupNameArabic.includes(keywordArabic)
         );
       })
       .sort((a, b) => {
-        if (keyword) {
-          const aStarts = stripRank(a.name).toLowerCase().startsWith(keyword) || (a.nickname || "").toLowerCase().startsWith(keyword) || (a.no || "").toString().startsWith(keyword);
-          const bStarts = stripRank(b.name).toLowerCase().startsWith(keyword) || (b.nickname || "").toLowerCase().startsWith(keyword) || (b.no || "").toString().startsWith(keyword);
+        if (keywordArabic) {
+          const aNo = toArabicDigits(a.no || "").toLowerCase();
+          const bNo = toArabicDigits(b.no || "").toLowerCase();
+          const aExactNo = aNo === keywordArabic;
+          const bExactNo = bNo === keywordArabic;
+          if (aExactNo && !bExactNo) return -1;
+          if (!aExactNo && bExactNo) return 1;
+
+          const aStarts = aNo.startsWith(keywordArabic) || toArabicDigits(stripRank(a.name)).toLowerCase().startsWith(keywordArabic) || toArabicDigits(a.nickname || "").toLowerCase().startsWith(keywordArabic);
+          const bStarts = bNo.startsWith(keywordArabic) || toArabicDigits(stripRank(b.name)).toLowerCase().startsWith(keywordArabic) || toArabicDigits(b.nickname || "").toLowerCase().startsWith(keywordArabic);
           if (aStarts && !bStarts) return -1;
           if (!aStarts && bStarts) return 1;
         }
         const orderA = groupOrder[a.group] || 99;
         const orderB = groupOrder[b.group] || 99;
         if (orderA !== orderB) return orderA - orderB;
-        return (a.no || "").toString().localeCompare((b.no || "").toString(), undefined, { numeric: true });
+        if (a.group === "commander" || a.group === "admin") {
+          return (a.order ?? getSortKey(a.no) ?? 999999) - (b.order ?? getSortKey(b.no) ?? 999999);
+        }
+        return (getSortKey(a.no) ?? 999999) - (getSortKey(b.no) ?? 999999);
       });
 
     if (filtered.length === 0) {
@@ -498,20 +545,22 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
         '<div class="search-summary-bar"><span>ผลการค้นหา "' + input.value + '"</span><span>0 รายการ</span></div>' +
         '<div style="padding: 20px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>';
     } else {
-      const headerText = keyword ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
+      const headerText = keywordArabic ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
       let html = '<div class="search-summary-bar"><span style="display: inline-flex; align-items: center; gap: 8px;"><img src="ธงiconค้นหา.png" alt="ตราสมอ" style="height: 24px; width: auto; border-radius: 4px; object-fit: contain;"> ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
 
       filtered.forEach((m) => {
         const gCode = m.group || "room1";
-        const gLabel = m.groupName || groupLabels[gCode] || gCode;
+        const gLabel = toArabicDigits(m.groupName || groupLabels[gCode] || gCode);
         const badgeClass = gCode === "commander" ? "badge-commander" : gCode === "admin" ? "badge-admin" : "badge-room";
+        const noArabic = toArabicDigits(m.no || "");
         const nickText = m.nickname ? '<span class="res-nickname">(' + m.nickname + ')</span>' : '';
-        const unitText = m.unit ? '<div class="res-unit">' + m.unit + '</div>' : '';
-        const targetUrl = 'book.html?group=' + encodeURIComponent(gCode) + '&no=' + encodeURIComponent(m.no || "");
+        const rawUnit = gCode === "commander" ? (m.unit || "").replace("ครูปกครองประจำห้อง", "ครูประจำชั้นห้อง") : (m.unit || "");
+        const unitText = rawUnit ? '<div class="res-unit">' + toArabicDigits(rawUnit) + '</div>' : '';
+        const targetUrl = 'book.html?group=' + encodeURIComponent(gCode) + '&no=' + encodeURIComponent(noArabic);
 
         html +=
           '<a href="' + targetUrl + '" class="search-result-item">' +
-            '<div class="res-no">' + (m.no || "-") + '</div>' +
+            '<div class="res-no">' + (noArabic || "-") + '</div>' +
             '<div class="res-info">' +
               '<div class="res-name">' + (m.name || "-") + nickText + '</div>' +
               unitText +
