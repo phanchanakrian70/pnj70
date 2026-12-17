@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>คลังภาพกิจกรรม - ทำเนียบรุ่น พันจ่านักเรียน รุ่น ๗๐</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --navy-bg: #040d1d;
@@ -73,15 +73,13 @@
         .nav-item {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
             padding: 10px 14px;
             border-radius: 10px;
             color: #cbd5e1;
             text-decoration: none;
             font-size: 1.12rem;
             font-weight: 700;
-            gap: 14px;
-            padding: 10px 14px;
             cursor: pointer;
             border: 1px solid transparent;
             transition: all 0.2s ease;
@@ -173,7 +171,8 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .date-pill {
             display: flex;
@@ -192,14 +191,20 @@
             gap: 10px;
             background: rgba(255,255,255,0.04);
             border: 1px solid var(--gold-border);
-            padding: 4px 14px 4px 6px;
+            padding: 5px 14px 5px 7px;
             border-radius: 999px;
             font-weight: 600;
+            font-size: 0.9rem;
             color: var(--gold-bright);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .admin-pill:hover {
+            background: rgba(230, 194, 91, 0.14);
         }
         .admin-pill img {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             object-fit: cover;
             border: 1.5px solid var(--gold-main);
@@ -239,6 +244,7 @@
 
         /* Security + Upload & Add Drive Link Panel */
         .upload-panel {
+            position: relative;
             background: linear-gradient(180deg, #faf0d7 0%, #f1dfb4 100%);
             border: 2px solid var(--cream-border);
             border-radius: 16px;
@@ -246,6 +252,59 @@
             color: #1e293b;
             margin-bottom: 22px;
         }
+        .uploader-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: linear-gradient(135deg, #091833 0%, #10264d 100%);
+            color: #ffe896;
+            border: 1.5px solid #d4a638;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+        }
+        .uploader-status-bar .badge-verified {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .btn-verify-mini {
+            background: linear-gradient(180deg, #ffe07d 0%, #d4a12a 100%);
+            color: #071429;
+            border: 1.5px solid #8a6411;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .btn-verify-mini:hover {
+            transform: translateY(-1px) scale(1.02);
+            filter: brightness(1.06);
+        }
+        .btn-logout-mini {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .security-banner {
             background: #fffbeb;
             border: 1px solid #f59e0b;
@@ -267,7 +326,7 @@
         }
         .form-grid-2 {
             display: grid;
-            grid-template-columns: 1fr 180px auto;
+            grid-template-columns: 1fr 230px auto;
             gap: 12px;
             align-items: end;
         }
@@ -287,6 +346,12 @@
             font-family: inherit;
             font-size: 0.94rem;
             color: #0f172a;
+        }
+        .field input[readonly] {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-weight: 700;
+            cursor: not-allowed;
         }
         .btn-gold-solid {
             background: linear-gradient(180deg, #e5b842 0%, #c08e20 100%);
@@ -405,6 +470,208 @@
         }
         .btn-del:hover { background: rgba(239, 68, 68, 0.32); }
 
+        /* ================= ป๊อปอัปเกราะเหล็ก ENIGMA NAVY (เหมือนหน้าแรกทุกประการ) ================= */
+        .auth-gate-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 8, 16, 0.92);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 16px;
+        }
+        .tactical-frame {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            background: linear-gradient(145deg, #7c8792 0%, #3a424a 45%, #1c2228 100%);
+            padding: 11px;
+            clip-path: polygon(24px 0%,calc(100% - 24px) 0%,100% 24px,100% 34%,calc(100% - 6px) 38%,calc(100% - 6px) 62%,100% 66%,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0% calc(100% - 24px),0% 66%,6px 62%,6px 38%,0% 34%,0% 24px);
+            filter: drop-shadow(0 22px 45px rgba(0, 0, 0, .95));
+            animation: tacticalPopIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes tacticalPopIn {
+            from { opacity: 0; transform: scale(0.92) translateY(10px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .tactical-inner {
+            position: relative;
+            background: radial-gradient(circle at 50% 22%, #1b3152 0%, #0a1526 65%, #050a12 100%);
+            border: 2px solid #d4af37;
+            padding: 24px 22px 28px;
+            text-align: center;
+            clip-path: polygon(18px 0%,calc(100% - 18px) 0%,100% 18px,100% 34%,calc(100% - 5px) 38%,calc(100% - 5px) 62%,100% 66%,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0% calc(100% - 18px),0% 66%,5px 62%,5px 38%,0% 34%,0% 18px);
+        }
+        .rivet {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #e2e8f0, #334155);
+            box-shadow: 0 1px 3px #000;
+            z-index: 6;
+        }
+        .r-tl { top: 18px; left: 18px; }
+        .r-tr { top: 18px; right: 18px; }
+        .r-bl { bottom: 18px; left: 18px; }
+        .r-br { bottom: 18px; right: 18px; }
+        .r-ml1 { top: 32%; left: 5px; }
+        .r-ml2 { bottom: 32%; left: 5px; }
+        .r-mr1 { top: 32%; right: 5px; }
+        .r-mr2 { bottom: 32%; right: 5px; }
+        .btn-close-x {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 10;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+            color: #fff;
+            border: 2px solid #ffe680;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+            transition: transform 0.2s;
+        }
+        .btn-close-x:hover { transform: scale(1.1); }
+        .enigma-crest {
+            width: 124px;
+            height: 124px;
+            object-fit: cover;
+            transform: scale(1.05);
+            border-radius: 50%;
+            border: 3px solid #e5c158;
+            box-shadow: 0 0 26px rgba(212, 175, 55, .55), 0 8px 20px rgba(0, 0, 0, .95);
+            margin: 0 auto 14px;
+            display: block;
+            background: #071120;
+        }
+        .tactical-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: #f7d774;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, .95);
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+        .tactical-sub {
+            color: #c2cedd;
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .line-browser-warn {
+            display: none;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1.5px solid #f87171;
+            color: #fecaca;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 0.82rem;
+            margin-bottom: 14px;
+            line-height: 1.45;
+            text-align: left;
+        }
+        .input-armor-wrap {
+            width: 92%;
+            margin: 0 auto 12px;
+            background: linear-gradient(180deg, #68737d 0%, #2d343b 100%);
+            padding: 3.5px;
+            clip-path: polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .85);
+        }
+        .tactical-input {
+            width: 100%;
+            padding: 11px 16px;
+            background: linear-gradient(180deg, #070d17 0%, #101d30 100%);
+            border: 2px solid #d4af37;
+            color: #ffe680;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-align: center;
+            outline: none;
+            clip-path: polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%);
+        }
+        .tactical-input::placeholder {
+            font-size: 0.96rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #8d9cb0;
+        }
+        .google-user-chip {
+            width: 92%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.84rem;
+            text-align: left;
+        }
+        .member-preview-box {
+            width: 92%;
+            margin: -4px auto 12px;
+            background: rgba(34, 197, 94, 0.16);
+            border: 1px solid rgba(74, 222, 128, 0.55);
+            color: #bbf7d0;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: none;
+        }
+        .gate-error {
+            width: 92%;
+            margin: 0 auto 12px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.6);
+            color: #fecaca;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.84rem;
+            display: none;
+            line-height: 1.4;
+        }
+        .btn-armor-wrap {
+            display: inline-block;
+            margin-top: 8px;
+            background: linear-gradient(180deg, #7a8590 0%, #2b3138 100%);
+            padding: 4px;
+            clip-path: polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .9);
+            transition: transform .2s;
+        }
+        .btn-armor-wrap:hover { transform: scale(1.04); }
+        .btn-tactical-submit {
+            background: linear-gradient(180deg, #214a82 0%, #0b1c36 100%);
+            color: #ffe680;
+            border: 2px solid #e5c158;
+            padding: 10px 36px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            clip-path: polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
         @media (max-width: 980px) {
             body { flex-direction: column; }
             .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--gold-border); }
@@ -448,9 +715,9 @@
             </div>
             <div class="topbar-right">
                 <div class="date-pill" id="thaiDatePill">📅 ...</div>
-                <div class="admin-pill">
-                    <img src="nuy_navy_badge.png" onerror="this.src='anchor.png'" alt="admin">
-                    <span>admin</span>
+                <div class="admin-pill" id="topUserPill" onclick="openUploaderGate()" title="คลิกเพื่อยืนยันตัวตนผู้บันทึกภาพกิจกรรม">
+                    <img src="nuy_navy_badge.png" onerror="this.src='anchor.png'" alt="user">
+                    <span id="topUserLabel">ยืนยันตัวตนลงรูป</span>
                 </div>
             </div>
         </header>
@@ -484,11 +751,23 @@
         </section>
 
         <!-- Add Activity & Security Validation Panel -->
-        <section class="upload-panel">
+        <section class="upload-panel" id="uploadPanelSection">
+            <!-- แถบสถานะการยืนยันตัวตนผู้บันทึกภาพกิจกรรม -->
+            <div class="uploader-status-bar" id="uploaderStatusBar">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span class="badge-verified" id="uploaderBadge" style="display:none;"></span>
+                    <span id="uploaderStatusText" style="font-weight:600;">หากต้องการลงรูปหรือวางลิงก์ กรุณายืนยันตัวตนด้วย Google / เลขประจำตัวนักเรียน / รหัสล็อกอิน</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <button type="button" class="btn-verify-mini" id="btnOpenGate" onclick="openUploaderGate()">🔐 ยืนยันตัวตนเพื่อลงรูป</button>
+                    <button type="button" class="btn-logout-mini" id="btnSignOutUploader" style="display:none;" onclick="signOutUploader()">ออกจากระบบลงรูป</button>
+                </div>
+            </div>
+
             <div class="security-banner">
                 <strong>🛡️ คำแนะนำและข้อกำหนดความปลอดภัย (มาตรฐานสากล):</strong><br>
-                • <strong>รองรับเฉพาะไฟล์มาตรฐาน:</strong> รูปภาพ (<code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>), เอกสาร (<code>.pdf</code>) และวิดีโอ (<code>.mp4</code>, <code>.mov</code>) เท่านั้น<br>
-                • <strong>มาตรการความปลอดภัย:</strong> ระบบไม่อนุญาตไฟล์สคริปต์หรือโปรแกรมอันตรายทุกชนิด (<code>.php</code>, <code>.js</code>, <code>.html</code>, <code>.svg</code>, <code>.exe</code>) และตรวจสอบลิงก์เฉพาะ <code>https://drive.google.com/</code> เท่านั้น<br>
+                • <strong>รองรับเฉพาะไฟล์มาตรฐาน:</strong> รูปภาพ (<code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>), เอกสาร (<code>.pdf</code>) และวิดีโอ (<code>.mp4</code>, <code>.mov</code> ทาง Google Drive) เท่านั้น<br>
+                • <strong>มาตรการความปลอดภัย:</strong> ระบบไม่อนุญาตไฟล์สคริปต์หรือโปรแกรมอันตรายทุกชนิด และตรวจสอบลิงก์เฉพาะ <code>https://drive.google.com/</code> เท่านั้น<br>
                 • <strong>คำแนะนำสำหรับภาพจำนวนมาก:</strong> ให้อัปโหลดภาพลง Google Drive (ตั้งค่าแชร์เป็น <em>ทุกคนที่มีลิงก์ดูได้</em>) แล้วนำลิงก์มาเพิ่มในระบบด้านล่างนี้
             </div>
 
@@ -499,7 +778,7 @@
                 </div>
                 <div class="field">
                     <label>ชื่อกิจกรรม / รายละเอียด</label>
-                    <input type="text" id="actTitle" placeholder="เช่น ฝึกภาคสนาม / กิจกรรมรวมรุ่น พจน.70">
+                    <input type="text" id="actTitle" placeholder="เช่น ฝึกภาคสนาม / กิจกรรมรวมรุ่น พจน.70" onfocus="requireUploaderAuth(event)">
                 </div>
                 <div class="field">
                     <label>ประเภทสื่อ</label>
@@ -515,19 +794,19 @@
             <div class="form-grid-2">
                 <div class="field">
                     <label>ลิงก์ Google Drive (ต้องขึ้นต้นด้วย https://drive.google.com/...)</label>
-                    <input type="url" id="actUrl" placeholder="https://drive.google.com/drive/folders/...">
+                    <input type="url" id="actUrl" placeholder="https://drive.google.com/drive/folders/..." onfocus="requireUploaderAuth(event)" onclick="requireUploaderAuth(event)">
                 </div>
                 <div class="field">
                     <label>ผู้บันทึก / ช่างภาพ</label>
-                    <input type="text" id="actAuthor" value="admin" placeholder="ชื่อผู้ลงข้อมูล">
+                    <input type="text" id="actAuthor" value="รอยืนยันตัวตน" readonly>
                 </div>
-                <button type="button" class="btn-gold-solid" onclick="saveActivity()">+ บันทึกกิจกรรม</button>
+                <button type="button" class="btn-gold-solid" onclick="handleSaveClick()">+ บันทึกกิจกรรม</button>
             </div>
 
             <div class="file-check-row">
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <input type="file" id="safeFileInput" accept=".jpg,.jpeg,.png,.pdf,.mp4,.mov" style="display:none;" onchange="validateSelectedFile(this)">
-                    <button type="button" class="btn-gold-solid" style="background:#ffffff;" onclick="document.getElementById('safeFileInput').click()">📁 เลือกไฟล์จากเครื่องโดยตรง (.jpg / .png / .pdf)</button>
+                    <input type="file" id="safeFileInput" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="validateSelectedFile(this)">
+                    <button type="button" class="btn-gold-solid" style="background:#ffffff;" onclick="handlePickFileClick()">📁 เลือกไฟล์จากเครื่องโดยตรง (.jpg / .png / .pdf)</button>
                     <span id="fileCheckStatus" class="file-check-status"></span>
                 </div>
             </div>
@@ -554,7 +833,7 @@
                         <th style="width:130px;">วันที่</th>
                         <th>กิจกรรม</th>
                         <th style="width:150px;">ประเภท</th>
-                        <th style="width:140px;">ผู้บันทึก</th>
+                        <th style="width:200px;">ผู้บันทึก</th>
                         <th style="width:190px;">จัดการ / ดาวน์โหลด</th>
                     </tr>
                 </thead>
@@ -565,13 +844,71 @@
         </section>
     </main>
 
+    <!-- ป๊อปอัปเกราะเหล็ก ENIGMA NAVY ยืนยันตัวตนผู้ลงรูป (ดีไซน์เดียวกับหน้าแรก) -->
+    <div id="uploaderGateModal" class="auth-gate-overlay" onclick="if(event.target===this) closeUploaderGate()">
+        <div class="tactical-frame">
+            <span class="rivet r-tl"></span><span class="rivet r-tr"></span>
+            <span class="rivet r-bl"></span><span class="rivet r-br"></span>
+            <span class="rivet r-ml1"></span><span class="rivet r-ml2"></span>
+            <span class="rivet r-mr1"></span><span class="rivet r-mr2"></span>
+            <div class="tactical-inner">
+                <button type="button" class="btn-close-x" title="ปิดหน้าต่าง" onclick="closeUploaderGate()">✕</button>
+                <img src="รูปEnigma.png" onerror="this.src='nuy_navy_badge.png'" alt="ENIGMA NAVY" class="enigma-crest">
+
+                <div class="tactical-title">ยืนยันตัวตนเพื่อลงรูปและวางลิงก์กิจกรรม</div>
+                <div class="tactical-sub">เชื่อมต่ออีเมล Google พร้อมกรอกรหัสประจำตัวและรหัสล็อกอิน</div>
+
+                <div id="lineBrowserWarning" class="line-browser-warn">
+                    ⚠️ <strong>เปิดผ่านแอป LINE:</strong> ปุ่มเชื่อมต่อ Google อาจใช้งานไม่ได้ กรุณากดปุ่มจุด 3 จุดมุมขวาบน แล้วเลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น (Chrome / Safari)"</strong> ก่อนครับ
+                </div>
+
+                <!-- ขั้นตอนที่ 1: กดเชื่อมต่ออีเมล Google (Gmail) -->
+                <div id="gateStepGoogle">
+                    <div class="btn-armor-wrap">
+                        <button type="button" class="btn-tactical-submit" onclick="signInWithGoogleForUpload()">
+                            <svg width="19" height="19" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                            <span>เชื่อมต่ออีเมล Google (Gmail)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ขั้นตอนที่ 2: กรอกรหัสประจำตัวนักเรียน + รหัสล็อกอิน 6 หมายเลข -->
+                <div id="gateStepClaim" style="display:none;">
+                    <div class="google-user-chip">
+                        <div>
+                            <div style="font-size:0.74rem; color:#94a3b8;">อีเมล Google ที่เชื่อมต่อ:</div>
+                            <div id="gateGoogleEmail" style="font-weight:700; color:#ffe896;">-</div>
+                        </div>
+                        <button type="button" class="btn-logout-mini" onclick="signOutUploader()">เปลี่ยนอีเมล</button>
+                    </div>
+
+                    <div class="input-armor-wrap">
+                        <input type="text" id="claimStudentNo" class="tactical-input" maxlength="4" inputmode="numeric" placeholder="รหัสประจำตัวนักเรียน (เช่น 101)" oninput="previewStudentByNo()">
+                    </div>
+
+                    <div id="memberPreviewBox" class="member-preview-box"></div>
+
+                    <div class="input-armor-wrap">
+                        <input type="password" id="claimAccessCode" class="tactical-input" maxlength="6" placeholder="รหัสล็อกอินจำนวน 6 หมายเลข" onkeyup="if(event.key==='Enter') submitUploaderClaim()">
+                    </div>
+
+                    <div id="gateErrorBox" class="gate-error"></div>
+
+                    <div class="btn-armor-wrap">
+                        <button type="button" id="btnSubmitClaim" class="btn-tactical-submit" onclick="submitUploaderClaim()">ยืนยันตัวตนลงรูป</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script>
         const firebaseConfig = {
-            apiKey: "AIzaSyDfeH0wRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+            apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
             authDomain: "pnj70-ceb3c.firebaseapp.com",
             databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "pnj70-ceb3c",
@@ -584,6 +921,7 @@
             firebase.initializeApp(firebaseConfig);
         }
 
+        const ADMIN_UID = 'GdqpFItAFaU2VbBMq1oznkPZiqw2';
         const groupTitles = {
             all: 'รวมรุ่น พจน.๗๐',
             room1: 'ห้อง ๑',
@@ -600,12 +938,71 @@
         let pendingFileData = null;
         let pendingFileType = null;
 
-        // Set today's date in input & Thai header pill
+        let currentAuthUser = null;
+        let verifiedProfile = null;
+        let membersByNoMap = null;
+
+        function toArabicDigits(val) {
+            if (val === null || val === undefined) return '';
+            const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
+            return String(val).replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+        }
+
+        if (/Line\//i.test(navigator.userAgent || '')) {
+            const warn = document.getElementById('lineBrowserWarning');
+            if (warn) warn.style.display = 'block';
+        }
+
         const now = new Date();
         document.getElementById('actDate').value = now.toISOString().split('T')[0];
         document.getElementById('thaiDatePill').innerText = '📅 ' + now.toLocaleDateString('th-TH', {
             weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
         });
+
+        function canUploadInCurrentGroup() {
+            if (!verifiedProfile) return false;
+            if (verifiedProfile.role === 'admin') return true;
+            if (currentGroup === 'all') return true;
+            return verifiedProfile.room === currentGroup;
+        }
+
+        function updateUploaderUI() {
+            const badge = document.getElementById('uploaderBadge');
+            const textEl = document.getElementById('uploaderStatusText');
+            const btnOpen = document.getElementById('btnOpenGate');
+            const btnOut = document.getElementById('btnSignOutUploader');
+            const authorInput = document.getElementById('actAuthor');
+            const topLabel = document.getElementById('topUserLabel');
+
+            if (verifiedProfile) {
+                badge.style.display = 'inline-block';
+                badge.innerText = verifiedProfile.role === 'admin'
+                    ? '🛡️ ผู้ดูแลระบบ (ลงได้ทุกหมวด)'
+                    : `✅ ยืนยันตัวตนแล้ว (${groupTitles[verifiedProfile.room] || verifiedProfile.room})`;
+                textEl.innerText = `${verifiedProfile.displayAuthor} (${verifiedProfile.email})`;
+                btnOpen.style.display = 'none';
+                btnOut.style.display = 'inline-block';
+                authorInput.value = verifiedProfile.displayAuthor;
+                topLabel.innerText = verifiedProfile.displayAuthor;
+            } else if (currentAuthUser && !currentAuthUser.isAnonymous && currentAuthUser.email && currentAuthUser.email !== 'member@pnj70.com') {
+                badge.style.display = 'none';
+                textEl.innerText = `เชื่อมต่อ ${currentAuthUser.email} แล้ว — กรุณากรอกรหัสประจำตัวนักเรียน / รหัสล็อกอิน`;
+                btnOpen.style.display = 'inline-block';
+                btnOpen.innerText = '🔐 ยืนยันตัวตนเพื่อลงรูป';
+                btnOut.style.display = 'inline-block';
+                authorInput.value = 'รอยืนยันตัวตน';
+                topLabel.innerText = currentAuthUser.email;
+            } else {
+                badge.style.display = 'none';
+                textEl.innerText = 'หากต้องการลงรูปหรือวางลิงก์ กรุณายืนยันตัวตนด้วย Google / เลขประจำตัวนักเรียน / รหัสล็อกอิน';
+                btnOpen.style.display = 'inline-block';
+                btnOpen.innerText = '🔐 ยืนยันตัวตนเพื่อลงรูป';
+                btnOut.style.display = 'none';
+                authorInput.value = 'รอยืนยันตัวตน';
+                topLabel.innerText = 'ยืนยันตัวตนลงรูป';
+            }
+            renderTable();
+        }
 
         function updateHeaderAndNav() {
             document.getElementById('pageTitle').innerText = 'แดชบอร์ดภาพรวมกิจกรรม — ' + (groupTitles[currentGroup] || 'รวมรุ่น พจน.๗๐');
@@ -630,8 +1027,280 @@
             loadActivities();
         }
 
-        // Strict file extension & MIME check + direct safe encoding for JPG/PNG/PDF
+        async function ensureMembersLoaded() {
+            if (membersByNoMap) return membersByNoMap;
+            const snap = await firebase.database().ref('/allMembersData').once('value');
+            const raw = snap.val();
+            const list = Array.isArray(raw) ? raw.filter(Boolean) : (raw ? Object.values(raw).filter(Boolean) : []);
+            const map = {};
+            list.forEach(m => {
+                if (!m || !['room1', 'room2', 'room3', 'room4'].includes(m.group)) return;
+                const cleanNo = toArabicDigits(m.no).replace(/\D/g, '');
+                if (cleanNo && !map[cleanNo]) {
+                    map[cleanNo] = {
+                        no: cleanNo,
+                        group: m.group,
+                        name: m.name || '',
+                        nickname: m.nickname || ''
+                    };
+                }
+            });
+            membersByNoMap = map;
+            return map;
+        }
+
+        async function openUploaderGate() {
+            const modal = document.getElementById('uploaderGateModal');
+            const errBox = document.getElementById('gateErrorBox');
+            errBox.style.display = 'none';
+            modal.style.display = 'flex';
+
+            const user = firebase.auth().currentUser;
+            const isGoogleUser = user && user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+
+            if (isGoogleUser) {
+                document.getElementById('gateStepGoogle').style.display = 'none';
+                document.getElementById('gateStepClaim').style.display = 'block';
+                document.getElementById('gateGoogleEmail').innerText = user.email || user.displayName || 'Google Account';
+                await ensureMembersLoaded();
+                document.getElementById('claimStudentNo').focus();
+            } else {
+                document.getElementById('gateStepGoogle').style.display = 'block';
+                document.getElementById('gateStepClaim').style.display = 'none';
+            }
+        }
+
+        function closeUploaderGate() {
+            document.getElementById('uploaderGateModal').style.display = 'none';
+        }
+
+        function requireUploaderAuth(e) {
+            if (!verifiedProfile) {
+                if (e && e.target && e.target.blur) e.target.blur();
+                openUploaderGate();
+                return false;
+            }
+            if (!canUploadInCurrentGroup()) {
+                if (e && e.target && e.target.blur) e.target.blur();
+                alert(`⚠️ คุณยืนยันตัวตนในสิทธิ์ "${groupTitles[verifiedProfile.room]}" จึงสามารถลงข้อมูลได้เฉพาะใน "${groupTitles[verifiedProfile.room]}" และ "รวมรุ่น พจน.๗๐" เท่านั้นครับ`);
+                return false;
+            }
+            return true;
+        }
+
+        function handlePickFileClick() {
+            if (!requireUploaderAuth()) return;
+            document.getElementById('safeFileInput').click();
+        }
+
+        function handleSaveClick() {
+            if (!requireUploaderAuth()) return;
+            saveActivity();
+        }
+
+        async function signInWithGoogleForUpload() {
+            const errBox = document.getElementById('gateErrorBox');
+            errBox.style.display = 'none';
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const result = await firebase.auth().signInWithPopup(provider);
+                const user = result.user;
+                await loadOrCheckUserProfile(user);
+                if (verifiedProfile) {
+                    closeUploaderGate();
+                } else {
+                    await openUploaderGate();
+                }
+            } catch (err) {
+                console.error(err);
+                errBox.innerText = '❌ เชื่อมต่อ Google ไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่อีกครั้ง');
+                errBox.style.display = 'block';
+            }
+        }
+
+        async function previewStudentByNo() {
+            const rawNo = toArabicDigits(document.getElementById('claimStudentNo').value).replace(/\D/g, '');
+            const preview = document.getElementById('memberPreviewBox');
+            if (!rawNo || rawNo.length < 3) {
+                preview.style.display = 'none';
+                return;
+            }
+            const map = await ensureMembersLoaded();
+            const m = map[rawNo];
+            if (m) {
+                preview.style.display = 'block';
+                preview.innerHTML = `✅ ${escapeHtml(m.no)} ${escapeHtml(m.name)} ${m.nickname ? '(' + escapeHtml(m.nickname) + ')' : ''} — ${groupTitles[m.group]}`;
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        async function submitUploaderClaim() {
+            const errBox = document.getElementById('gateErrorBox');
+            const btn = document.getElementById('btnSubmitClaim');
+            errBox.style.display = 'none';
+
+            const user = firebase.auth().currentUser;
+            if (!user) {
+                errBox.innerText = '⚠️ กรุณาเชื่อมต่ออีเมล Google ก่อนครับ';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            const studentNo = toArabicDigits(document.getElementById('claimStudentNo').value).replace(/\D/g, '');
+            const code = document.getElementById('claimAccessCode').value.trim();
+
+            if (!studentNo) {
+                errBox.innerText = '⚠️ กรุณากรอกรหัสประจำตัวนักเรียน (เช่น 101)';
+                errBox.style.display = 'block';
+                return;
+            }
+            if (!code || code.length < 6) {
+                errBox.innerText = '⚠️ กรุณากรอกรหัสล็อกอินจำนวน 6 หมายเลขให้ครบครับ';
+                errBox.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'กำลังตรวจสอบ...';
+
+            try {
+                let codeValid = false;
+                try {
+                    const codeSnap = await firebase.database().ref('/settings/accessCode').once('value');
+                    const dbCode = codeSnap.val();
+                    if (dbCode && String(dbCode).trim() === code) {
+                        codeValid = true;
+                    }
+                } catch (_) {}
+
+                if (!codeValid) {
+                    let checkApp = firebase.apps.find(a => a.name === 'codeCheckApp');
+                    if (!checkApp) {
+                        checkApp = firebase.initializeApp(firebaseConfig, 'codeCheckApp');
+                    }
+                    try {
+                        await checkApp.auth().signInWithEmailAndPassword('member@pnj70.com', code);
+                        await checkApp.auth().signOut();
+                        codeValid = true;
+                    } catch (authErr) {
+                        codeValid = false;
+                    }
+                }
+
+                if (!codeValid) {
+                    errBox.innerText = '❌ รหัสล็อกอินจำนวน 6 หมายเลขไม่ถูกต้อง กรุณาตรวจสอบอีกครั้งครับ';
+                    errBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'ยืนยันตัวตนลงรูป';
+                    return;
+                }
+
+                const map = await ensureMembersLoaded();
+                const member = map[studentNo];
+                if (!member) {
+                    errBox.innerText = `❌ ไม่พบรหัสประจำตัวนักเรียน "${studentNo}" ในรายชื่อ ห้อง ๑–๔ ครับ`;
+                    errBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'ยืนยันตัวตนลงรูป';
+                    return;
+                }
+
+                const claimRef = firebase.database().ref('claimedNumbers/' + studentNo);
+                const claimSnap = await claimRef.once('value');
+                const existingClaim = claimSnap.val();
+                if (existingClaim && existingClaim.uid && existingClaim.uid !== user.uid) {
+                    errBox.innerText = `❌ รหัสประจำตัว ${studentNo} ถูกลงทะเบียนผูกกับบัญชี (${existingClaim.email || 'บัญชีอื่น'}) ไปแล้ว หากพบการแอบอ้างกรุณาติดต่อ Admin 430`;
+                    errBox.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerText = 'ยืนยันตัวตนลงรูป';
+                    return;
+                }
+
+                const displayAuthor = `${member.no} ${member.name}${member.nickname ? ' (' + member.nickname + ')' : ''}`;
+                const profileData = {
+                    uid: user.uid,
+                    email: user.email || '',
+                    no: member.no,
+                    name: member.name,
+                    nickname: member.nickname || '',
+                    room: member.group,
+                    displayAuthor,
+                    verifiedAt: Date.now()
+                };
+
+                await claimRef.set({
+                    uid: user.uid,
+                    email: user.email || '',
+                    displayAuthor,
+                    claimedAt: Date.now()
+                });
+                await firebase.database().ref('users/' + user.uid).set(profileData);
+
+                verifiedProfile = { role: 'student', ...profileData };
+                updateUploaderUI();
+                closeUploaderGate();
+                alert(`✅ ยืนยันตัวตนสำเร็จ!\nยินดีต้อนรับ ${displayAuthor}\nคุณสามารถลงรูปและวางลิงก์ใน "${groupTitles[member.group]}" และ "รวมรุ่น พจน.๗๐" ได้ทันทีครับ`);
+            } catch (err) {
+                console.error(err);
+                errBox.innerText = '❌ เกิดข้อผิดพลาดในการบันทึกสิทธิ์: ' + (err.message || err);
+                errBox.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'ยืนยันตัวตนลงรูป';
+            }
+        }
+
+        async function loadOrCheckUserProfile(user) {
+            currentAuthUser = user;
+            verifiedProfile = null;
+            if (!user) {
+                updateUploaderUI();
+                return;
+            }
+            if (user.uid === ADMIN_UID) {
+                verifiedProfile = {
+                    role: 'admin',
+                    no: '430',
+                    room: 'all',
+                    email: user.email || 'member@pnj70.com',
+                    displayAuthor: '430 พ.จ.อ. ชัยณรงค์ (Admin)'
+                };
+                updateUploaderUI();
+                return;
+            }
+            const isGoogleUser = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
+            if (isGoogleUser) {
+                try {
+                    const snap = await firebase.database().ref('users/' + user.uid).once('value');
+                    const saved = snap.val();
+                    if (saved && saved.no && saved.room) {
+                        verifiedProfile = {
+                            role: 'student',
+                            ...saved
+                        };
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+            updateUploaderUI();
+        }
+
+        async function signOutUploader() {
+            await firebase.auth().signOut();
+            verifiedProfile = null;
+            currentAuthUser = null;
+            updateUploaderUI();
+            closeUploaderGate();
+        }
+
         function validateSelectedFile(input) {
+            if (!requireUploaderAuth()) {
+                input.value = '';
+                return;
+            }
             const statusEl = document.getElementById('fileCheckStatus');
             const file = input.files[0];
             pendingFileData = null;
@@ -668,7 +1337,6 @@
                 return;
             }
 
-            // Re-encode JPG/PNG via canvas (strips EXIF/payloads & keeps size compact)
             const reader = new FileReader();
             reader.onload = e => {
                 const img = new Image();
@@ -691,7 +1359,6 @@
             reader.readAsDataURL(file);
         }
 
-        // Validate strictly Google Drive HTTPS URLs
         function isValidDriveUrl(url) {
             try {
                 const parsed = new URL(url.trim());
@@ -737,6 +1404,12 @@
             return d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
         }
 
+        function canDeleteItem(item) {
+            if (!verifiedProfile) return false;
+            if (verifiedProfile.role === 'admin') return true;
+            return item.authorUid && currentAuthUser && item.authorUid === currentAuthUser.uid;
+        }
+
         function renderTable() {
             const q = (document.getElementById('searchAct').value || '').trim().toLowerCase();
             const fType = document.getElementById('filterType').value;
@@ -744,7 +1417,7 @@
 
             const filtered = activityList.filter(item => {
                 const matchType = fType === 'all' || item.type === fType;
-                const matchText = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
+                const matchText = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q) || (item.authorEmail || '').toLowerCase().includes(q);
                 return matchType && matchText;
             });
 
@@ -767,15 +1440,21 @@
                 const viewBtn = hasFile
                     ? `<button type="button" class="btn-action" onclick="openStoredFile('${escapeHtml(item.id)}')">👁️ เปิดดูรูป/ไฟล์</button>`
                     : `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-action">👁️ เปิดดู / โหลด</a>`;
+                const delBtn = canDeleteItem(item)
+                    ? `<button type="button" class="btn-action btn-del" onclick="deleteActivity('${escapeHtml(item.id)}')">ลบ</button>`
+                    : '';
+                const emailSub = (verifiedProfile && verifiedProfile.role === 'admin' && item.authorEmail)
+                    ? `<div style="font-size:0.74rem; color:#94a3b8;">${escapeHtml(item.authorEmail)}</div>`
+                    : '';
                 return `
                     <tr>
                         <td>📅 ${escapeHtml(formatThaiDate(item.date))}</td>
                         <td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)}</td>
                         <td><span class="badge-type ${t.cls}">${t.label}</span></td>
-                        <td>${escapeHtml(item.author || 'admin')}</td>
+                        <td>${escapeHtml(item.author || 'admin')}${emailSub}</td>
                         <td>
                             ${viewBtn}
-                            <button type="button" class="btn-action btn-del" onclick="deleteActivity('${escapeHtml(item.id)}')">ลบ</button>
+                            ${delBtn}
                         </td>
                     </tr>
                 `;
@@ -816,11 +1495,11 @@
         }
 
         function saveActivity() {
+            if (!requireUploaderAuth()) return;
             const date = document.getElementById('actDate').value;
             const title = document.getElementById('actTitle').value.trim();
             const type = pendingFileType || document.getElementById('actType').value;
             const url = document.getElementById('actUrl').value.trim();
-            const author = document.getElementById('actAuthor').value.trim() || 'admin';
 
             if (!date || !title) {
                 alert('กรุณากรอกวันที่และชื่อกิจกรรมให้ครบครับ');
@@ -837,7 +1516,10 @@
                 type,
                 url: pendingFileData ? '' : url,
                 fileData: pendingFileData || '',
-                author,
+                author: verifiedProfile.displayAuthor,
+                authorNo: verifiedProfile.no || '',
+                authorEmail: verifiedProfile.email || '',
+                authorUid: currentAuthUser ? currentAuthUser.uid : '',
                 createdAt: Date.now()
             };
 
@@ -848,13 +1530,18 @@
                 document.getElementById('fileCheckStatus').innerText = '';
                 pendingFileData = null;
                 pendingFileType = null;
-                alert('บันทึกกิจกรรมเรียบร้อยแล้วครับ!');
+                alert('✅ บันทึกกิจกรรมเรียบร้อยแล้วครับ!');
             }).catch(err => {
                 alert('บันทึกไม่สำเร็จ: ' + err.message);
             });
         }
 
         function deleteActivity(id) {
+            const item = activityList.find(x => x.id === id);
+            if (!item || !canDeleteItem(item)) {
+                alert('⚠️ คุณสามารถลบได้เฉพาะรายการที่ตนเองเป็นผู้บันทึกเท่านั้นครับ');
+                return;
+            }
             if (!confirm('ต้องการลบรายการกิจกรรมนี้ใช่หรือไม่?')) return;
             firebase.database().ref('activities/' + currentGroup + '/' + id).remove()
                 .catch(err => alert('ลบไม่สำเร็จ: ' + err.message));
@@ -864,12 +1551,7 @@
         loadActivities();
 
         firebase.auth().onAuthStateChanged(user => {
-            const adminLabel = document.querySelector('.admin-pill span');
-            if (user) {
-                if (adminLabel) adminLabel.innerText = 'admin';
-            } else {
-                if (adminLabel) adminLabel.innerText = 'ผู้เยี่ยมชม';
-            }
+            loadOrCheckUserProfile(user);
         });
     </script>
 </body>
