@@ -163,11 +163,32 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     .btn-logout svg { width: 14px; height: 14px; }
 }
 
-
+/* วิดีโอพื้นหลังกองเรือเคลื่อนไหว */
+.dir-video-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center 22%;
+    z-index: -2;
+    pointer-events: none;
+}
+.dir-video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 14, 34, 0.52);
+    z-index: -1;
+    pointer-events: none;
+}
 </style>
 
 </head>
 <body>
+<video class="dir-video-bg" autoplay loop muted playsinline>
+    <source src="fleet-bg.mp4" type="video/mp4">
+</video>
+<div class="dir-video-overlay"></div>
 <button type="button" class="btn-logout" onclick="logoutSystem()">
     <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
     ออกจากระบบ
