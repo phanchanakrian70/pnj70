@@ -440,6 +440,7 @@ body {
     <div class="search-input-group">
         <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น, สังกัด..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
         <button type="button" onclick="filterBook()" aria-label="ค้นหา"></button>
+                <button type="button" onclick="filterBook(); const q=document.getElementById('bookSearch'); const first=document.querySelector('#bookSearchResults [onclick], #bookSearchResults a, #bookSearchResults button'); if(q.value.trim() && first){ first.click(); } else { q.focus(); }" aria-label="ค้นหา"></button>
         <div id="bookSearchResults"></div>
     </div>
 
