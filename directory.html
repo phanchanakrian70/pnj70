@@ -181,6 +181,42 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     z-index: -1;
     pointer-events: none;
 }
+/* ธงราชนาวีซ้าย-ขวาพลิ้วไหวในกรอบทอง */
+.flag-inner-border {
+    position: relative;
+    overflow: hidden;
+}
+.navy-flag-large {
+    transform-origin: left center;
+    animation: navyFlagWave 4.2s ease-in-out infinite;
+    will-change: transform;
+}
+.flag-inner-border::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background: linear-gradient(
+        105deg,
+        rgba(255,255,255,0) 20%,
+        rgba(255,255,255,0.16) 45%,
+        rgba(0,0,0,0.14) 60%,
+        rgba(255,255,255,0) 80%
+    );
+    background-size: 200% 100%;
+    animation: navyFlagSheen 4.2s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes navyFlagWave {
+    0%   { transform: scale(1.07) skewY(0deg) rotateY(0deg); }
+    25%  { transform: scale(1.09) skewY(-1.6deg) rotateY(6deg); }
+    50%  { transform: scale(1.07) skewY(0.8deg) rotateY(-4deg); }
+    75%  { transform: scale(1.09) skewY(1.5deg) rotateY(5deg); }
+    100% { transform: scale(1.07) skewY(0deg) rotateY(0deg); }
+}
+@keyframes navyFlagSheen {
+    0%   { background-position: 120% 0; }
+    100% { background-position: -80% 0; }
+}
 </style>
 
 </head>
