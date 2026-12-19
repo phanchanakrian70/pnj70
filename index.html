@@ -516,15 +516,62 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     z-index: 3;
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
+.tribute-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #12161e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+.tribute-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    max-height: 100%;
+    line-height: 0;
+}
+.tribute-img {
+    display: block;
+    max-width: 96vw;
+    max-height: 94vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+}
+.tribute-enter-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 4.8%;
+    transform: translateX(-50%);
+    width: 24.5%;
+    height: 8.5%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-close-x.locked {
+    opacity: 0.25;
+    pointer-events: none;
+}
 </style>
 </head>
 <body>
+<div id="royalTributePopup" class="tribute-overlay">
+        <div class="tribute-wrap">
+        <img src="royal-tribute.jpg" alt="สถิตในดวงใจตราบนิจนิรันดร์" class="tribute-img">
+        <button type="button" class="tribute-enter-btn" onclick="enterFromTribute()" aria-label="เข้าสู่เว็บไซต์"></button>
+    </div>
+</div>
 <!-- ป๊อปอัปต้อนรับแบบสไลด์โชว์ 3 ภาพ (เลื่อนอัตโนมัติทุก 3 วินาที + ปุ่ม < > + กากบาทปิด) -->
-<div id="welcomePopup" class="modal-overlay" onclick="if(event.target===this) closeWelcome()">
+<div id="welcomePopup" class="modal-overlay">
     <div class="popup-box">
         <div class="popup-top">
             <div id="welcomeSlideTitle" class="popup-title">พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน</div>
-            <button type="button" class="btn-close-x" title="ปิดหน้าต่าง" onclick="closeWelcome()">✕</button>
+                        <button type="button" id="welcomeCloseBtn" class="btn-close-x locked" title="ปิดหน้าต่าง" onclick="closeWelcome()">x</button>
         </div>
 
         <div class="popup-carousel">
@@ -611,14 +658,28 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     </div>
 </div>
 <script>
-/* สไลด์โชว์ป๊อปอัปต้อนรับ 3 ภาพ (เลื่อนอัตโนมัติทุก 3 วินาที + วนลูปกลับภาพแรก) */
+/* ด่านที่ 1 (royalTributePopup) -> ด่านที่ 2 (สไลด์ 3 ภาพ ปลดล็อกปุ่มปิดเมื่อถึงภาพที่ 3) */
 let welcomeSlideIndex = 0;
 let welcomeSlideTimer = null;
+let welcomeCloseUnlocked = false;
+
+function enterFromTribute() {
+    const tribute = document.getElementById('royalTributePopup');
+    const welcome = document.getElementById('welcomePopup');
+    if (tribute) tribute.style.display = 'none';
+    if (welcome) welcome.style.display = 'flex';
+    welcomeCloseUnlocked = false;
+    const closeBtn = document.getElementById('welcomeCloseBtn');
+    if (closeBtn) closeBtn.classList.add('locked');
+    showWelcomeSlide(0);
+    resetWelcomeAutoSlide();
+}
 
 function showWelcomeSlide(index) {
     const slides = document.querySelectorAll('#welcomePopup .popup-slide');
     const dots = document.querySelectorAll('#welcomePopup .carousel-dot');
     const titleEl = document.getElementById('welcomeSlideTitle');
+    const closeBtn = document.getElementById('welcomeCloseBtn');
     if (!slides.length) return;
 
     welcomeSlideIndex = (index + slides.length) % slides.length;
@@ -630,6 +691,10 @@ function showWelcomeSlide(index) {
     });
     if (titleEl && slides[welcomeSlideIndex].dataset.title) {
         titleEl.textContent = slides[welcomeSlideIndex].dataset.title;
+    }
+    if (welcomeSlideIndex === slides.length - 1) {
+        welcomeCloseUnlocked = true;
+        if (closeBtn) closeBtn.classList.remove('locked');
     }
 }
 
@@ -656,6 +721,7 @@ function goToWelcomeSlide(index) {
 }
 
 function closeWelcome() {
+    if (!welcomeCloseUnlocked) return;
     if (welcomeSlideTimer) {
         clearInterval(welcomeSlideTimer);
         welcomeSlideTimer = null;
@@ -664,8 +730,9 @@ function closeWelcome() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const welcome = document.getElementById('welcomePopup');
+    if (welcome) welcome.style.display = 'none';
     showWelcomeSlide(0);
-    resetWelcomeAutoSlide();
 });
 
 function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
