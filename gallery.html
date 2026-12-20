@@ -853,6 +853,57 @@ box-sizing: border-box;
     -webkit-backdrop-filter: none !important;
     padding: 0 !important;
   }
+  /* 1. แบนเนอร์หัวข้อด้านบน: ธงราชนาวี + เรือฟริเกต */
+  .topbar, .hud-topbar {
+    background:
+      linear-gradient(180deg, rgba(4, 14, 28, 0.22), rgba(4, 14, 28, 0.38)),
+      url("topbar-navy-bg.jpg") center / cover no-repeat !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
+    min-height: 112px !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    text-align: center !important;
+  }
+  .topbar > *, .hud-topbar > * {
+    justify-content: center !important;
+  }
+
+  /* 2. พื้นหลังอาคารโรงเรียนพันจ่า + ภูเขาใต้ตราโรงเรียนมุมซ้ายบน */
+  .brand-box {
+    background:
+      linear-gradient(180deg, rgba(5, 16, 34, 0.38) 0%, rgba(6, 18, 38, 0.62) 60%, #071326 100%),
+      url("school-sidebar-bg.jpg") center top / cover no-repeat !important;
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* 3. กล่องยืนยันตัวตนเพื่อลงรูป: กระจกเข้มโปร่งแสงเข้าธีม HUD */
+  .uploader-status-bar {
+    background: rgba(6, 20, 42, 0.64) !important;
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(251, 191, 36, 0.25) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* 4. ลายเรดาร์ HUD ครบทั้ง 3 การ์ดสถิติ + ล้างกรอบวงกลมเดิม */
+  .stat-card {
+    background:
+      linear-gradient(160deg, rgba(6, 20, 42, 0.72), rgba(9, 28, 52, 0.64)),
+      url("hud-radar-bg.jpg") center / cover no-repeat !important;
+    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.14) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .stat-card .stat-icon {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
 </style>
 </head>
 <body>
@@ -899,7 +950,7 @@ box-sizing: border-box;
         <!-- Stat Cards -->
         <section class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d1)" stroke="#fff4ba" stroke-width="0.4" d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM12 10C10.34 10 9 11.34 9 13C9 14.66 10.34 16 12 16C13.66 16 15 14.66 15 13C15 11.34 13.66 10 12 10Z"/></svg></div>
+               <div class="stat-icon"><img src="kpi-camera-badge.png" alt="กิจกรรมทั้งหมด" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>
                 <div>
                     <div class="stat-label">รายการกิจกรรมทั้งหมด</div>
                     <div class="stat-value" id="statTotal">0</div>
@@ -907,8 +958,7 @@ box-sizing: border-box;
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d2)" stroke="#fff4ba" stroke-width="0.4" d="M17 10.5V7C17 6.45 16.55 6 16 6H4C3.45 6 3 6.45 3 7V17C3 17.55 3.45 18 4 18H16C16.55 18 17 17.55 17 17V13.5L21 17.5V6.5L17 10.5Z"/></svg></div>
-                <div>
+<div class="stat-icon"><img src="kpi-video-badge.png" alt="โฟลเดอร์วิดีโอ" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>                <div>
                     <div class="stat-label">โฟลเดอร์ Google Drive / วิดีโอ</div>
                     <div class="stat-value" id="statDrive">0</div>
                     <div class="stat-sub">พร้อมเปิดดูและดาวน์โหลด</div>
@@ -916,8 +966,7 @@ box-sizing: border-box;
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><svg width="38" height="38" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d3)" stroke="#fff4ba" stroke-width="0.35" d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2ZM10.94 15.54L7.4 12L8.81 10.59L10.93 12.71L15.17 8.47L16.58 9.88L10.94 15.54Z"/></svg></div>
-                <div>
-                    <div class="stat-label">อัปเดตล่าสุด</div>
+<div class="stat-icon"><img src="unity-4rooms.png" alt="รวมพลัง 4 ห้อง พจน.70" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>                    <div class="stat-label">อัปเดตล่าสุด</div>
                     <div class="stat-value" style="font-size:1.25rem;" id="statLatest">-</div>
                     <div class="stat-sub">ซิงค์ข้อมูลผ่าน Firebase</div>
                 </div>
