@@ -302,43 +302,7 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
             box-shadow: inset 0 1px 4px rgba(255,250,210,0.7), 0 0 24px rgba(255, 220, 100, 0.8), 0 8px 20px rgba(0,0,0,0.7);
         }
       /* กรอบธงแบบพิธีการ: เส้นทองแชมเปญบางคู่ + มุมเข้ากรอบหรู */
-.flag-ornate-frame {
-  position: relative !important;
-  padding: 5px !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  border: 1px solid rgba(226, 195, 118, 0.78) !important;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.6),
-    0 0 12px rgba(212, 175, 55, 0.12) !important;
-}
-.flag-ornate-frame::before,
-.flag-ornate-frame::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  z-index: 3;
-}
-.flag-ornate-frame::before {
-  top: -3px; left: -3px;
-  border-top: 2px solid #f0d78c;
-  border-left: 2px solid #f0d78c;
-}
-.flag-ornate-frame::after {
-  bottom: -3px; right: -3px;
-  border-bottom: 2px solid #f0d78c;
-  border-right: 2px solid #f0d78c;
-}
-.flag-inner-border {
-  padding: 0 !important;
-  border: 1px solid rgba(226, 195, 118, 0.38) !important;
-  border-radius: 2px !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-}
+
 .navy-flag-large {
   border-radius: 1px !important;
   border: none !important;
