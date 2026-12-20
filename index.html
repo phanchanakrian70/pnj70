@@ -1097,5 +1097,43 @@ function verifyPasscode() {
     });
   });
 </script>
+<script>
+  (function () {
+    // 1. ข้ามป็อปอัปรูปเสด็จและต้อนรับ เมื่อกดกลับมาจากหน้าเลือกห้อง
+    if (new URLSearchParams(window.location.search).get('skipPopup') === '1') {
+      document.addEventListener('DOMContentLoaded', () => {
+        const p1 = document.getElementById('royalTributePopup');
+        const p2 = document.getElementById('welcomePopup');
+        if (p1) p1.style.display = 'none';
+        if (p2) p2.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+    }
+
+    // 2. ถ้าปลดล็อกแล้ว (pnj70_unlocked) หรือยังมี Firebase Auth ค้างอยู่
+    // กด "เข้าสู่เว็บไซต์" ให้เข้า directory.html ได้เลยไม่ต้องกรอกรหัสซ้ำ
+    let firebaseSignedIn = false;
+    window.addEventListener('load', () => {
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        firebase.auth().onAuthStateChanged((user) => {
+          firebaseSignedIn = Boolean(user);
+        });
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const unlocked = sessionStorage.getItem('pnj70_unlocked') === 'true' || firebaseSignedIn;
+      if (!unlocked) return;
+      const btn = e.target.closest('button, a');
+      if (!btn) return;
+      const txt = (btn.innerText || '').trim();
+      if (txt.includes('เข้าสู่เว็บไซต์') || txt.includes('เข้าสู่ทำเนียบ') || txt.includes('เข้าสู่ระบบ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = 'directory.html';
+      }
+    }, true);
+  })();
+</script>
 </body>
 </html>
