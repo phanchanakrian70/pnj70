@@ -989,6 +989,14 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
   display: none !important;
   content: none !important;
 }
+/* บนมือถือ: เปลี่ยนมาใช้ภาพ 21:9 (topbar-navy-bg.jpg) เพื่อให้เห็นทั้งธงและเรือครบไม่โดนตัดขอบ */
+@media (max-width: 768px) {
+  .topbar {
+    background:
+      linear-gradient(180deg, rgba(4, 12, 26, 0.42), rgba(4, 12, 26, 0.62)),
+      url("topbar-navy-bg.jpg") center / cover no-repeat !important;
+  }
+}
 </style>
 </head>
 <body>
