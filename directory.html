@@ -302,43 +302,7 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
             box-shadow: inset 0 1px 4px rgba(255,250,210,0.7), 0 0 24px rgba(255, 220, 100, 0.8), 0 8px 20px rgba(0,0,0,0.7);
         }
       /* กรอบธงแบบพิธีการ: เส้นทองแชมเปญบางคู่ + มุมเข้ากรอบหรู */
-.flag-ornate-frame {
-  position: relative !important;
-  padding: 5px !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  border: 1px solid rgba(226, 195, 118, 0.78) !important;
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.6),
-    0 0 12px rgba(212, 175, 55, 0.12) !important;
-}
-.flag-ornate-frame::before,
-.flag-ornate-frame::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  z-index: 3;
-}
-.flag-ornate-frame::before {
-  top: -3px; left: -3px;
-  border-top: 2px solid #f0d78c;
-  border-left: 2px solid #f0d78c;
-}
-.flag-ornate-frame::after {
-  bottom: -3px; right: -3px;
-  border-bottom: 2px solid #f0d78c;
-  border-right: 2px solid #f0d78c;
-}
-.flag-inner-border {
-  padding: 0 !important;
-  border: 1px solid rgba(226, 195, 118, 0.38) !important;
-  border-radius: 2px !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  overflow: hidden !important;
-}
+
 .navy-flag-large {
   border-radius: 1px !important;
   border: none !important;
@@ -493,54 +457,7 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
 video:not(.navy-flag-large) {
   filter: brightness(0.78) contrast(1.22) saturate(1.28) !important;
 }
-/* คืนสีธงชาติสดใสเดิม + กรอบทหารเรือเรียบหรูแบบมีมิติ 3D */
-.flag-ornate-frame {
-  position: relative !important;
-  padding: 5px !important;
-  border-radius: 8px !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-bottom-color: rgba(0, 0, 0, 0.7) !important;
-  border-right-color: rgba(0, 0, 0, 0.65) !important;
-  background: linear-gradient(145deg, #273a54 0%, #101e33 45%, #070f1c 100%) !important;
-  clip-path: none !important;
-  box-shadow:
-    0 16px 34px rgba(0, 0, 0, 0.78),                 /* เงาลอยลึกใต้กรอบ */
-    0 4px 10px rgba(0, 0, 0, 0.6),                   /* เงาประชิดขอบ */
-    inset 0 1px 1px rgba(255, 255, 255, 0.24),       /* สันแสงโลหะด้านบน */
-    inset 0 -2px 4px rgba(0, 0, 0, 0.8) !important;  /* เงาโค้งด้านล่าง */
-  filter: none !important;
-}
-.flag-ornate-frame::before,
-.flag-ornate-frame::after {
-  display: none !important;
-  content: none !important;
-}
-.flag-inner-border {
-  position: relative !important;
-  padding: 1px !important;
-  border-radius: 5px !important;
-  border: none !important;
-  background: linear-gradient(135deg, #f3d98b 0%, #8a6a21 48%, #d4af37 100%) !important; /* ขลิบทองสะท้อนแสง */
-  clip-path: none !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75) !important;
-  overflow: hidden !important;
-}
-.flag-inner-border::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: 4px;
-  pointer-events: none;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45); /* เงาร่องกรอบด้านในเบาๆ ไม่บังสีธง */
-  z-index: 2;
-}
-.navy-flag-large {
-  border: none !important;
-  border-radius: 4px !important;
-  display: block !important;
-  clip-path: none !important;
-  filter: none !important; /* คืนสีธงชาติสดใสเหมือนเดิม 100% */
-}
+
 </style>
 
 <script>
