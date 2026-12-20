@@ -811,7 +811,7 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
         t2.textContent += line2.charAt(j++);
         setTimeout(typeLine2, speed);
       } else {
-        setTimeout(closeSplash, 18000);
+        setTimeout(closeSplash, 15000);
       }
     }
 
@@ -846,60 +846,7 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     setTimeout(startStep2, 4000);
   })();
 </script>
-<script>
-  (function () {
-    const splash = document.getElementById('pnjIntroSplash');
-    if (!splash) return;
 
-    if (new URLSearchParams(window.location.search).get('skipPopup') === '1') {
-      splash.remove();
-      return;
-    }
-
-    const line1 = 'ยินดีต้อนรับทุกท่านเข้าสู่';
-    const line2 = 'ทำเนียบรุ่นพันจ่านักเรียนประจำปี 2570';
-    const t1 = document.getElementById('introTxt1');
-    const t2 = document.getElementById('introTxt2');
-    const c1 = document.getElementById('introCur1');
-    const c2 = document.getElementById('introCur2');
-
-    let finished = false;
-    function closeSplash() {
-      if (finished) return;
-      finished = true;
-      splash.classList.add('fade-out');
-      setTimeout(() => splash.remove(), 1300);
-    }
-
-    splash.addEventListener('click', closeSplash);
-
-    let i = 0, j = 0;
-    const speed = 55;
-
-    function typeLine2() {
-      if (finished) return;
-      if (j < line2.length) {
-        t2.textContent += line2.charAt(j++);
-        setTimeout(typeLine2, speed);
-      } else {
-        setTimeout(closeSplash, 3500);
-      }
-    }
-
-    function typeLine1() {
-      if (finished) return;
-      if (i < line1.length) {
-        t1.textContent += line1.charAt(i++);
-        setTimeout(typeLine1, speed);
-      } else {
-        c1.style.display = 'none';
-        c2.style.display = 'inline-block';
-        setTimeout(typeLine2, 220);
-      }
-    }
-
-    setTimeout(typeLine1, 450);
-  })();
 </script>
 <div id="royalTributePopup" class="tribute-overlay">
         <div class="tribute-wrap">
