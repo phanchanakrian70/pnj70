@@ -995,18 +995,21 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
 @media (max-width: 768px) {
   .topbar {
     position: relative !important;
+   
     background:
       linear-gradient(180deg, rgba(4, 12, 26, 0.56), rgba(4, 12, 26, 0.72)),
       url("topbar-navy-bg.jpg") center / cover no-repeat !important;
     padding: 18px 14px 16px !important;
   }
   .topbar-left {
+        position: static !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
   }
   .topbar-left img {
+
     position: absolute !important;
     top: 4px !important;
     left: 2px !important;
