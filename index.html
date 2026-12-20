@@ -1170,6 +1170,19 @@ function verifyPasscode() {
       inset 0 0 0 3px rgba(246, 211, 101, 0.75),
       0 10px 24px rgba(0, 0, 0, 0.65);
   }
+  /* บนมือถือเท่านั้น: ย่อปุ่มให้เล็กลงและวางใต้ขอบล่างขวาของหน้าปก ไม่ทับปุ่มเข้าสู่เว็บไซต์ */
+  @media (max-width: 768px) {
+    #homeLogoutBtn {
+      font-size: 0.72rem !important;
+      padding: 5px 11px !important;
+      gap: 5px !important;
+      transform: translateY(38px) !important; /* ขยับลงไปอยู่ใต้ขอบล่างขวาของรูปหน้าปกบนพื้นกรมท่า */
+    }
+    #homeLogoutBtn svg {
+      width: 12px !important;
+      height: 12px !important;
+    }
+  }
 </style>
 
 <button type="button" id="homeLogoutBtn">
