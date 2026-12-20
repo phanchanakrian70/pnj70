@@ -991,12 +991,38 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
   content: none !important;
 }
 
-/* บนมือถือ: ใช้ภาพ 21:9 (topbar-navy-bg.jpg) เพื่อให้เห็นทั้งธงและเรือครบ */
+/* บนมือถือ: สมอเรือทองชิดมุมบนซ้ายสุด + ใช้ภาพ 21:9 เห็นครบทั้งธงและเรือ */
 @media (max-width: 768px) {
   .topbar {
+    position: relative !important;
     background:
-      linear-gradient(180deg, rgba(4, 12, 26, 0.42), rgba(4, 12, 26, 0.62)),
+      linear-gradient(180deg, rgba(4, 12, 26, 0.56), rgba(4, 12, 26, 0.72)),
       url("topbar-navy-bg.jpg") center / cover no-repeat !important;
+    padding: 18px 14px 16px !important;
+  }
+  .topbar-left {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .topbar-left img {
+    position: absolute !important;
+    top: 4px !important;
+    left: 2px !important;
+    width: 34px !important;
+    height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+    margin: 0 !important;
+    z-index: 5 !important;
+  }
+  .topbar-left h1,
+  .topbar-left .page-title,
+  .topbar-left div {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
   }
 }
 
