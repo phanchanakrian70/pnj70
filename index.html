@@ -1135,5 +1135,114 @@ function verifyPasscode() {
     }, true);
   })();
 </script>
+<style>
+  #homeLogoutBtn {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1.5px solid #d4af37;
+    background: rgba(7, 18, 34, 0.88);
+    color: #f3d98b;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 1px rgba(246, 211, 101, 0.25),
+      inset 0 0 0 2px rgba(7, 18, 34, 0.95),
+      inset 0 0 0 3px rgba(212, 175, 55, 0.45),
+      0 8px 20px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+  #homeLogoutBtn:hover {
+    transform: translateY(-2px);
+    color: #fff3c4;
+    box-shadow:
+      0 0 14px rgba(212, 175, 55, 0.45),
+      inset 0 0 0 2px rgba(7, 18, 34, 0.95),
+      inset 0 0 0 3px rgba(246, 211, 101, 0.75),
+      0 10px 24px rgba(0, 0, 0, 0.65);
+  }
+</style>
+
+<button type="button" id="homeLogoutBtn">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+    <polyline points="16 17 21 12 16 7"></polyline>
+    <line x1="21" y1="12" x2="9" y2="12"></line>
+  </svg>
+  ออกจากระบบ
+</button>
+
+<script>
+  (function () {
+    // 1. ข้ามป็อปอัปรูปเสด็จและต้อนรับ เมื่อกดกลับมาจากหน้าเลือกห้อง
+    if (new URLSearchParams(window.location.search).get('skipPopup') === '1') {
+      document.addEventListener('DOMContentLoaded', () => {
+        const p1 = document.getElementById('royalTributePopup');
+        const p2 = document.getElementById('welcomePopup');
+        if (p1) p1.style.display = 'none';
+        if (p2) p2.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+    }
+
+    // 2. เช็กสถานะล็อกอินจริง (pnj70_unlocked หรือ Firebase Auth)
+    let firebaseSignedIn = false;
+    const isLoggedIn = () =>
+      sessionStorage.getItem('pnj70_unlocked') === 'true' || firebaseSignedIn;
+
+    function updateLogoutBtn() {
+      const btn = document.getElementById('homeLogoutBtn');
+      if (btn) btn.style.display = isLoggedIn() ? 'inline-flex' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateLogoutBtn();
+      const logoutBtn = document.getElementById('homeLogoutBtn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          if (confirm('คุณต้องการออกจากระบบทำเนียบรุ่นใช่หรือไม่?')) {
+            sessionStorage.clear();
+            localStorage.clear();
+            if (typeof firebase !== 'undefined' && firebase.auth) {
+              firebase.auth().signOut();
+            }
+            window.location.href = 'index.html';
+          }
+        });
+      }
+    });
+
+    window.addEventListener('load', () => {
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        firebase.auth().onAuthStateChanged((user) => {
+          firebaseSignedIn = Boolean(user);
+          updateLogoutBtn();
+        });
+      }
+    });
+
+    // 3. ถ้าล็อกอินอยู่แล้ว กด "เข้าสู่เว็บไซต์" ให้เข้า directory.html เลยไม่ต้องกรอกรหัสซ้ำ
+    document.addEventListener('click', (e) => {
+      if (!isLoggedIn()) return;
+      const btn = e.target.closest('button, a');
+      if (!btn || btn.id === 'homeLogoutBtn') return;
+      const txt = (btn.innerText || '').trim();
+      if (txt.includes('เข้าสู่เว็บไซต์') || txt.includes('เข้าสู่ทำเนียบ') || txt.includes('เข้าสู่ระบบ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = 'directory.html';
+      }
+    }, true);
+  })();
+</script>
 </body>
 </html>
