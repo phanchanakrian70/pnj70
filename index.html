@@ -1194,7 +1194,25 @@ function verifyPasscode() {
       });
     }
 
-    // 2. เช็กสถานะล็อกอินจริง (pnj70_unlocked หรือ Firebase Auth)
+    // 2. ล็อกตำแหน่งปุ่ม "ออกจากระบบ" ไว้ในมุมล่างขวาของภาพหน้าปกพอดี
+    function pinToCover() {
+      const btn = document.getElementById('homeLogoutBtn');
+      if (!btn) return;
+      const imgs = Array.from(document.querySelectorAll('img')).filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 300 && r.height > 200;
+      });
+      const target = imgs.sort((a, b) => {
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return rb.width * rb.height - ra.width * ra.height;
+      })[0];
+      if (!target) return;
+      const r = target.getBoundingClientRect();
+      btn.style.right = Math.max(12, window.innerWidth - r.right + 18) + 'px';
+      btn.style.bottom = Math.max(12, window.innerHeight - r.bottom + 18) + 'px';
+    }
+
+    // 3. เช็กสถานะล็อกอินจริง (pnj70_unlocked หรือ Firebase Auth)
     let firebaseSignedIn = false;
     const isLoggedIn = () =>
       sessionStorage.getItem('pnj70_unlocked') === 'true' || firebaseSignedIn;
@@ -1202,10 +1220,12 @@ function verifyPasscode() {
     function updateLogoutBtn() {
       const btn = document.getElementById('homeLogoutBtn');
       if (btn) btn.style.display = isLoggedIn() ? 'inline-flex' : 'none';
+      pinToCover();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       updateLogoutBtn();
+      setTimeout(pinToCover, 200);
       const logoutBtn = document.getElementById('homeLogoutBtn');
       if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
@@ -1221,7 +1241,10 @@ function verifyPasscode() {
       }
     });
 
+    window.addEventListener('resize', pinToCover);
+    window.addEventListener('scroll', pinToCover);
     window.addEventListener('load', () => {
+      pinToCover();
       if (typeof firebase !== 'undefined' && firebase.auth) {
         firebase.auth().onAuthStateChanged((user) => {
           firebaseSignedIn = Boolean(user);
@@ -1230,7 +1253,7 @@ function verifyPasscode() {
       }
     });
 
-    // 3. ถ้าล็อกอินอยู่แล้ว กด "เข้าสู่เว็บไซต์" ให้เข้า directory.html เลยไม่ต้องกรอกรหัสซ้ำ
+    // 4. ถ้าล็อกอินอยู่แล้ว กด "เข้าสู่เว็บไซต์" ให้เข้า directory.html เลยไม่ต้องกรอกรหัสซ้ำ
     document.addEventListener('click', (e) => {
       if (!isLoggedIn()) return;
       const btn = e.target.closest('button, a');
@@ -1244,5 +1267,3 @@ function verifyPasscode() {
     }, true);
   })();
 </script>
-</body>
-</html>
