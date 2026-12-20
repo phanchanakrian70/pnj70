@@ -671,12 +671,26 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 </style>
 </head>
 <body>
-    <!-- หน้า Intro เปิดตัวแบบพิมพ์ดีดดิจิทัล (เด้งก่อนเมื่อเข้าจาก LINE / ข้ามเมื่อมี ?skipPopup=1) -->
+    <!-- หน้า Intro เปิดตัว 2 ชั้น: 1) ผู้จัดทำ 4 วิ -> 2) ตราโรงเรียน + พิมพ์ดีดดิจิทัล 3.5 วิ -->
 <style>
-  #pnjIntroSplash {
+  #pnjCreatorSplash {
     position: fixed;
     inset: 0;
     z-index: 2147483647 !important;
+    background: #040c1a url("intro-creator-bg.jpg") center / cover no-repeat;
+    opacity: 1;
+    transition: opacity 1s ease, visibility 1s ease;
+    cursor: pointer;
+  }
+  #pnjCreatorSplash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  #pnjIntroSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646 !important;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -737,11 +751,18 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
   .intro-skip-hint {
     position: absolute;
     bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
     font-size: 0.78rem;
     color: rgba(246, 223, 152, 0.65);
     letter-spacing: 0.5px;
+    white-space: nowrap;
   }
 </style>
+
+<div id="pnjCreatorSplash" aria-label="ผู้จัดทำและพัฒนาออกแบบ">
+  <div class="intro-skip-hint">แตะหน้าจอเพื่อข้าม</div>
+</div>
 
 <div id="pnjIntroSplash" aria-label="หน้าต้อนรับทำเนียบรุ่น พจน.70">
   <div class="intro-type-box">
@@ -751,6 +772,80 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
   <div class="intro-skip-hint">แตะหน้าจอเพื่อข้าม</div>
 </div>
 
+<script>
+  (function () {
+    const creator = document.getElementById('pnjCreatorSplash');
+    const splash = document.getElementById('pnjIntroSplash');
+    if (!creator || !splash) return;
+
+    // ข้ามทั้ง 2 หน้าอัตโนมัติเมื่อกด "กลับหน้าแรก" มาจากหน้าเลือกห้อง (?skipPopup=1)
+    if (new URLSearchParams(window.location.search).get('skipPopup') === '1') {
+      creator.remove();
+      splash.remove();
+      return;
+    }
+
+    const line1 = 'ยินดีต้อนรับทุกท่านเข้าสู่';
+    const line2 = 'ทำเนียบรุ่นพันจ่านักเรียนประจำปี 2570';
+    const t1 = document.getElementById('introTxt1');
+    const t2 = document.getElementById('introTxt2');
+    const c1 = document.getElementById('introCur1');
+    const c2 = document.getElementById('introCur2');
+
+    let step1Done = false;
+    let typingStarted = false;
+    let finished = false;
+    let i = 0, j = 0;
+    const speed = 55;
+
+    function closeSplash() {
+      if (finished) return;
+      finished = true;
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 1300);
+    }
+
+    function typeLine2() {
+      if (finished) return;
+      if (j < line2.length) {
+        t2.textContent += line2.charAt(j++);
+        setTimeout(typeLine2, speed);
+      } else {
+        setTimeout(closeSplash, 3500);
+      }
+    }
+
+    function typeLine1() {
+      if (finished) return;
+      if (i < line1.length) {
+        t1.textContent += line1.charAt(i++);
+        setTimeout(typeLine1, speed);
+      } else {
+        c1.style.display = 'none';
+        c2.style.display = 'inline-block';
+        setTimeout(typeLine2, 220);
+      }
+    }
+
+    function startStep2() {
+      if (step1Done) return;
+      step1Done = true;
+      creator.classList.add('fade-out');
+      setTimeout(() => creator.remove(), 1050);
+      if (!typingStarted) {
+        typingStarted = true;
+        setTimeout(typeLine1, 550);
+      }
+    }
+
+    // แตะหน้าจอเพื่อข้ามไปขั้นถัดไปทันที
+    creator.addEventListener('click', startStep2);
+    splash.addEventListener('click', closeSplash);
+
+    // แสดงรูปที่ 1 (ผู้จัดทำ) นาน 4 วินาที แล้วค่อยๆ ละลายเข้าสู่รูปที่ 2
+    setTimeout(startStep2, 4000);
+  })();
+</script>
 <script>
   (function () {
     const splash = document.getElementById('pnjIntroSplash');
