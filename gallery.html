@@ -998,6 +998,13 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
   }
 }
 url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;
+/* บังคับให้รูปแบนเนอร์พอดีกรอบ 100% บนจอ PC ไม่ล้นซ้าย-ขวา */
+@media (min-width: 769px) {
+  .topbar {
+    background-position: center center !important;
+    background-size: 100% 100% !important;
+  }
+}
 </style>
 </head>
 <body>
