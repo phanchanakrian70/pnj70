@@ -874,12 +874,23 @@ box-sizing: border-box;
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 215px;
+    width: 26% !important;
     background-image: url("topbar-navy-bg.jpg");
     background-repeat: no-repeat;
-    background-size: auto 112%;
+    background-size: cover !important;
+    background-position: center !important;
     pointer-events: none;
     z-index: 0;
+  }
+  .topbar::before, .hud-topbar::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  }
+  .topbar::after, .hud-topbar::after {
+    right: 0;
+    -webkit-mask-image: linear-gradient(270deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 88%, transparent 100%);
   }
   .topbar::before, .hud-topbar::before {
     left: 0;
