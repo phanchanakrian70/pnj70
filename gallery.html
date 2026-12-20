@@ -853,35 +853,7 @@ box-sizing: border-box;
     -webkit-backdrop-filter: none !important;
     padding: 0 !important;
   }
-  /* 1. แบนเนอร์หัวข้อด้านบน: ธงราชนาวี + เรือฟริเกต */
- .topbar::before, .topbar::after,
-  .hud-topbar::before, .hud-topbar::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 215px !important;
-    background-image: url("topbar-navy-bg.jpg");
-    background-repeat: no-repeat;
-    background-size: auto 108% !important;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .topbar::before, .hud-topbar::before {
-    left: 0;
-    background-position: left center;
-    -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 68%, transparent 100%);
-  }
-  .topbar::after, .hud-topbar::after {
-    right: 0;
-    background-position: right center;
-    -webkit-mask-image: linear-gradient(270deg, #000 68%, transparent 100%);
-    mask-image: linear-gradient(270deg, #000 68%, transparent 100%);
-  }
-    align-items: center !important;
-    gap: 12px !important;
-    text-align: center !important;
+  /* 1. แบนเนอร์หัวข้อ: ธงซ้าย 1 ผืน + เรือขวา 1 ลำ อยู่ข้างในกรอบพอดี */
   .topbar, .hud-topbar {
     position: relative !important;
     overflow: hidden !important;
@@ -896,52 +868,36 @@ box-sizing: border-box;
     gap: 10px !important;
     text-align: center !important;
   }
-  .topbar > *, .hud-topbar > * {
-    justify-content: center !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-  }
-   
   .topbar::before, .topbar::after,
   .hud-topbar::before, .hud-topbar::after {
     content: "";
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 195px !important;
+    width: 215px;
     background-image: url("topbar-navy-bg.jpg");
     background-repeat: no-repeat;
-    background-size: auto 112% !important;
+    background-size: auto 112%;
     pointer-events: none;
     z-index: 0;
   }
   .topbar::before, .hud-topbar::before {
     left: 0;
     background-position: left center;
-    -webkit-mask-image: linear-gradient(90deg, #000 58%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 65%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 65%, transparent 100%);
   }
   .topbar::after, .hud-topbar::after {
     right: 0;
     background-position: right center;
-    -webkit-mask-image: linear-gradient(270deg, #000 58%, transparent 100%);
-    mask-image: linear-gradient(270deg, #000 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(270deg, #000 65%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 65%, transparent 100%);
   }
   .topbar > *, .hud-topbar > * {
     position: relative;
     z-index: 1;
     justify-content: center !important;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-  }
-    align-items: center !important;
-    gap: 12px !important;
-    text-align: center !important;
-  }
-  .topbar > *, .hud-topbar > * {
-    justify-content: center !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-  }
-  .topbar > *, .hud-topbar > * {
-    justify-content: center !important;
   }
 
   /* 2. พื้นหลังอาคารโรงเรียนพันจ่า + ภูเขาใต้ตราโรงเรียนมุมซ้ายบน */
@@ -961,7 +917,7 @@ box-sizing: border-box;
     -webkit-backdrop-filter: blur(8px);
   }
 
-  /* 4. ลายเรดาร์ HUD ครบทั้ง 3 การ์ดสถิติ + ล้างกรอบวงกลมเดิม */
+  /* 4. ลายเรดาร์ HUD ครบทั้ง 3 การ์ดสถิติ + ล้างกรอบซ้อน */
   .stat-card {
     background:
       linear-gradient(160deg, rgba(6, 20, 42, 0.72), rgba(9, 28, 52, 0.64)),
@@ -977,6 +933,15 @@ box-sizing: border-box;
     box-shadow: none !important;
     width: auto !important;
     height: auto !important;
+    padding: 0 !important;
+  }
+  .stat-card > div:not(.stat-icon) {
+    background: none !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     padding: 0 !important;
   }
 </style>
