@@ -671,6 +671,141 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 </style>
 </head>
 <body>
+    <!-- หน้า Intro เปิดตัวแบบพิมพ์ดีดดิจิทัล (เด้งก่อนเมื่อเข้าจาก LINE / ข้ามเมื่อมี ?skipPopup=1) -->
+<style>
+  #pnjIntroSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 48%, rgba(4, 12, 26, 0.25), rgba(4, 12, 26, 0.55)),
+      url("intro-splash-bg.jpg") center / cover no-repeat,
+      #040c1a;
+    opacity: 1;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+    cursor: pointer;
+    padding: 20px;
+    text-align: center;
+  }
+  #pnjIntroSplash.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .intro-type-box {
+    max-width: 92vw;
+    margin-top: 2vh;
+  }
+  .intro-line-1 {
+    font-size: clamp(1.25rem, 4.2vw, 2.6rem);
+    font-weight: 700;
+    color: #f6df98;
+    letter-spacing: 0.5px;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, 0.9),
+      0 0 22px rgba(212, 175, 55, 0.55);
+    min-height: 1.4em;
+  }
+  .intro-line-2 {
+    font-size: clamp(1.05rem, 3.2vw, 2.05rem);
+    font-weight: 600;
+    color: #ffe9a8;
+    margin-top: 8px;
+    letter-spacing: 0.4px;
+    text-shadow:
+      0 2px 12px rgba(0, 0, 0, 0.95),
+      0 0 18px rgba(56, 189, 248, 0.35);
+    min-height: 1.4em;
+  }
+  .intro-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: #f6df98;
+    margin-left: 4px;
+    vertical-align: -0.14em;
+    box-shadow: 0 0 10px rgba(246, 223, 152, 0.9);
+    animation: introBlink 0.7s step-end infinite;
+  }
+  @keyframes introBlink {
+    50% { opacity: 0; }
+  }
+  .intro-skip-hint {
+    position: absolute;
+    bottom: 18px;
+    font-size: 0.78rem;
+    color: rgba(246, 223, 152, 0.65);
+    letter-spacing: 0.5px;
+  }
+</style>
+
+<div id="pnjIntroSplash" aria-label="หน้าต้อนรับทำเนียบรุ่น พจน.70">
+  <div class="intro-type-box">
+    <div class="intro-line-1"><span id="introTxt1"></span><span id="introCur1" class="intro-cursor"></span></div>
+    <div class="intro-line-2"><span id="introTxt2"></span><span id="introCur2" class="intro-cursor" style="display:none;"></span></div>
+  </div>
+  <div class="intro-skip-hint">แตะหน้าจอเพื่อข้าม</div>
+</div>
+
+<script>
+  (function () {
+    const splash = document.getElementById('pnjIntroSplash');
+    if (!splash) return;
+
+    if (new URLSearchParams(window.location.search).get('skipPopup') === '1') {
+      splash.remove();
+      return;
+    }
+
+    const line1 = 'ยินดีต้อนรับทุกท่านเข้าสู่';
+    const line2 = 'ทำเนียบรุ่นพันจ่านักเรียนประจำปี 2570';
+    const t1 = document.getElementById('introTxt1');
+    const t2 = document.getElementById('introTxt2');
+    const c1 = document.getElementById('introCur1');
+    const c2 = document.getElementById('introCur2');
+
+    let finished = false;
+    function closeSplash() {
+      if (finished) return;
+      finished = true;
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 1300);
+    }
+
+    splash.addEventListener('click', closeSplash);
+
+    let i = 0, j = 0;
+    const speed = 55;
+
+    function typeLine2() {
+      if (finished) return;
+      if (j < line2.length) {
+        t2.textContent += line2.charAt(j++);
+        setTimeout(typeLine2, speed);
+      } else {
+        setTimeout(closeSplash, 3500);
+      }
+    }
+
+    function typeLine1() {
+      if (finished) return;
+      if (i < line1.length) {
+        t1.textContent += line1.charAt(i++);
+        setTimeout(typeLine1, speed);
+      } else {
+        c1.style.display = 'none';
+        c2.style.display = 'inline-block';
+        setTimeout(typeLine2, 220);
+      }
+    }
+
+    setTimeout(typeLine1, 450);
+  })();
+</script>
 <div id="royalTributePopup" class="tribute-overlay">
         <div class="tribute-wrap">
         <img src="royal-tribute.jpg" alt="สถิตในดวงใจตราบนิจนิรันดร์" class="tribute-img">
