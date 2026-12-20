@@ -758,6 +758,26 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     letter-spacing: 0.5px;
     white-space: nowrap;
   }
+  /* บนมือถือเท่านั้น: ย่อภาพให้เห็นครบทั้ง 4 ห้อง (ห้อง ๑–๔) และเรือ 2 ลำไม่โดนตัดขอบ */
+  @media (max-width: 768px) {
+    #pnjIntroSplash {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% 50%, rgba(4, 12, 26, 0.2), rgba(4, 12, 26, 0.45)),
+        url("intro-splash-bg.jpg") center / contain no-repeat,
+        linear-gradient(180deg, #061428 0%, #030a16 100%) !important;
+    }
+    #pnjCreatorSplash {
+      background:
+        url("intro-creator-bg.jpg") center / contain no-repeat,
+        linear-gradient(180deg, #061428 0%, #030a16 100%) !important;
+    }
+    .intro-line-1 {
+      font-size: clamp(1rem, 4.8vw, 1.4rem) !important;
+    }
+    .intro-line-2 {
+      font-size: clamp(0.88rem, 4vw, 1.18rem) !important;
+    }
+  }
 </style>
 
 <div id="pnjCreatorSplash" aria-label="ผู้จัดทำและพัฒนาออกแบบ">
@@ -842,8 +862,8 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     creator.addEventListener('click', startStep2);
     splash.addEventListener('click', closeSplash);
 
-    // แสดงรูปที่ 1 (ผู้จัดทำ) นาน 7 วินาที แล้วค่อยๆ ละลายเข้าสู่รูปที่ 2
-    setTimeout(startStep2, 7000);
+    // แสดงรูปที่ 1 (ผู้จัดทำ) นาน 5 วินาที แล้วค่อยๆ ละลายเข้าสู่รูปที่ 2
+    setTimeout(startStep2, 5000);
   })();
 </script>
 
