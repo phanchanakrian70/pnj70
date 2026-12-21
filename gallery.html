@@ -1845,7 +1845,16 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                 pdf:   { label: 'เอกสาร PDF', cls: 'type-pdf' },
                 video: { label: 'วิดีโอ', cls: 'type-video' }
             };
-
+const groupLogoMap = {
+    all: 'pnj-school-crest.png',
+    room1: 'ตราห้อง1.png',
+    room2: 'ตราห้อง2.png',
+    room3: 'ตราห้อง3.png',
+    room4: 'ตราห้อง4.png',
+    admin: 'นักเรียนปกครอง.png',
+    commander: 'รูปตราผู้บังคับบัญชา.png'
+};
+const roomLogoSrc = groupLogoMap[currentGroup] || 'pnj-school-crest.png';
             tbody.innerHTML = filtered.map(item => {
                 const t = typeMap[item.type] || typeMap.drive;
                 const hasFile = item.fileData && (item.fileData.startsWith('data:image/') || item.fileData.startsWith('data:application/pdf'));
@@ -1862,8 +1871,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                 return `
                     <tr>
                         <td>📅 ${escapeHtml(formatThaiDate(item.date))}</td>
-                        <td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)}</td>
-                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
+<td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)} <img src="${roomLogoSrc}" alt="" style="width:24px; height:24px; object-fit:contain; vertical-align:middle; margin-left:6px;"></td>                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
                         <td>${escapeHtml(item.author || 'admin')}${emailSub}</td>
                         <td>
                             ${viewBtn}
