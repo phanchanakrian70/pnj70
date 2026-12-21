@@ -815,6 +815,29 @@ document.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") changeSpread(1);
     if (e.key === "ArrowLeft") changeSpread(-1);
 });
+function fitMobileStage() {
+    const stage = document.querySelector('.stage');
+    if (!stage) return;
+    const vw = window.innerWidth;
+    if (vw < 600) {
+        const baseW = 1000;
+        const scale = vw / baseW;
+        stage.style.width = baseW + 'px';
+        stage.style.maxWidth = 'none';
+        stage.style.flexShrink = '0';
+        stage.style.transform = `scale(${scale})`;
+        stage.style.transformOrigin = 'center center';
+    } else {
+        stage.style.width = '';
+        stage.style.maxWidth = '';
+        stage.style.flexShrink = '';
+        stage.style.transform = '';
+        stage.style.transformOrigin = '';
+    }
+}
+window.addEventListener('resize', fitMobileStage);
+window.addEventListener('orientationchange', fitMobileStage);
+fitMobileStage();
 </script>
 
 </body>
