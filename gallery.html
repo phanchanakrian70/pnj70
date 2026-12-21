@@ -320,7 +320,7 @@
 
         .form-grid {
             display: grid;
-       grid-template-columns: 1fr 1.5fr 1fr;
+            grid-template-columns: 160px 1fr 180px;
             gap: 12px;
             margin-bottom: 12px;
         }
@@ -338,8 +338,7 @@
             margin-bottom: 4px;
         }
         .field input, .field select {
-            width: 100%;min-width: 0;
-box-sizing: border-box;
+            width: 100%;
             padding: 9px 12px;
             border-radius: 8px;
             border: 1px solid #cbd5e1;
@@ -348,7 +347,6 @@ box-sizing: border-box;
             font-size: 0.94rem;
             color: #0f172a;
         }
-        .field input[type="date"] { -webkit-appearance: none; appearance: none; display: block; max-width: 100%; }
         .field input[readonly] {
             background: #e2e8f0;
             color: #1e293b;
@@ -373,7 +371,8 @@ box-sizing: border-box;
         .file-check-row {
             margin-top: 12px;
             padding-top: 12px;
-border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */            display: flex;
+            border-top: 1px dashed #cba85a;
+            display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
@@ -681,409 +680,6 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
             table { display: block; overflow-x: auto; }
         }
     </style>
-    <style id="pnj70-hud-theme">
-  /* 1. แถบหัวข้อด้านบน */
-  .hud-topbar {
-    background: linear-gradient(135deg, rgba(6, 20, 42, 0.88), rgba(10, 30, 58, 0.82)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(251, 191, 36, 0.25) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  /* 2. การ์ดสถิติ 3 ช่อง (กล้อง / วิดีโอ / โล่อัปเดต) */
-  .hud-kpi-card {
-    background: linear-gradient(160deg, rgba(7, 22, 46, 0.88), rgba(9, 28, 52, 0.80)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.38) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.12) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  /* 3. กล่องอัปโหลดหลัก -- พื้นหลังเรดาร์ HUD ฟ้า-ส้ม ไม่มีลายน้ำ */
-  .hud-upload-card {
-    background:
-       linear-gradient(180deg, rgba(4, 14, 30, 0.48), rgba(5, 16, 34, 0.62)),
-      url("hud-radar-bg.jpg") center / cover no-repeat !important;
-    border: 1.5px solid rgba(56, 189, 248, 0.50) !important;
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.55),
-      0 0 24px rgba(56, 189, 248, 0.16),
-      inset 0 0 0 1px rgba(251, 191, 36, 0.18) !important;
-    color: #e2e8f0 !important;
-  }
-  .hud-upload-card label,
-  .hud-upload-card p,
-  .hud-upload-card li,
-  .hud-upload-card span,
-  .hud-upload-card h3,
-  .hud-upload-card h4 {
-    color: #e2e8f0;
-  }
-
-  /* ช่องกรอกข้อมูลในกล่องอัปโหลด */
-  .hud-upload-card input[type="text"],
-  .hud-upload-card input[type="url"],
-  .hud-upload-card input[type="date"],
-  .hud-upload-card select,
-  .hud-upload-card textarea {
-    background: rgba(6, 18, 36, 0.82) !important;
-    color: #f8fafc !important;
-    border: 1px solid rgba(148, 163, 184, 0.42) !important;
-  }
-  .hud-upload-card input::placeholder,
-  .hud-upload-card textarea::placeholder {
-    color: #94a3b8 !important;
-  }
-  .hud-upload-card input:focus,
-  .hud-upload-card select:focus,
-  .hud-upload-card textarea:focus {
-    outline: none !important;
-    border-color: rgba(56, 189, 248, 0.85) !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18) !important;
-  }
-
-  /* 4. กล่องคำแนะนำ + ตรา NUY NAVY วงกลมแทนโล่แดง */
-  .hud-guide-box {
-    display: flex !important;
-    align-items: center !important;
-    gap: 16px !important;
-    background: rgba(6, 20, 42, 0.78) !important;
-    border: 1px solid rgba(251, 191, 36, 0.45) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.14) !important;
-    padding: 14px 18px !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .hud-guide-emblem {
-    width: 88px !important;
-    height: 88px !important;
-    min-width: 88px !important;
-    border-radius: 50% !important;
-    object-fit: contain !important;
-    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45)) drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
-  }
-  @media (max-width: 640px) {
-    .hud-guide-box {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-    }
-    .hud-guide-emblem {
-      width: 72px !important;
-      height: 72px !important;
-      min-width: 72px !important;
-    }
-  }
-
-  /* 5. ปุ่มเลือกไฟล์จากเครื่อง + ไอคอนโฟลเดอร์สีเหลืองทอง */
-  .hud-file-btn {
-    background: rgba(15, 29, 52, 0.88) !important;
-    color: #f8fafc !important;
-    border: 1px solid rgba(251, 191, 36, 0.55) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
-  }
-  .hud-folder-icon {
-    color: #facc15 !important;
-    filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
-  }
-
-  /* 6. กล่องตารางประวัติด้านล่าง */
-  .hud-history-card {
-    background: linear-gradient(180deg, rgba(6, 18, 38, 0.90), rgba(4, 12, 26, 0.92)) !important;
-    border: 1px solid rgba(56, 189, 248, 0.32) !important;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
-  }
-
-  /* 7. ขยายตราประจำห้องในแถบซ้ายให้ใหญ่และเด่นขึ้น */
-  .hud-room-badge {
-    width: 62px !important;
-    height: 62px !important;
-    min-width: 62px !important;
-    object-fit: contain !important;
-    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35));
-    transition: transform 0.2s ease;
-  }
-  .hud-room-item:hover .hud-room-badge {
-    transform: scale(1.06);
-  }
-     /* ทับพื้นหลังแถบหัวข้อ + 3 การ์ดสถิติ ให้มีลายเรดาร์บาง ๆ */
-  .hud-topbar {
-    background:
-      linear-gradient(135deg, rgba(6, 20, 42, 0.78), rgba(10, 30, 58, 0.72)),
-      url("hud-radar-bg.jpg") center / cover no-repeat !important;
-    border: 1px solid rgba(56, 189, 248, 0.42) !important;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(251, 191, 36, 0.28) !important;
-  }
-  .hud-kpi-card {
-    background:
-      linear-gradient(160deg, rgba(6, 20, 42, 0.76), rgba(9, 28, 52, 0.68)),
-      url("hud-radar-bg.jpg") center / cover no-repeat !important;
-    border: 1px solid rgba(56, 189, 248, 0.42) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.14) !important;
-  }
-  /* ปรับสีตัวหนังสือในกล่องคำแนะนำให้อ่านชัด */
-  .hud-guide-box,
-  .hud-guide-box * {
-    color: #e2e8f0 !important;
-  }
-  .hud-guide-box strong,
-  .hud-guide-box b {
-    color: #fbbf24 !important;
-  }
-    /* ใส่พื้นหลังเรดาร์ให้ครบทั้ง 3 การ์ดสถิติ */
-  .stat-card {
-    background:
-      linear-gradient(160deg, rgba(6, 20, 42, 0.72), rgba(9, 28, 52, 0.64)),
-      url("hud-radar-bg.jpg") center / cover no-repeat !important;
-    border: 1px solid rgba(56, 189, 248, 0.42) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 14px rgba(56, 189, 248, 0.14) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-        /* ล้างกรอบฟ้า + รอยเบลอ + พื้นหลังซ้อนข้างในทั้ง 3 การ์ดสถิติ */
-  .stat-card > div:not(.stat-icon),
-  .stat-card .hud-kpi-card {
-    background: none !important;
-    background-image: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    padding: 0 !important;
-  }
-  /* 1. แบนเนอร์หัวข้อ: ธงซ้าย 1 ผืน + เรือขวา 1 ลำ อยู่ข้างในกรอบพอดี */
-  .topbar, .hud-topbar {
-    position: relative !important;
-    overflow: hidden !important;
-    background: #061121 !important;
-    border: 1px solid rgba(56, 189, 248, 0.42) !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45) !important;
-    min-height: 155px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 10px !important;
-    text-align: center !important;
-  }
-  .topbar::before, .topbar::after,
-  .hud-topbar::before, .hud-topbar::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 26% !important;
-    background-image: url("topbar-navy-bg.jpg");
-    background-repeat: no-repeat;
-    background-size: cover !important;
-    background-position: center !important;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .topbar::before, .hud-topbar::before {
-    left: 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 97%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 97%, transparent 100%);
-  }
-  .topbar::after, .hud-topbar::after {
-    right: 0;
-    -webkit-mask-image: linear-gradient(270deg, #000 97%, transparent 100%);
-    mask-image: linear-gradient(270deg, #000 97%, transparent 100%);
-  }
-  
-  .topbar > *, .hud-topbar > * {
-    position: relative;
-    z-index: 1;
-    justify-content: center !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-  }
-
-  /* 2. พื้นหลังอาคารโรงเรียนพันจ่า + ภูเขาใต้ตราโรงเรียนมุมซ้ายบน */
-  .brand-box {
-    background:
-      linear-gradient(180deg, rgba(5, 16, 34, 0.38) 0%, rgba(6, 18, 38, 0.62) 60%, #071326 100%),
-      url("school-sidebar-bg.jpg") center top / cover no-repeat !important;
-    border-radius: 0 0 12px 12px;
-  }
-
-  /* 3. กล่องยืนยันตัวตนเพื่อลงรูป: กระจกเข้มโปร่งแสงเข้าธีม HUD */
-  .uploader-status-bar {
-    background: rgba(6, 20, 42, 0.64) !important;
-    border: 1px solid rgba(56, 189, 248, 0.45) !important;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(251, 191, 36, 0.25) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  /* หรี่ความสว่างลายเรดาร์ในการ์ดและฟอร์มให้ตัวหนังสือคมชัด สบายตาขึ้น */
-.stat-card {
-  background-image:
-    linear-gradient(135deg, rgba(4, 14, 30, 0.72), rgba(4, 14, 30, 0.78)),
-    url("hud-radar-bg.jpg") !important;
-}
-.upload-panel {
-  background-image:
-    linear-gradient(180deg, rgba(4, 14, 30, 0.78), rgba(4, 14, 30, 0.85)),
-    url("hud-radar-bg.jpg") !important;
-}
-  .stat-card .stat-icon {
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 !important;
-  }
-  .stat-card > div:not(.stat-icon) {
-    background: none !important;
-    background-image: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    padding: 0 !important;
-  }
-  /* ทำให้หัวข้อบนในการ์ด 3 ใบ (รายการกิจกรรมทั้งหมด / โฟลเดอร์ / อัปเดตล่าสุด) คมชัด */
-.stat-card .stat-label {
-  color: #f4d27a !important;        /* สีทองแชมเปญ (ถ้าอยากได้ขาวสว่างเปลี่ยนเป็น #f1f5f9) */
-  font-weight: 600 !important;
-  opacity: 1 !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
-}
-/* ปรับแบนเนอร์หัวข้อให้ไร้รอยต่อ + แสงทองนุ่มๆ ตรงกลาง + เส้นทองบางบน-ล่าง */
-.topbar {
-  background:
-    linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.72) 50%, transparent 100%) top / 70% 1px no-repeat,
-    linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.72) 50%, transparent 100%) bottom / 70% 1px no-repeat,
-    radial-gradient(ellipse 46% 85% at 50% 45%, rgba(212, 175, 55, 0.14), rgba(14, 42, 74, 0.55) 55%, #050f1e 100%) !important;
-  border: 1px solid rgba(56, 189, 248, 0.25) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
-}
-
-/* ลบรอยตัดแข็งด้านในของธงและเรือซ้าย-ขวา ให้เฟดเนียนกลืนไปกับตรงกลาง */
-.topbar::before {
-  width: 34% !important;
-  -webkit-mask-image: linear-gradient(90deg, #000 52%, transparent 100%) !important;
-  mask-image: linear-gradient(90deg, #000 52%, transparent 100%) !important;
-}
-.topbar::after {
-  width: 34% !important;
-  -webkit-mask-image: linear-gradient(270deg, #000 52%, transparent 100%) !important;
-  mask-image: linear-gradient(270deg, #000 52%, transparent 100%) !important;
-}
-/* แบนเนอร์หัวข้อเต็มผืนไร้รอยต่อ + เส้นทองบางบน-ล่าง */
-/* แบนเนอร์หัวข้อเต็มผืนไร้รอยต่อ + เส้นทองบางบน-ล่าง (PC) */
-.topbar {
-  background:
-    linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) top / 68% 1px no-repeat,
-    linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) bottom / 68% 1px no-repeat,
-    radial-gradient(ellipse 42% 95% at 50% 50%, rgba(4, 12, 26, 0.58), rgba(4, 12, 26, 0.22) 70%, rgba(4, 12, 26, 0.12) 100%),
-    url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
-}
-
-/* ปิดภาพธงซ้าย-ขวาชุดเก่า ไม่ให้ซ้อนหรือโดนเฟดกินขอบ */
-.topbar::before,
-.topbar::after {
-  display: none !important;
-  content: none !important;
-}
-
-/* บนมือถือ: สมอเรือทองชิดมุมบนซ้ายสุด + ใช้ภาพ 21:9 เห็นครบทั้งธงและเรือ */
-@media (max-width: 768px) {
-  .topbar {
-    position: relative !important;
-   
-    background:
-      linear-gradient(180deg, rgba(4, 12, 26, 0.56), rgba(4, 12, 26, 0.72)),
-      url("topbar-navy-bg.jpg") center / cover no-repeat !important;
-    padding: 18px 14px 16px !important;
-  }
-  .topbar-left {
-        position: static !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-  }
-  .topbar-left img {
-
-    position: absolute !important;
-    top: 4px !important;
-    left: 2px !important;
-    width: 34px !important;
-    height: 34px !important;
-    max-width: 34px !important;
-    max-height: 34px !important;
-    margin: 0 !important;
-    z-index: 5 !important;
-  }
-  .topbar-left h1,
-  .topbar-left .page-title,
-  .topbar-left div {
-    font-size: 1.05rem !important;
-    line-height: 1.35 !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
-  }
-}
-
-/* บน iPad (769px - 1400px): ขยายสมอทองวางระหว่างธงซ้ายกับเรือซ้าย + จัดหัวข้อกลางท้องฟ้าเป๊ะ */
-@media (min-width: 769px) and (max-width: 1400px) {
-  .topbar {
-    position: relative !important;
-    box-sizing: border-box !important;
-    padding: 16px 26% !important;
-    background:
-      linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) top / 68% 1px no-repeat,
-      linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) bottom / 68% 1px no-repeat,
-      radial-gradient(ellipse 38% 95% at 50% 50%, rgba(4, 12, 26, 0.80), rgba(4, 12, 26, 0.38) 68%, rgba(4, 12, 26, 0.12) 100%),
-      url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;
-  }
-  .topbar-left {
-    position: static !important;
-    max-width: 100% !important;
-    justify-content: center !important;
-    text-align: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-  }
-  /* สมอเรือทองใหญ่ขึ้น ลอยอยู่ระหว่างธงซ้ายกับเรือซ้าย ยกขึ้นด้านบน */
-  .topbar-left img {
-    position: absolute !important;
-    top: 10px !important;
-    left: 11.5% !important;
-    width: 52px !important;
-    height: 52px !important;
-    max-width: 52px !important;
-    max-height: 52px !important;
-    margin: 0 !important;
-    z-index: 5 !important;
-  }
-  .topbar-right {
-    max-width: 100% !important;
-    justify-content: center !important;
-    text-align: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-  }
-  .topbar h1,
-  .topbar h2,
-  .topbar .page-title,
-  .topbar-left span,
-  .topbar-left div {
-    font-size: clamp(0.84rem, 1.35vw, 1.02rem) !important;
-    line-height: 1.3 !important;
-    white-space: normal !important;
-  }
-  #thaiDatePill,
-  #topUserPill {
-    font-size: 0.75rem !important;
-    padding: 4px 10px !important;
-  }
-}
-</style>
 </head>
 <body>
 
@@ -1129,7 +725,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
         <!-- Stat Cards -->
         <section class="stats-grid">
             <div class="stat-card">
-               <div class="stat-icon"><img src="kpi-camera-badge.png" alt="กิจกรรมทั้งหมด" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>
+                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d1)" stroke="#fff4ba" stroke-width="0.4" d="M9 3L7.17 5H4C2.9 5 2 5.9 2 7V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V7C22 5.9 21.1 5 20 5H16.83L15 3H9ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18ZM12 10C10.34 10 9 11.34 9 13C9 14.66 10.34 16 12 16C13.66 16 15 14.66 15 13C15 11.34 13.66 10 12 10Z"/></svg></div>
                 <div>
                     <div class="stat-label">รายการกิจกรรมทั้งหมด</div>
                     <div class="stat-value" id="statTotal">0</div>
@@ -1137,20 +733,21 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                 </div>
             </div>
             <div class="stat-card">
-<div class="stat-icon"><img src="kpi-video-badge.png" alt="โฟลเดอร์วิดีโอ" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>                <div>
+                <div class="stat-icon"><svg width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d2)" stroke="#fff4ba" stroke-width="0.4" d="M17 10.5V7C17 6.45 16.55 6 16 6H4C3.45 6 3 6.45 3 7V17C3 17.55 3.45 18 4 18H16C16.55 18 17 17.55 17 17V13.5L21 17.5V6.5L17 10.5Z"/></svg></div>
+                <div>
                     <div class="stat-label">โฟลเดอร์ Google Drive / วิดีโอ</div>
                     <div class="stat-value" id="statDrive">0</div>
                     <div class="stat-sub">พร้อมเปิดดูและดาวน์โหลด</div>
                 </div>
             </div>
             <div class="stat-card">
-    <div class="stat-icon"><img src="unity-4rooms.png" alt="รวมพลัง 4 ห้อง พจน.70" style="width:66px;height:66px;object-fit:contain;border-radius:50%;"></div>
-    <div>
-        <div class="stat-label">อัปเดตล่าสุด</div>
-        <div class="stat-value" style="font-size:1.25rem;white-space:nowrap;" id="statLatest">-</div>
-        <div class="stat-sub">ซิงค์ข้อมูลผ่าน Firebase</div>
-    </div>
-</div>
+                <div class="stat-icon"><svg width="38" height="38" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.8));"><defs><linearGradient id="g3d3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff6c4"/><stop offset="45%" stop-color="#ecc350"/><stop offset="100%" stop-color="#9e6d14"/></linearGradient></defs><path fill="url(#g3d3)" stroke="#fff4ba" stroke-width="0.35" d="M12 2L4 5V11.09C4 16.14 7.41 20.85 12 22C16.59 20.85 20 16.14 20 11.09V5L12 2ZM10.94 15.54L7.4 12L8.81 10.59L10.93 12.71L15.17 8.47L16.58 9.88L10.94 15.54Z"/></svg></div>
+                <div>
+                    <div class="stat-label">อัปเดตล่าสุด</div>
+                    <div class="stat-value" style="font-size:1.25rem;" id="statLatest">-</div>
+                    <div class="stat-sub">ซิงค์ข้อมูลผ่าน Firebase</div>
+                </div>
+            </div>
         </section>
 
         <!-- Add Activity & Security Validation Panel -->
@@ -1324,7 +921,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
             firebase.initializeApp(firebaseConfig);
         }
 
-        const ADMIN_UID = 'GdqpFItAFaU2VbBMq1oznkPZiqw2';
+        const ADMIN_UID = 'oMYgJDeWl1UJYD8YvpPnp87p4qD2';
         const groupTitles = {
             all: 'รวมรุ่น พจน.๗๐',
             room1: 'ห้อง ๑',
@@ -1527,7 +1124,11 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                 }
             } catch (err) {
                 console.error(err);
-                errBox.innerText = '❌ เชื่อมต่อ Google ไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่อีกครั้ง');
+                if (err && err.code === 'auth/unauthorized-domain') {
+                    errBox.innerHTML = '❌ <strong>โดเมนนี้ยังไม่ได้รับอนุญาตใน Firebase:</strong><br>ให้เข้า Firebase Console → Authentication → Settings → <b>Authorized domains</b> → กด Add domain แล้วเพิ่มคำว่า <code>127.0.0.1</code> และ <code>localhost</code> ครับ';
+                } else {
+                    errBox.innerText = '❌ เชื่อมต่อ Google ไม่สำเร็จ: ' + (err.message || 'กรุณาลองใหม่อีกครั้ง');
+                }
                 errBox.style.display = 'block';
             }
         }
@@ -1677,7 +1278,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                     role: 'admin',
                     no: '430',
                     room: 'all',
-                    email: user.email || 'member@pnj70.com',
+                    email: user.email || 'nuynavyseal703@gmail.com',
                     displayAuthor: '430 พ.จ.อ. ชัยณรงค์ (Admin)'
                 };
                 updateUploaderUI();
@@ -1967,141 +1568,5 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
             loadOrCheckUserProfile(user);
         });
     </script>
- <script>
-document.addEventListener('DOMContentLoaded', function () {
-  // 1) เปลี่ยน placeholder ช่องชื่อกิจกรรม
-  document.querySelectorAll('input, textarea').forEach(function (el) {
-    if (el.placeholder && el.placeholder.indexOf('ฝึกภาคสนาม') !== -1) {
-      el.placeholder = 'เช่น กิจกรรมห้อง / กิจกรรมรวมรุ่นพันจ่า 70';
-    }
-  });
-
-  // 2) กล่องคำแนะนำ: เลือก "กล่องชั้นในสุด" (กล่องสีครีมตัวจริง) แล้วเอาตรา NUY NAVY ใส่ไว้ข้างใน
-  var guideCandidates = [];
-  document.querySelectorAll('div, section, aside').forEach(function (el) {
-    var t = el.textContent || '';
-    if (
-      t.indexOf('คำแนะนำและข้อกำหนดความปลอดภัย') !== -1 &&
-      t.indexOf('รองรับเฉพาะไฟล์มาตรฐาน') !== -1 &&
-      t.length < 700
-    ) {
-      guideCandidates.push(el);
-    }
-  });
-  // ตัวสุดท้ายที่ไม่มีลูกตรงเงื่อนไข = กล่องสีครีมชั้นในสุด
-  var guideBox = guideCandidates.find(function (el) {
-    return !guideCandidates.some(function (other) {
-      return other !== el && el.contains(other);
-    });
-  });
-
-  if (guideBox && !guideBox.querySelector('.hud-guide-emblem')) {
-    guideBox.innerHTML = guideBox.innerHTML.replace(/🛡️?/g, '');
-
-    var textWrap = document.createElement('div');
-    textWrap.style.flex = '1';
-    textWrap.style.minWidth = '0';
-    while (guideBox.firstChild) {
-      textWrap.appendChild(guideBox.firstChild);
-    }
-
-    var badge = document.createElement('img');
-    badge.src = 'nuy_navy_badge.png';
-    badge.alt = 'NUY NAVY พจน.70';
-    badge.className = 'hud-guide-emblem';
-
-    guideBox.classList.add('hud-guide-box');
-    guideBox.appendChild(badge);
-    guideBox.appendChild(textWrap);
-
-    // ใส่พื้นหลังเรดาร์ให้กับกล่องอัปโหลดที่ครอบอยู่ด้านนอก
-    var p = guideBox.parentElement;
-    while (p && p !== document.body) {
-      if (p.querySelector('#actTitle') || p.querySelector('#safeFileInput')) {
-        p.classList.add('hud-upload-card');
-        break;
-      }
-      p = p.parentElement;
-    }
-  }
-
-  // 3) ปุ่มเลือกไฟล์จากเครื่อง: ไอคอนโฟลเดอร์สีเหลืองทอง
-  document.querySelectorAll('button, label, a').forEach(function (btn) {
-    if (btn.textContent && btn.textContent.indexOf('เลือกไฟล์จากเครื่องโดยตรง') !== -1) {
-      btn.classList.add('hud-file-btn');
-      var folderSvg =
-        '<svg class="hud-folder-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" ' +
-        'style="vertical-align:middle;margin-right:8px;flex-shrink:0;" aria-hidden="true">' +
-        '<path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
-      btn.childNodes.forEach(function (node) {
-        if (node.nodeType === 3 && node.textContent.indexOf('📁') !== -1) {
-          node.textContent = node.textContent.replace(/📁/g, '').trim();
-        }
-      });
-      if (!btn.querySelector('.hud-folder-icon')) {
-        btn.insertAdjacentHTML('afterbegin', folderSvg);
-      }
-    }
-  });
-
-  // 4) แถบหัวข้อด้านบน (จับทั้งแถบที่ครอบข้อความ + วันที่ + ปุ่ม)
-  var headerCandidates = [];
-  document.querySelectorAll('div, section, header').forEach(function (el) {
-    var t = el.textContent || '';
-    if (
-      t.indexOf('แดชบอร์ดภาพรวมกิจกรรม') !== -1 &&
-      t.indexOf('ยืนยันตัวตนลงรูป') !== -1 &&
-      t.length < 250
-    ) {
-      headerCandidates.push(el);
-    }
-  });
-  var topBar = headerCandidates.find(function (el) {
-    return !headerCandidates.some(function (other) {
-      return other !== el && el.contains(other);
-    });
-  });
-  if (topBar) topBar.classList.add('hud-topbar');
-
-  // 5) การ์ดสถิติ 3 ช่อง + ตารางประวัติ
-  document.querySelectorAll('div, section').forEach(function (el) {
-    var t = el.textContent || '';
-    if (t.length < 180 && el.children.length >= 2 && el.children.length <= 4) {
-      if (
-        t.indexOf('รายการกิจกรรมทั้งหมด') !== -1 ||
-        t.indexOf('โฟลเดอร์ Google') !== -1 ||
-        t.indexOf('อัปเดตล่าสุด') !== -1
-      ) {
-        el.classList.add('hud-kpi-card');
-      }
-    }
-    if (
-      t.indexOf('ประวัติและรายการกิจกรรมล่าสุด') !== -1 &&
-      el.querySelector('table') &&
-      el.offsetHeight < 1200
-    ) {
-      el.classList.add('hud-history-card');
-    }
-  });
-
-  // 6) ขยายตราประจำห้องในแถบซ้าย
-  var roomKeywords = ['รวมรุ่น', 'ห้อง', 'นักเรียนปกครอง', 'ผู้บังคับบัญชา'];
-  document.querySelectorAll('a, button, li, div').forEach(function (el) {
-    var txt = (el.textContent || '').trim();
-    var img = el.querySelector('img');
-    if (
-      img &&
-      el.children.length <= 3 &&
-      txt.length > 0 &&
-      txt.length <= 28 &&
-      roomKeywords.some(function (k) { return txt.indexOf(k) !== -1; })
-    ) {
-      el.classList.add('hud-room-item');
-      img.classList.add('hud-room-badge');
-    }
-  });
-});
-</script>
-</script>
 </body>
 </html>
