@@ -1875,38 +1875,56 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
         }
 
         function openStoredFile(id) {
-            const item = activityList.find(x => x.id === id);
-            if (!item || !item.fileData) return;
-            const win = window.open('', '_blank');
+    const item = activityList.find(x => x.id === id);
+    if (!item || !item.fileData) return;
+
+    // กรณีเป็นไฟล์ PDF: แปลงเป็น Blob URL ก่อนเปิด เพื่อไม่ให้ Chrome/Edge ขึ้นหน้า about:blank
+    if (item.fileData.startsWith('data:application/pdf')) {
+        try {
+            const base64 = item.fileData.split(',')[1];
+            const binary = atob(base64);
+            const len = binary.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const blobUrl = URL.createObjectURL(blob);
+            const win = window.open(blobUrl, '_blank');
             if (!win) {
-                alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดดูไฟล์ครับ');
+                alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดไฟล์ครับ');
                 return;
             }
-            win.document.title = item.title || 'ไฟล์กิจกรรม';
-            win.document.body.style.margin = '0';
-            if (item.fileData.startsWith('data:image/')) {
-                win.document.body.style.background = '#040d1d';
-                win.document.body.style.display = 'flex';
-                win.document.body.style.alignItems = 'center';
-                win.document.body.style.justifyContent = 'center';
-                win.document.body.style.minHeight = '100vh';
-                const img = win.document.createElement('img');
-                img.src = item.fileData;
-                img.style.maxWidth = '95vw';
-                img.style.maxHeight = '95vh';
-                img.style.borderRadius = '10px';
-                img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.8)';
-                win.document.body.appendChild(img);
-            } else if (item.fileData.startsWith('data:application/pdf')) {
-                const frame = win.document.createElement('iframe');
-                frame.src = item.fileData;
-                frame.style.width = '100vw';
-                frame.style.height = '100vh';
-                frame.style.border = 'none';
-                win.document.body.appendChild(frame);
-            }
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            return;
+        } catch (err) {
+            alert('ไม่สามารถเปิดไฟล์ PDF นี้ได้ กรุณาลองใหม่อีกครั้งครับ');
+            return;
         }
+    }
 
+    // กรณีเป็นรูปภาพ: เปิดดูเต็มจอเหมือนเดิม
+    const win = window.open('', '_blank');
+    if (!win) {
+        alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดไฟล์ครับ');
+        return;
+    }
+    win.document.title = item.title || 'ไฟล์กิจกรรม';
+    win.document.body.style.margin = '0';
+    if (item.fileData.startsWith('data:image/')) {
+        win.document.body.style.background = '#040d1d';
+        win.document.body.style.display = 'flex';
+        win.document.body.style.alignItems = 'center';
+        win.document.body.style.justifyContent = 'center';
+        win.document.body.style.minHeight = '100vh';
+        const img = win.document.createElement('img');
+        img.src = item.fileData;
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '100vh';
+        img.style.objectFit = 'contain';
+        win.document.body.appendChild(img);
+    }
+}
         function saveActivity() {
             if (!requireUploaderAuth()) return;
             const date = document.getElementById('actDate').value;
