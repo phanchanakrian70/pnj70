@@ -4,26 +4,600 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>สมุดทำเนียบรุ่น - พันจ่านักเรียน</title>
+<title>สมุดทำเนียบรุ่น - พันจ่านักเรียน พจน.๗๐</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --navy-dark:#051124; --gold-light:#ffe680; --gold-mid:#d4af37; --gold-dark:#8f6810; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --navy-deep: #041024;
+    --navy-dark: #051124;
+    --navy-mid: #081e3f;
+    --gold-bright: #fff1b8;
+    --gold-light: #f5d76e;
+    --gold-mid: #d4af37;
+    --gold-dark: #8f6810;
+    --text-white: #f8fafc;
+    --text-muted: #c2d1e5;
+}
 
-body {
-    font-family: 'Prompt', 'Sarabun', sans-serif;
-    background: #020b1c;
-    color: #fff;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
     min-height: 100vh;
+    overflow-x: hidden;
+    background: #020b1c;
+    color: var(--text-white);
+}
+
+/* สลับโหมดอัตโนมัติ: room1-4 ใช้โฉมใหม่ | commander & admin ใช้โฉมเดิม 100% */
+#roomsView { display: none; }
+#legacyView { display: none; }
+
+body.theme-rooms {
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    display: block;
+}
+body.theme-rooms #roomsView { display: block; }
+
+body.theme-legacy {
+    font-family: 'Prompt', 'Sarabun', sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    background: #020b1c;
+}
+body.theme-legacy #legacyView {
+    display: block;
+    width: 100%;
+    max-width: 1920px;
 }
 
-/* กล่องหลักคุมสัดส่วน 16:9 ให้ทุกองค์ประกอบตรงกับต้นฉบับเป๊ะทุกขนาดหน้าจอ */
+/* =====================================================================
+   โฉมใหม่สำหรับ ห้อง ๑ - ห้อง ๔ (ตามแบบที่อนุมัติ)
+   ===================================================================== */
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        linear-gradient(180deg, rgba(4, 16, 36, 0.34) 0%, rgba(4, 16, 36, 0.14) 55%, rgba(3, 11, 26, 0.56) 100%),
+        url('book-bg-navy.jpg') center center / cover no-repeat,
+        radial-gradient(circle at 30% 40%, #0d2a56 0%, #041024 100%);
+}
+
+.page-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 26px;
+    background: rgba(4, 16, 36, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid rgba(245, 215, 110, 0.55);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.top-left { display: flex; align-items: center; justify-content: flex-start; }
+.top-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffe169;
+    text-decoration: none;
+    font-size: 1.04rem;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 220, 90, 0.4);
+    white-space: nowrap;
+    transition: all 0.18s ease;
+}
+.back-link:hover { color: #fff4b8; text-shadow: 0 0 14px rgba(255, 232, 130, 0.75); transform: translateX(-2px); }
+
+.brand-center { display: flex; align-items: center; gap: 12px; }
+.brand-center img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.8px solid var(--gold-light);
+    box-shadow: 0 0 14px rgba(245, 215, 110, 0.35);
+}
+
+.title-banner-text {
+    font-size: clamp(1.15rem, 1.85vw, 1.68rem);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    white-space: nowrap;
+}
+
+.pill-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #051124;
+    background: linear-gradient(180deg, #eed488 0%, #c8a246 52%, #a27c28 100%);
+    border: 1px solid #f4dfa0;
+    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
+    white-space: nowrap;
+    transition: all 0.18s ease;
+}
+.pill-btn-gold:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(245, 215, 110, 0.55); }
+
+#pageIndicator {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(5, 18, 40, 0.74);
+    border: 1px solid rgba(245, 215, 110, 0.55);
+    color: #fff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main-content {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 18px 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ช่องค้นหา */
+.search-input-group {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    z-index: 40;
+}
+
+.search-input-group input {
+    width: 100%;
+    padding: 11px 48px 11px 22px;
+    border-radius: 999px;
+    border: 2px solid rgba(245, 215, 110, 0.85);
+    background: rgba(7, 25, 52, 0.74);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: 0.94rem;
+    outline: none;
+    box-shadow:
+        0 0 18px rgba(245, 215, 110, 0.28),
+        inset 0 0 8px rgba(245, 215, 110, 0.08);
+    transition: all 0.2s ease;
+}
+.search-input-group input::placeholder { color: rgba(226, 232, 240, 0.78); }
+.search-input-group input:focus {
+    border-color: #fff0a8;
+    box-shadow: 0 0 0 2px rgba(255, 240, 168, 0.45), 0 0 24px rgba(245, 215, 110, 0.52);
+}
+
+.search-btn {
+    position: absolute;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    color: var(--gold-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.16s ease, color 0.16s ease;
+}
+.search-btn:hover { color: #fff2b3; transform: scale(1.1); }
+
+/* กล่องผลลัพธ์ค้นหา (ใช้ร่วมกัน) */
+.search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    max-height: 360px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0b1d3a 0%, #061224 100%);
+    border: 2px solid var(--gold-mid);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    z-index: 99999;
+    display: none;
+    text-align: left;
+}
+.b-summary-bar {
+    position: sticky; top: 0; background: #10284e; color: #ffe680;
+    padding: 10px 15px; font-size: 0.85rem; font-weight: 700;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    display: flex; justify-content: space-between; align-items: center; z-index: 2;
+}
+.b-result-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff; cursor: pointer; transition: background 0.18s ease;
+}
+.b-result-item:hover { background: rgba(212, 175, 55, 0.2); }
+.b-result-item:last-child { border-bottom: none; }
+.b-res-no {
+    background: linear-gradient(135deg, #f5d76e, #b88a1b); color: #051124;
+    font-weight: 800; font-size: 0.78rem; min-width: 34px; height: 34px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.b-res-info { flex-grow: 1; min-width: 0; }
+.b-res-name { font-size: 0.94rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-res-nick { color: var(--gold-light); font-weight: 500; font-size: 0.86rem; margin-left: 5px; }
+.b-res-unit { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-res-page {
+    font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0; background: #16376b; color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+}
+.search-results-dropdown::-webkit-scrollbar { width: 6px; }
+.search-results-dropdown::-webkit-scrollbar-track { background: #071326; }
+.search-results-dropdown::-webkit-scrollbar-thumb { background: var(--gold-mid); border-radius: 10px; }
+
+/* แถววางตราห้องซ้ายบน + การ์ดหลักตรงกลาง */
+.showcase-row {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: clamp(132px, 10.6vw, 174px);
+    padding-right: clamp(190px, 22vw, 390px);
+}
+
+.left-crest-float {
+    position: fixed;
+    left: 18px;
+    top: 84px;
+    width: clamp(110px, 8.6vw, 136px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* เบลนด์พื้นหลังสีเข้มรอบตราห้องออก โดยเก็บข้อความ "พนจ.๗๐ ห้อง ๑-๔" ด้านล่างไว้คมชัดครบ 100% */
+.left-crest-float img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 26px;
+    -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 72%, transparent 99%);
+    mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 72%, transparent 99%);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78));
+}
+
+.card-stage {
+    position: relative;
+    width: 100%;
+}
+.yearbook-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 890px;
+    perspective: 1800px;
+}
+
+.yearbook-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgba(16, 38, 66, 0.8) 0%, rgba(22, 48, 82, 0.58) 54%, rgba(18, 42, 74, 0.36) 100%);
+    border: 1.6px solid rgba(226, 196, 116, 0.84);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    box-shadow:
+        0 22px 54px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(226, 196, 116, 0.12),
+        inset 0 1px 0 rgba(255, 242, 186, 0.32);
+    min-height: 472px;
+    overflow: visible;
+}
+
+.yearbook-card::before,
+.yearbook-card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 7;
+    background:
+        radial-gradient(ellipse 36px 7px at 50% 50%, #fffbe0 0%, rgba(255, 226, 122, 0.72) 42%, transparent 74%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 226, 122, 0.15) 25%, #fff9d2 50%, rgba(255, 226, 122, 0.15) 75%, transparent 100%);
+    background-size: 100% 100%, 100% 2px;
+    background-repeat: no-repeat;
+    background-position: center, center;
+}
+.yearbook-card::before { top: -8px; }
+.yearbook-card::after { bottom: -8px; }
+
+.left-col {
+    position: relative;
+    padding: 36px 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.left-col::after {
+    content: "";
+    position: absolute;
+    top: 42px;
+    bottom: 42px;
+    right: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, rgba(245, 215, 110, 0.6) 22%, rgba(245, 215, 110, 0.6) 78%, transparent 100%);
+}
+
+.form-list { display: flex; flex-direction: column; gap: 10px; }
+.form-row {
+    display: grid;
+    grid-template-columns: 158px 1fr;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed rgba(212, 190, 130, 0.38);
+    font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    min-height: 34px;
+}
+.form-row:last-child { border-bottom: none; padding-bottom: 0; }
+.form-label { color: var(--gold-light); font-weight: 600; white-space: nowrap; }
+.form-value { color: #fff; font-weight: 500; word-break: break-word; }
+.form-value-quote { color: var(--gold-bright); font-style: italic; }
+
+.right-col {
+    position: relative;
+    padding: 46px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.badge-no {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    min-width: 58px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #eed488 0%, #c8a246 55%, #a27c28 100%);
+    color: #051124;
+    font-size: 0.92rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+.photo-frame-modern {
+    width: min(296px, 88%);
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    padding: 3.5px;
+    background: linear-gradient(145deg, #fff2b3 0%, #d4af37 48%, #9c7615 100%);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(245, 215, 110, 0.22);
+    margin: 6px auto 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.photo-inner-crop {
+    width: 100%;
+    height: 100%;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #0b2144;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.photo-frame-modern img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    transform: none;
+    display: block;
+}
+.photo-frame-modern img.photo-cover {
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.07);
+    transform-origin: center 48%;
+}
+.photo-frame-modern img.photo-clean-430 {
+    object-fit: cover;
+    object-position: center top;
+    transform: none;
+}
+
+.member-name-modern {
+    font-size: clamp(1.12rem, 1.55vw, 1.38rem);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    line-height: 1.3;
+}
+.member-nick-modern { margin-top: 3px; font-size: 1rem; font-weight: 600; color: var(--gold-light); }
+
+.anchor-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 14px;
+    width: 248px;
+}
+.anchor-divider::before, .anchor-divider::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent 0%, #f5d76e 75%, #fff4c2 100%);
+    box-shadow: 0 0 8px rgba(245, 215, 110, 0.55);
+}
+.anchor-divider::after {
+    background: linear-gradient(90deg, #fff4c2 0%, #f5d76e 25%, transparent 100%);
+}
+.anchor-divider img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(245, 215, 110, 0.5)) drop-shadow(0 2px 6px rgba(0,0,0,0.65));
+}
+
+.nav-arrow-modern {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.8px solid rgba(245, 215, 110, 0.9);
+    background: rgba(5, 17, 36, 0.78);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 25;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 12px rgba(245, 215, 110, 0.25);
+    backdrop-filter: blur(6px);
+    transition: all 0.18s ease;
+}
+.nav-arrow-modern:hover:not(:disabled) {
+    background: linear-gradient(180deg, rgba(245, 215, 110, 0.32), rgba(156, 118, 21, 0.45));
+    color: #fff;
+    box-shadow: 0 0 20px rgba(245, 215, 110, 0.58);
+}
+.nav-arrow-modern:disabled { opacity: 0.32; cursor: not-allowed; }
+#prevBtn { left: -56px; }
+#nextBtn { right: -24px; }
+
+.modern-flip-stage {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44%;
+    height: 100%;
+    perspective: 1600px;
+    pointer-events: none;
+    z-index: 12;
+}
+.modern-flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 0 20px 20px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 28px 30px;
+}
+.modern-flip-front {
+    background: linear-gradient(90deg, rgba(6, 22, 48, 0.96) 0%, rgba(11, 34, 70, 0.96) 100%);
+    border-right: 1.5px solid rgba(245, 215, 110, 0.6);
+}
+.modern-flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(270deg, rgba(6, 22, 48, 0.96) 0%, rgba(10, 31, 66, 0.96) 100%);
+    border-left: 1.5px solid rgba(245, 215, 110, 0.45);
+}
+
+.footer-ribbon-wrap { display: flex; justify-content: center; width: 100%; padding: 26px 0 4px; }
+.footer-ribbon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 44px;
+    background: linear-gradient(180deg, #ebd082 0%, #c8a246 50%, #a07a26 100%);
+    color: #051124;
+    font-size: clamp(0.86rem, 1.1vw, 1.02rem);
+    font-weight: 800;
+    clip-path: polygon(0% 0%, 100% 0%, 96% 50%, 100% 100%, 0% 100%, 4% 50%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+.footer-ribbon img { width: 18px; height: 18px; object-fit: contain; filter: brightness(0.15); }
+
+@media (max-width: 1180px) {
+    .left-crest-float { display: none; }
+    .main-content { align-items: center; }
+    .showcase-row { justify-content: center; padding-left: 0; padding-right: 0; }
+    .search-input-group { margin-left: 0; }
+    .footer-ribbon-wrap { justify-content: center; padding-left: 16px; }
+    #prevBtn { left: 10px; }
+    #nextBtn { right: 10px; }
+    .yearbook-wrap { padding: 0 58px; }
+}
+@media (max-width: 820px) {
+    .topbar { grid-template-columns: auto 1fr auto; padding: 10px 12px; gap: 8px; }
+    .back-link { font-size: 0.82rem; }
+    .brand-center img { width: 32px; height: 32px; }
+    .title-banner-text { font-size: 0.92rem; }
+    .pill-btn-gold, #pageIndicator { padding: 6px 10px; font-size: 0.74rem; }
+    .yearbook-wrap { padding: 0; }
+    .yearbook-card { grid-template-columns: 1fr; min-height: auto; }
+    .right-col { order: -1; padding: 26px 20px 20px; border-bottom: 1px solid rgba(245, 215, 110, 0.25); }
+    .left-col { padding: 20px 20px 24px; }
+    .left-col::after { display: none; }
+    .form-row { grid-template-columns: 122px 1fr; font-size: 0.92rem; }
+    .modern-flip-stage { display: none; }
+    #prevBtn, #nextBtn { position: static; transform: none; width: 44px; height: 44px; }
+    .mobile-pager { display: flex; justify-content: center; gap: 24px; margin-top: 4px; }
+}
+@media (min-width: 821px) {
+    .mobile-pager { display: contents; }
+}
+
+/* =====================================================================
+   โฉมเดิม 100% สำหรับ ผู้บังคับบัญชา (commander) และ นักเรียนปกครอง (admin)
+   ===================================================================== */
 .stage {
     position: relative;
     width: 100%;
@@ -33,364 +607,106 @@ body {
     background: #020b1c;
     overflow: hidden;
 }
-
-/* ชั้นที่ 1: วิดีโอธงราชนาวีมุมบนซ้าย */
 .bg-flag-video {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 66%;
-    height: auto;
-    z-index: 1;
-    pointer-events: none;
+    top: 0; left: 0; width: 66%; height: auto; z-index: 1; pointer-events: none;
     -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image: linear-gradient(to right, black 90%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%);
     mask-composite: intersect;
 }
-
-/* ชั้นที่ 2: ภาพแม่แบบ 4K (เจาะมุมบนซ้ายโปร่งใส + เรือ 911 + สมอเรือ + สมุด + ดาบ + ธงในสมุด) */
 .template-overlay {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 2;
-    pointer-events: none;
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; pointer-events: none;
 }
-
-/* แถบนำทางด้านบนสุด */
 .btn-back, .btn-gallery-room {
-    position: absolute;
-    top: 2.0%;
-    z-index: 25;
-    width: 12.0cqw;
-    height: 2.80cqw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.30cqw;
-    color: #051124;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 0.78cqw;
+    position: absolute; top: 2.0%; z-index: 25; width: 12.0cqw; height: 2.80cqw;
+    display: flex; align-items: center; justify-content: center; gap: 0.30cqw;
+    color: #051124; text-decoration: none; font-weight: 800; font-size: 0.78cqw;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 72'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23f6dc74'/><stop offset='35%' stop-color='%23fff2a8'/><stop offset='70%' stop-color='%23e2b63f'/><stop offset='100%' stop-color='%23c28d22'/></linearGradient></defs><path d='M24 4 L286 4 C286 15 294 24 306 36 C294 48 286 57 286 68 L24 68 C24 57 16 48 4 36 C16 24 24 15 24 4 Z' fill='url(%23g)' stroke='%23fff7cc' stroke-width='2.4'/><path d='M29 10 L281 10 C282 19 289 27 299 36 C289 45 282 53 281 62 L29 62 C28 53 21 45 11 36 C21 27 28 19 29 10 Z' fill='none' stroke='%239b6e12' stroke-width='1.3' opacity='0.75'/></svg>");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85));
-    transition: transform 0.18s ease, filter 0.18s ease;
-    white-space: nowrap;
+    background-size: 100% 100%; background-repeat: no-repeat;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85)); transition: transform 0.18s ease, filter 0.18s ease; white-space: nowrap;
 }
-.btn-back {
-    left: 1.5%;
-}
-.btn-gallery-room {
-    right: 6.8%;
-}
-.btn-back:hover, .btn-gallery-room:hover {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 12px rgba(255, 230, 128, 0.75));
-}
-
-
+.btn-back { left: 1.5%; }
+.btn-gallery-room { right: 6.8%; }
+.btn-back:hover, .btn-gallery-room:hover { transform: scale(1.04); filter: drop-shadow(0 0 12px rgba(255,230,128,0.75)); }
 .room-crest-corner {
-    position: absolute;
-    top: 1.5%;
-    right: 1.2%;
-    width: 4.5cqw;
-    height: auto;
-    z-index: 10;
-    border-radius: 10px;
-    border: 1.5px solid rgba(212, 175, 55, 0.7);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
-    pointer-events: none;
+    position: absolute; top: 1.5%; right: 1.2%; width: 4.5cqw; height: auto; z-index: 10;
+    border-radius: 10px; border: 1.5px solid rgba(212,175,55,0.7); box-shadow: 0 4px 12px rgba(0,0,0,0.85); pointer-events: none;
 }
-
-#pageIndicator {
-    position: absolute;
-    top: 10.6%;
-    right: 1.4%;
-    z-index: 10;
-    color: var(--gold-light);
-    font-size: 0.85cqw;
-    font-weight: 700;
-    text-shadow: 0 2px 4px #000;
+#legacyPageIndicator {
+    position: absolute; top: 10.6%; right: 1.4%; z-index: 10; color: #ffe680; font-size: 0.85cqw; font-weight: 700; text-shadow: 0 2px 4px #000;
 }
-
-/* ชื่อห้องในป้ายหัวข้อกรอบทองด้านบน */
-.title-banner-text {
-    position: absolute;
-    top: 7.7%;
-    left: 35.5%;
-    width: 29%;
-    height: 5.2%;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75cqw;
-    font-weight: 800;
-    color: var(--gold-light);
-    text-shadow: 0 2px 6px rgba(0,0,0,.95);
-    white-space: nowrap;
+.legacy-title-banner {
+    position: absolute; top: 7.7%; left: 35.5%; width: 29%; height: 5.2%; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75cqw; font-weight: 800; color: #ffe680; text-shadow: 0 2px 6px rgba(0,0,0,.95); white-space: nowrap;
 }
-
-/* ช่องค้นหาตรงตำแหน่งเดิมของต้นฉบับ */
-.search-input-group {
-    position: absolute;
-    left: 37.3%;
-    top: 18.5%;
-    width: 30.3%;
-    height: 5.2%;
-    z-index: 20;
-    display: flex;
-    align-items: center;
+.legacy-search-group {
+    position: absolute; left: 37.3%; top: 18.5%; width: 30.3%; height: 5.2%; z-index: 20; display: flex; align-items: center;
 }
-.search-input-group input {
-    width: 86%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    color: #fff;
-    padding: 0 0.8cqw;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 1.05cqw;
-    outline: none;
+.legacy-search-group input {
+    width: 86%; height: 100%; border: none; background: transparent; color: #fff;
+    padding: 0 0.8cqw; font-family: 'Sarabun', sans-serif; font-size: 1.05cqw; outline: none;
 }
-.search-input-group input::placeholder {
-    color: rgba(255, 255, 255, 0.78);
-}
-.search-input-group button {
-    width: 14%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-}
-
-/* กล่องผลลัพธ์ค้นหา */
-#bookSearchResults {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 115%;
-    min-width: 300px;
-    max-height: 360px;
-    overflow-y: auto;
-    background: linear-gradient(180deg, #0b1d3a 0%, #071326 100%);
-    border: 2px solid #d4af37;
-    border-radius: 14px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.92);
-    z-index: 99999;
-    display: none;
-    text-align: left;
-}
-.b-summary-bar {
-    position: sticky; top: 0; background: #10284e; color: #ffe680;
-    padding: 9px 15px; font-size: 13px; font-weight: bold;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-    display: flex; justify-content: space-between; align-items: center; z-index: 2;
-}
-.b-result-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 11px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    color: #fff; cursor: pointer; transition: background 0.2s ease;
-}
-.b-result-item:hover { background: rgba(212, 175, 55, 0.22); }
-.b-result-item:last-child { border-bottom: none; }
-.b-res-no {
-    background: linear-gradient(135deg, #d4af37, #aa8220); color: #0b1d3a;
-    font-weight: bold; font-size: 12px; min-width: 32px; height: 32px;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.b-res-info { flex-grow: 1; min-width: 0; }
-.b-res-name { font-size: 14.5px; font-weight: bold; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.b-res-nick { color: #ffe680; font-weight: normal; font-size: 13.5px; margin-left: 5px; }
-.b-res-unit { font-size: 12px; color: #b0c4de; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.b-res-page {
-    font-size: 11.5px; font-weight: bold; padding: 4px 10px; border-radius: 20px;
-    white-space: nowrap; flex-shrink: 0; background: #16376b; color: #ffe680;
-    border: 1px solid rgba(212, 175, 55, 0.5);
-}
-#bookSearchResults::-webkit-scrollbar { width: 6px; }
-#bookSearchResults::-webkit-scrollbar-track { background: #071326; }
-#bookSearchResults::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
-
-/* เลขหน้าบนป้ายมุมล่างซ้ายของสมุด */
+.legacy-search-group input::placeholder { color: rgba(255,255,255,0.78); }
+.legacy-search-group button { width: 14%; height: 100%; border: none; background: transparent; cursor: pointer; }
+.legacy-search-group .search-results-dropdown { left: 50%; right: auto; transform: translateX(-50%); width: 115%; min-width: 300px; }
 .left-badge-text {
-    position: absolute;
-    left: 25.60%;
-    top: 83.65%;
-    width: 3.18%;
-    height: 3.94%;
-    z-index: 25;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #051124;
-    font-weight: 800;
-    font-size: 0.95cqw;
+    position: absolute; left: 25.60%; top: 83.65%; width: 3.18%; height: 3.94%; z-index: 25; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; color: #051124; font-weight: 800; font-size: 0.95cqw;
 }
-
-/* หน้าขวาของสมุด (วางทับลงในช่องว่างหน้าขวาของ template) */
 .right-page-slot {
-    position: absolute;
-    left: 52.16%;
-    top: 38.15%;
-    width: 20.86%;
-    height: 47.0%;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0;
-    color: #fff;
+    position: absolute; left: 52.16%; top: 38.15%; width: 20.86%; height: 47.0%; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; color: #fff;
 }
-
 .right-badge-top {
-    position: absolute;
-    left: 71.35%;
-    top: 31.75%;
-    width: 2.75%;
-    height: 2.25%;
-    z-index: 25;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #051124;
-    font-weight: 800;
-    font-size: 0.95cqw;
+    position: absolute; left: 71.35%; top: 31.75%; width: 2.75%; height: 2.25%; z-index: 25; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; color: #051124; font-weight: 800; font-size: 0.95cqw;
 }
-
 .photo-frame {
-    width: 10.86cqw;
-    height: 13.15cqw;
-    margin: 0 auto 1.35cqw;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    background: #061126;
-    overflow: hidden;
-    flex-shrink: 0;
+    width: 10.86cqw; height: 13.15cqw; margin: 0 auto 1.35cqw;
+    border: none; outline: none; box-shadow: none; background: #061126; overflow: hidden; flex-shrink: 0;
 }
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
 .member-name {
-    font-size: 1.25cqw;
-    font-weight: 800;
-    color: #ffffff;
-    text-shadow: 0 2px 5px rgba(0,0,0,.95);
-    text-align: center;
-    line-height: 1.25;
+    font-size: 1.25cqw; font-weight: 800; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,.95); text-align: center; line-height: 1.25;
 }
 .member-nick {
-    font-size: 1.15cqw;
-    font-weight: 700;
-    color: #e2e8f0;
-    text-align: center;
-    margin-top: 0.75cqw;
-    margin-bottom: 0.90cqw;
+    font-size: 1.15cqw; font-weight: 700; color: #e2e8f0; text-align: center; margin-top: 0.75cqw; margin-bottom: 0.90cqw;
 }
-.divider-line {
-    display: none;
-}
-.member-info {
-    font-family: 'Sarabun', sans-serif;
-    font-size: 0.92cqw;
-    line-height: 1.48;
-    color: #e2e8f0;
-    text-align: center;
-}
+.member-info { font-family: 'Sarabun', sans-serif; font-size: 0.92cqw; line-height: 1.48; color: #e2e8f0; text-align: center; }
 .member-info p { margin-bottom: 0.22cqw; }
-.quote-text {
-    font-style: italic;
-    color: var(--gold-light);
-    font-weight: 600;
+.legacy-nav-arrow {
+    position: absolute; top: 92.2%; width: 4.8%; height: 5.3%; z-index: 15; background: transparent; border: none; cursor: pointer;
 }
-
-
-/* เอฟเฟกต์พลิกหน้าสมุด 3 มิติ (3D Page-Flip) */
-.page-flip-stage {
-    position: absolute;
-    left: 49.4%;
-    top: 29.8%;
-    width: 25.5%;
-    height: 59.2%;
-    perspective: 1800px;
-    pointer-events: none;
-    z-index: 12;
+.legacy-nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+#legacyPrevBtn { left: 22.3%; }
+#legacyNextBtn { left: 73.0%; }
+.legacy-flip-stage {
+    position: absolute; left: 49.4%; top: 29.8%; width: 25.5%; height: 59.2%; perspective: 1800px; pointer-events: none; z-index: 12;
 }
 .flip-sheet {
-    position: absolute;
-    inset: 0;
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    will-change: transform;
+    position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; will-change: transform;
 }
 .flip-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 2px 6px 6px 2px;
-    overflow: hidden;
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 2px 6px 6px 2px; overflow: hidden;
 }
 .flip-front {
     background: linear-gradient(90deg, #040d21 0%, #071632 14%, #091d40 60%, #06132b 100%);
-    border-right: 2px solid rgba(212, 175, 55, 0.55);
-    box-shadow: -4px 0 18px rgba(0, 0, 0, 0.55), inset 14px 0 24px rgba(0, 0, 0, 0.45);
-}
-.flip-front::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 55%, rgba(255,230,128,0.09) 85%, rgba(0,0,0,0.22) 100%);
-    pointer-events: none;
+    border-right: 2px solid rgba(212,175,55,0.55); box-shadow: -4px 0 18px rgba(0,0,0,0.55), inset 14px 0 24px rgba(0,0,0,0.45);
 }
 .flip-back {
     transform: rotateY(180deg);
     background: linear-gradient(270deg, #040d21 0%, #081836 18%, #0a1f44 70%, #051126 100%);
-    border-left: 2px solid rgba(212, 175, 55, 0.5);
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6), inset -16px 0 28px rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.flip-back::before {
-    content: "";
-    width: 72%;
-    height: 82%;
-    border: 1px solid rgba(212, 175, 55, 0.22);
-    border-radius: 4px;
-    background: radial-gradient(circle at center, rgba(212, 175, 55, 0.06) 0%, transparent 70%);
+    border-left: 2px solid rgba(212,175,55,0.5); box-shadow: 4px 0 20px rgba(0,0,0,0.6), inset -16px 0 28px rgba(0,0,0,0.5);
 }
 .flip-inner {
-    position: absolute;
-    left: 10.82%;
-    top: 14.10%;
-    width: 81.80%;
-    height: 79.39%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    color: #fff;
+    position: absolute; left: 10.82%; top: 14.10%; width: 81.80%; height: 79.39%;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: #fff;
 }
-.flip-sheet.anim-next {
-    animation: bookFlipNext 0.65s cubic-bezier(0.42, 0.08, 0.25, 1) forwards;
-}
-.flip-sheet.anim-prev {
-    animation: bookFlipPrev 0.65s cubic-bezier(0.42, 0.08, 0.25, 1) forwards;
-}
+.flip-sheet.anim-next { animation: bookFlipNext 0.58s cubic-bezier(0.42, 0.08, 0.25, 1) forwards; }
+.flip-sheet.anim-prev { animation: bookFlipPrev 0.58s cubic-bezier(0.42, 0.08, 0.25, 1) forwards; }
 @keyframes bookFlipNext {
     0%   { transform: rotateY(0deg);   filter: brightness(1); }
     45%  { transform: rotateY(-88deg); filter: brightness(0.92); }
@@ -401,57 +717,115 @@ body {
     55%  { transform: rotateY(-88deg);  filter: brightness(0.92); }
     100% { transform: rotateY(0deg);    filter: brightness(1); opacity: 1; }
 }
-
-/* ปุ่มลูกศรซ้าย/ขวา วางตรงกับปุ่มสีทองของต้นฉบับ */
-.nav-arrow {
-    position: absolute;
-    top: 92.2%;
-    width: 4.8%;
-    height: 5.3%;
-    z-index: 15;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-.nav-arrow:disabled { opacity: 0.35; cursor: not-allowed; }
-#prevBtn { left: 22.3%; }
-#nextBtn { left: 73.0%; }
 </style>
 </head>
 <body>
 
-<div class="stage">
-    <!-- 1. วิดีโอธงราชนาวีมุมบนซ้าย -->
-    <video class="bg-flag-video" autoplay loop muted playsinline>
-        <source src="flag-video.mp4" type="video/mp4">
-    </video>
+<!-- ==================== โฉมใหม่: ห้อง ๑ - ห้อง ๔ ==================== -->
+<div id="roomsView">
+    <div class="page-bg" aria-hidden="true"></div>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="top-left">
+                <a href="directory.html" class="back-link">‹ กลับหน้าเลือกห้อง</a>
+            </div>
+            <div class="brand-center">
+                <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า">
+                <h1 class="title-banner-text" id="roomTitle">ทำเนียบรุ่น พันจ่านักเรียน</h1>
+            </div>
+            <div class="top-right">
+                <a id="roomGalleryBtn" href="gallery.html?group=room1" class="pill-btn-gold">ภาพกิจกรรมห้อง</a>
+                <span id="pageIndicator">แผ่นที่ 1</span>
+            </div>
+        </header>
 
-    <!-- 2. ภาพแม่แบบ 4K ต้นฉบับ -->
-    <img class="template-overlay" src="Code_Generated_Image.png.png" alt="ทำเนียบรุ่น พันจ่านักเรียน">
+        <main class="main-content">
+            <section class="showcase-row" aria-label="สมุดทำเนียบรุ่น">
+                <!-- ตราประจำห้อง ๑-๔ อัตโนมัติตามห้องที่เปิด -->
+                <div class="left-crest-float" aria-hidden="true">
+                    <img id="roomCrest" src="ตราห้อง1.png" alt="ตราประจำห้อง">
+                </div>
 
-    <!-- 3. แถบนำทางและหัวข้อ -->
-    <a href="directory.html" class="btn-back">⬅ กลับหน้าเลือกห้อง</a>
-    <a id="roomGalleryBtn" href="gallery.html?group=room1" class="btn-gallery-room">📸 ภาพกิจกรรมห้องนี้</a>
-    <span id="pageIndicator">แผ่นที่ 1</span>
-    <img id="roomCrest" class="room-crest-corner" src="ตราห้อง4.png" alt="ตราประจำห้อง">
-    <div class="title-banner-text" id="roomTitle">ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔</div>
+                <div class="yearbook-wrap">
+                    <div class="search-input-group" id="modernSearchBox">
+                        <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
+                        <button type="button" class="search-btn" onclick="triggerSearchFirst()" aria-label="ค้นหา">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                            </svg>
+                        </button>
+                        <div id="bookSearchResults" class="search-results-dropdown"></div>
+                    </div>
 
-    <!-- 4. ช่องค้นหา -->
-    <div class="search-input-group">
-        <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น, สังกัด..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
-                <button type="button" onclick="filterBook(); const q=document.getElementById('bookSearch'); const first=document.querySelector('#bookSearchResults [onclick], #bookSearchResults a, #bookSearchResults button'); if(q.value.trim() && first){ first.click(); } else { q.focus(); }" aria-label="ค้นหา"></button>
-        <div id="bookSearchResults"></div>
+                    <div class="card-stage">
+                        <div class="yearbook-card">
+                            <div class="left-col">
+                                <div id="leftPageBody">
+                                    <div style="color:#b8c7db; padding:24px 0;">⏳ กำลังโหลดข้อมูล...</div>
+                                </div>
+                            </div>
+                            <div class="right-col">
+                                <span class="badge-no" id="rightPageNum">-</span>
+                                <div id="rightPage" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+                            </div>
+                            <div class="modern-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
+                        </div>
+
+                        <div class="mobile-pager">
+                            <button class="nav-arrow-modern" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button class="nav-arrow-modern" id="nextBtn" onclick="changeSpread(1)" aria-label="ถัดไป">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <footer class="footer-ribbon-wrap">
+                        <div class="footer-ribbon">
+                            <img src="navy-anchor-icon.png" alt="" onerror="this.style.display='none'">
+                            <span>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</span>
+                        </div>
+                    </footer>
+                </div>
+            </section>
+        </main>
     </div>
+</div>
 
-    <!-- 5. เลขหน้าฝั่งซ้าย + เนื้อหาฝั่งขวาของสมุด -->
-    <div class="left-badge-text" id="leftPageNum">-</div>
-    <div class="right-badge-top" id="rightPageNum">-</div>
-    <div class="right-page-slot" id="rightPage"></div>
-    <div class="page-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
+<!-- ==================== โฉมเดิม 100%: ผู้บังคับบัญชา & นักเรียนปกครอง ==================== -->
+<div id="legacyView">
+    <div class="stage">
+        <video class="bg-flag-video" autoplay loop muted playsinline>
+            <source src="flag-video.mp4" type="video/mp4">
+        </video>
+        <img class="template-overlay" src="book-template-flag-4k.png" alt="ทำเนียบรุ่น พันจ่านักเรียน">
 
-    <!-- 6. ปุ่มลูกศรเปลี่ยนหน้า -->
-    <button class="nav-arrow" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า"></button>
-    <button class="nav-arrow" id="nextBtn" onclick="changeSpread(1)" aria-label="ถัดไป"></button>
+        <a href="directory.html" class="btn-back">⬅ กลับหน้าเลือกห้อง</a>
+        <a id="legacyGalleryBtn" href="gallery.html?group=commander" class="btn-gallery-room">📸 ภาพกิจกรรมห้องนี้</a>
+        <span id="legacyPageIndicator">แผ่นที่ 1</span>
+        <img id="legacyRoomCrest" class="room-crest-corner" src="รูปตราผู้บังคับบัญชา.png" alt="ตราประจำห้อง">
+        <div class="legacy-title-banner" id="legacyRoomTitle">ทำเนียบรุ่น ผู้บังคับบัญชา</div>
+
+        <div class="legacy-search-group" id="legacySearchBox">
+            <input type="text" id="legacyBookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น, สังกัด..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
+            <button type="button" onclick="triggerSearchFirst()" aria-label="ค้นหา"></button>
+            <div id="legacyBookSearchResults" class="search-results-dropdown"></div>
+        </div>
+
+        <div class="left-badge-text" id="legacyLeftPageNum">-</div>
+        <div class="right-badge-top" id="legacyRightPageNum">-</div>
+        <div class="right-page-slot" id="legacyRightPage"></div>
+        <div class="legacy-flip-stage" id="legacyPageFlipStage" aria-hidden="true"></div>
+
+        <button class="legacy-nav-arrow" id="legacyPrevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า"></button>
+        <button class="legacy-nav-arrow" id="legacyNextBtn" onclick="changeSpread(1)" aria-label="ถัดไป"></button>
+    </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -478,10 +852,10 @@ if (!firebase.apps.length) {
 const urlParams = new URLSearchParams(window.location.search);
 const group = urlParams.get('group') || 'room1';
 const targetNo = urlParams.get('no');
-const roomGalleryBtn = document.getElementById('roomGalleryBtn');
-if (roomGalleryBtn) {
-    roomGalleryBtn.href = 'gallery.html?group=' + encodeURIComponent(group);
-}
+const isLegacyGroup = (group === 'commander' || group === 'admin');
+
+// ตั้งค่าธีมแยกตามกลุ่ม
+document.body.classList.add(isLegacyGroup ? 'theme-legacy' : 'theme-rooms');
 
 function toArabicDigits(val) {
     if (val === null || val === undefined) return '';
@@ -497,14 +871,6 @@ const groupTitles = {
     'room3': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๓',
     'room4': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๔'
 };
-document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่น พันจ่านักเรียน';
-
-const templateOverlayEl = document.querySelector('.template-overlay');
-if (templateOverlayEl) {
-    templateOverlayEl.src = (group === 'admin' || group === 'commander')
-        ? 'book-template-flag-4k.png'
-        : 'Code_Generated_Image.png.png';
-}
 
 const groupCrests = {
     'commander': 'รูปตราผู้บังคับบัญชา.png',
@@ -514,9 +880,19 @@ const groupCrests = {
     'room3': 'ตราห้อง3.png',
     'room4': 'ตราห้อง4.png'
 };
-const roomCrestEl = document.getElementById('roomCrest');
-if (roomCrestEl) {
-    roomCrestEl.src = groupCrests[group] || 'ตราห้อง4.png';
+
+const activeTitle = groupTitles[group] || 'ทำเนียบรุ่น พันจ่านักเรียน';
+const activeCrest = groupCrests[group] || 'ตราห้อง1.png';
+const activeGalleryHref = 'gallery.html?group=' + encodeURIComponent(group);
+
+if (isLegacyGroup) {
+    document.getElementById('legacyRoomTitle').innerText = activeTitle;
+    document.getElementById('legacyRoomCrest').src = activeCrest;
+    document.getElementById('legacyGalleryBtn').href = activeGalleryHref;
+} else {
+    document.getElementById('roomTitle').innerText = activeTitle;
+    document.getElementById('roomCrest').src = activeCrest;
+    document.getElementById('roomGalleryBtn').href = activeGalleryHref;
 }
 
 let allMembersData = [];
@@ -530,7 +906,7 @@ firebase.auth().onAuthStateChanged(async (user) => {
         return;
     }
 
-    document.body.style.display = "flex";
+    document.body.style.display = isLegacyGroup ? "flex" : "block";
 
     try {
         const snapshot = await firebase.database().ref('/allMembersData').once('value');
@@ -577,15 +953,16 @@ firebase.auth().onAuthStateChanged(async (user) => {
 
         if (targetNo) {
             const foundIndex = filteredList.findIndex(m => toArabicDigits(m.no) === toArabicDigits(targetNo));
-            if (foundIndex !== -1) {
-                currentSpread = foundIndex;
-            }
+            if (foundIndex !== -1) currentSpread = foundIndex;
         }
 
         renderBook();
     } catch (err) {
         console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
-        document.getElementById('rightPage').innerHTML = `<div style="margin:auto; color:#ff8a80; text-align:center;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ</div>`;
+        const targetEl = document.getElementById(isLegacyGroup ? 'legacyRightPage' : 'rightPage');
+        if (targetEl) {
+            targetEl.innerHTML = `<div style="margin:auto; color:#ff8a80; text-align:center;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ</div>`;
+        }
     }
 });
 
@@ -595,25 +972,77 @@ function renderBook() {
     if (currentSpread >= total && total > 0) currentSpread = total - 1;
 
     const member = filteredList[currentSpread];
-    document.getElementById('rightPage').innerHTML = createPageHTML(member);
+    const noText = member ? toArabicDigits(member.no) : '-';
+    const indicatorText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
 
-    const leftBadge = document.getElementById('leftPageNum');
-    if (leftBadge) leftBadge.innerText = member ? toArabicDigits(member.no) : '-';
-    const rightBadge = document.getElementById('rightPageNum');
-    if (rightBadge) rightBadge.innerText = member ? toArabicDigits(member.no) : '-';
-
-    document.getElementById('pageIndicator').innerText = total > 0 ? `แผ่นที่ ${currentSpread + 1} / ${total}` : 'ไม่พบข้อมูล';
-    document.getElementById('prevBtn').disabled = (currentSpread <= 0);
-    document.getElementById('nextBtn').disabled = (currentSpread >= total - 1 || total === 0);
+    if (isLegacyGroup) {
+        document.getElementById('legacyRightPage').innerHTML = createLegacyPageHTML(member);
+        document.getElementById('legacyLeftPageNum').innerText = noText;
+        document.getElementById('legacyRightPageNum').innerText = noText;
+        document.getElementById('legacyPageIndicator').innerText = indicatorText;
+        document.getElementById('legacyPrevBtn').disabled = (currentSpread <= 0);
+        document.getElementById('legacyNextBtn').disabled = (currentSpread >= total - 1 || total === 0);
+    } else {
+        document.getElementById('leftPageBody').innerHTML = createLeftPageHTML(member);
+        document.getElementById('rightPage').innerHTML = createModernRightHTML(member);
+        document.getElementById('rightPageNum').innerText = noText;
+        document.getElementById('pageIndicator').innerText = indicatorText;
+        document.getElementById('prevBtn').disabled = (currentSpread <= 0);
+        document.getElementById('nextBtn').disabled = (currentSpread >= total - 1 || total === 0);
+    }
 }
 
-function createPageHTML(member) {
-    if (!member) {
-        return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
-    }
+function createLeftPageHTML(member) {
+    if (!member) return `<div style="color:#94a3b8; padding:24px 0;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
+    const formRow = (label, value, isQuote) => `
+        <div class="form-row">
+            <span class="form-label">${label}</span>
+            <span class="form-value ${isQuote ? 'form-value-quote' : ''}">${value || ''}</span>
+        </div>
+    `;
+    const rawQ1 = member.quote1 || '';
+    const phoneMatch = rawQ1.match(/โทร\.?\s*([0-9\-\s]+)/);
+    const phoneText = member.phone || (phoneMatch ? phoneMatch[1].trim() : '');
+    const positionText = member.unit || rawQ1.replace(/\s*\|\s*(โทร\.?\s*)?.*/, '').trim();
+
+    return `
+        <div class="form-list">
+            ${formRow('ยศ - ชื่อ - สกุล:', member.name)}
+            ${formRow('ชื่อเล่น:', member.nickname)}
+            ${formRow('กำเนิด:', '')}
+            ${formRow('รุ่น:', member.batch ? toArabicDigits(member.batch) : (member.gen || ''))}
+            ${formRow('เทียบ นรจ. รุ่นที่:', member.equivBatch || member.compareBatch || '')}
+            ${formRow('ตำแหน่ง:', positionText)}
+            ${formRow('หมายเลขโทรศัพท์:', phoneText)}
+            ${formRow('ข้อความถึงเพื่อน พจน.๗๐', member.quote2 ? `“ ${member.quote2} ”` : '', true)}
+        </div>
+    `;
+}
+
+function createModernRightHTML(member) {
+    if (!member) return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
+    const noArabic = toArabicDigits(member.no);
+    const photoSrc = member.photo ? member.photo : `photos/${member.group}/${noArabic}.jpg`;
+    return `
+        <div class="photo-frame-modern">
+            <div class="photo-inner-crop">
+                <img class="${noArabic === '430' ? 'photo-clean-430' : ''}" src="${photoSrc}" onload="if('${noArabic}'!=='430'){const r=this.naturalHeight/(this.naturalWidth||1); if(r>=0.85 && r<=1.42){this.classList.add('photo-cover');}}" onerror="this.onerror=null; this.src='school-crest.png'; this.classList.remove('photo-cover','photo-clean-430'); this.style.objectFit='contain'; this.style.transform='none'; this.style.padding='18px';" alt="${member.name || ''}">
+            </div>
+        </div>
+        <div class="member-name-modern">${member.name || ''}</div>
+        <div class="member-nick-modern">${member.nickname ? `(${member.nickname})` : ''}</div>
+        <div class="anchor-divider">
+            <img src="navy-anchor-icon.png" alt="" onerror="this.style.display='none'">
+        </div>
+    `;
+}
+
+function createLegacyPageHTML(member) {
+    if (!member) return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
+    const photoSrc = member.photo ? member.photo : `photos/${member.group}/${toArabicDigits(member.no)}.jpg`;
     const photoHtml = `
         <div class="photo-frame">
-            <img src="${member.photo ? member.photo : `photos/${member.group}/${toArabicDigits(member.no)}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">
+            <img src="${photoSrc}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name || ''}">
         </div>
     `;
     if (member.group === 'commander') {
@@ -626,28 +1055,12 @@ function createPageHTML(member) {
             </div>
         `;
     }
-    if (member.group === 'admin') {
-        return `
-            ${photoHtml}
-            <div class="member-name">${member.name || ''}</div>
-            <div class="member-nick" style="color:#ffe680; margin-bottom:0.35cqw;">หมายเลข ${toArabicDigits(member.no)}</div>
-            <div class="member-info" style="margin-top:2.45cqw;">
-                <p style="font-weight:700; font-size:1.05cqw; color:#f8fafc;">${member.unit || ''}</p>
-            </div>
-        `;
-    }
-    const phoneIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffe680" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin: 0 3px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`;
-    const quote1Formatted = (member.quote1 || '').replace(/\s*\|\s*(โทร\.?\s*)?/g, ' ' + phoneIcon + ' ');
-
     return `
         ${photoHtml}
         <div class="member-name">${member.name || ''}</div>
-        <div class="member-nick">${member.nickname ? `(${member.nickname})` : ''}</div>
-        <div class="divider-line"></div>
-        <div class="member-info">
-            <p>${member.unit || ''}</p>
-            <p>${quote1Formatted}</p>
-            <p class="quote-text">${member.quote2 ? `" ${member.quote2} "` : ''}</p>
+        <div class="member-nick" style="color:#ffe680; margin-bottom:0.35cqw;">หมายเลข ${toArabicDigits(member.no)}</div>
+        <div class="member-info" style="margin-top:2.45cqw;">
+            <p style="font-weight:700; font-size:1.05cqw; color:#f8fafc;">${member.unit || ''}</p>
         </div>
     `;
 }
@@ -655,8 +1068,9 @@ function createPageHTML(member) {
 let isFlipping = false;
 
 function triggerPageFlip(direction, fromMember, toMember, onFinish) {
-    const stage = document.getElementById('pageFlipStage');
-    if (!stage || isFlipping) {
+    const stageId = isLegacyGroup ? 'legacyPageFlipStage' : 'pageFlipStage';
+    const stage = document.getElementById(stageId);
+    if (!stage || isFlipping || (!isLegacyGroup && window.matchMedia('(max-width: 820px)').matches)) {
         onFinish();
         return;
     }
@@ -665,26 +1079,28 @@ function triggerPageFlip(direction, fromMember, toMember, onFinish) {
     sheet.className = 'flip-sheet ' + (direction > 0 ? 'anim-next' : 'anim-prev');
     const faceMember = direction > 0 ? fromMember : toMember;
 
-    sheet.innerHTML = `
-        <div class="flip-face flip-front">
-            <div class="flip-inner">${createPageHTML(faceMember)}</div>
-        </div>
-        <div class="flip-face flip-back"></div>
-    `;
+    if (isLegacyGroup) {
+        sheet.innerHTML = `
+            <div class="flip-face flip-front">
+                <div class="flip-inner">${createLegacyPageHTML(faceMember)}</div>
+            </div>
+            <div class="flip-face flip-back"></div>
+        `;
+    } else {
+        sheet.innerHTML = `
+            <div class="modern-flip-face modern-flip-front">${createModernRightHTML(faceMember)}</div>
+            <div class="modern-flip-face modern-flip-back"></div>
+        `;
+    }
     stage.innerHTML = '';
     stage.appendChild(sheet);
 
-    if (direction > 0) {
-        onFinish();
-    }
-
+    if (direction > 0) onFinish();
     setTimeout(() => {
-        if (direction < 0) {
-            onFinish();
-        }
+        if (direction < 0) onFinish();
         stage.innerHTML = '';
         isFlipping = false;
-    }, 660);
+    }, 590);
 }
 
 function changeSpread(step) {
@@ -696,19 +1112,32 @@ function changeSpread(step) {
     const prevMember = filteredList[currentSpread];
     const nextMember = filteredList[nextIdx];
     currentSpread = nextIdx;
-
-    triggerPageFlip(step, prevMember, nextMember, () => {
-        renderBook();
-    });
+    triggerPageFlip(step, prevMember, nextMember, () => renderBook());
 }
 
+function getSearchEls() {
+    return isLegacyGroup
+        ? { input: document.getElementById('legacyBookSearch'), dropdown: document.getElementById('legacyBookSearchResults'), box: document.getElementById('legacySearchBox') }
+        : { input: document.getElementById('bookSearch'), dropdown: document.getElementById('bookSearchResults'), box: document.getElementById('modernSearchBox') };
+}
+
+window.triggerSearchFirst = function () {
+    filterBook();
+    const { input, dropdown } = getSearchEls();
+    if (!input || !dropdown) return;
+    const first = dropdown.querySelector('[onclick], a, button');
+    if (input.value.trim() && first) {
+        first.click();
+    } else {
+        input.focus();
+    }
+};
+
 window.filterBook = function () {
-    const input = document.getElementById("bookSearch");
-    const dropdown = document.getElementById("bookSearchResults");
+    const { input, dropdown } = getSearchEls();
     if (!input || !dropdown) return;
 
-    const currentRoomData = typeof groupMembers !== "undefined" ? groupMembers : [];
-    if (currentRoomData.length === 0) {
+    if (groupMembers.length === 0) {
         dropdown.innerHTML = '<div style="padding: 16px; text-align: center; color: #ffe680;">⏳ กำลังโหลดข้อมูลรายชื่อในห้องนี้...</div>';
         dropdown.style.display = "block";
         return;
@@ -716,11 +1145,9 @@ window.filterBook = function () {
 
     const rawKeyword = input.value.trim().toLowerCase();
     const keyword = toArabicDigits(rawKeyword);
-    const stripRank = (fullName) => {
-        return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
-    };
+    const stripRank = (fullName) => (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
 
-    const filtered = currentRoomData
+    const filtered = groupMembers
         .filter((m) => {
             if (!keyword) return true;
             const name = toArabicDigits(m.name || "").toLowerCase();
@@ -741,9 +1168,7 @@ window.filterBook = function () {
                 if (aStarts && !bStarts) return -1;
                 if (!aStarts && bStarts) return 1;
             }
-            if (group === 'admin' || group === 'commander') {
-                return (a.order ?? 999) - (b.order ?? 999);
-            }
+            if (isLegacyGroup) return (a.order ?? 999) - (b.order ?? 999);
             return toArabicDigits(a.no).localeCompare(toArabicDigits(b.no), undefined, { numeric: true });
         });
 
@@ -754,12 +1179,11 @@ window.filterBook = function () {
     } else {
         const headerText = keyword ? 'ผลการค้นหาในห้องนี้ "' + input.value + '"' : 'รายชื่อสมาชิกทั้งหมดในห้องนี้';
         let html = '<div class="b-summary-bar"><span style="display: inline-flex; align-items: center; gap: 8px;"><img src="ธงiconค้นหา.png" alt="ตราสมอ" style="height: 24px; width: auto; border-radius: 4px; object-fit: contain;"> ' + headerText + '</span><span>' + filtered.length + ' นาย</span></div>';
-
         filtered.forEach((m) => {
             const nickText = m.nickname ? '<span class="b-res-nick">(' + m.nickname + ')</span>' : '';
             const rawUnit = group === 'commander' ? (m.unit || '').replace('ครูปกครองประจำห้อง', 'ครูประจำชั้นห้อง') : (m.unit || '');
             const unitText = rawUnit ? '<div class="b-res-unit">' + toArabicDigits(rawUnit) + '</div>' : '';
-            const idx = currentRoomData.findIndex((item) => String(item.no) === String(m.no));
+            const idx = groupMembers.findIndex((item) => String(item.no) === String(m.no));
             const pageNum = idx + 1;
 
             html +=
@@ -772,7 +1196,6 @@ window.filterBook = function () {
                     '<div class="b-res-page">แผ่นที่ ' + pageNum + '</div>' +
                 '</div>';
         });
-
         dropdown.innerHTML = html;
     }
 
@@ -780,10 +1203,8 @@ window.filterBook = function () {
 };
 
 window.jumpToMemberInRoom = function (targetMemberNo) {
-    const dropdown = document.getElementById("bookSearchResults");
+    const { dropdown } = getSearchEls();
     if (dropdown) dropdown.style.display = "none";
-
-    if (typeof groupMembers === "undefined" || typeof renderBook !== "function") return;
 
     const prevMember = filteredList[currentSpread];
     const prevIdx = currentSpread;
@@ -791,23 +1212,15 @@ window.jumpToMemberInRoom = function (targetMemberNo) {
     const foundIndex = filteredList.findIndex((m) => toArabicDigits(m.no) === toArabicDigits(targetMemberNo));
     const nextIdx = foundIndex !== -1 ? foundIndex : 0;
 
-    if (nextIdx === prevIdx) {
-        renderBook();
-        return;
-    }
+    if (nextIdx === prevIdx) { renderBook(); return; }
     const nextMember = filteredList[nextIdx];
     currentSpread = nextIdx;
-    triggerPageFlip(nextIdx > prevIdx ? 1 : -1, prevMember, nextMember, () => {
-        renderBook();
-    });
+    triggerPageFlip(nextIdx > prevIdx ? 1 : -1, prevMember, nextMember, () => renderBook());
 };
 
 document.addEventListener("click", function (e) {
-    const groupBox = document.querySelector(".search-input-group");
-    const dropdown = document.getElementById("bookSearchResults");
-    if (groupBox && dropdown && !groupBox.contains(e.target)) {
-        dropdown.style.display = "none";
-    }
+    const { box, dropdown } = getSearchEls();
+    if (box && dropdown && !box.contains(e.target)) dropdown.style.display = "none";
 });
 
 document.addEventListener("keydown", function (e) {
@@ -815,29 +1228,6 @@ document.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight") changeSpread(1);
     if (e.key === "ArrowLeft") changeSpread(-1);
 });
-function fitMobileStage() {
-    const stage = document.querySelector('.stage');
-    if (!stage) return;
-    const vw = window.innerWidth;
-    if (vw < 600) {
-        const baseW = 1000;
-        const scale = vw / baseW;
-        stage.style.width = baseW + 'px';
-        stage.style.maxWidth = 'none';
-        stage.style.flexShrink = '0';
-        stage.style.transform = `scale(${scale})`;
-        stage.style.transformOrigin = 'center center';
-    } else {
-        stage.style.width = '';
-        stage.style.maxWidth = '';
-        stage.style.flexShrink = '';
-        stage.style.transform = '';
-        stage.style.transformOrigin = '';
-    }
-}
-window.addEventListener('resize', fitMobileStage);
-window.addEventListener('orientationchange', fitMobileStage);
-fitMobileStage();
 </script>
 
 </body>
