@@ -172,15 +172,6 @@
       font-weight: 500;
     }
 
-    /* เส้นขีดเว้นว่างสำหรับระยะเวลาฝึกอบรม */
-    .blank-line {
-      display: inline-block;
-      width: 180px;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
     /* กล่องคติพจน์เด่น */
     .motto-box {
       background: linear-gradient(90deg, rgba(243, 198, 35, 0.14) 0%, rgba(11, 27, 52, 0.4) 100%);
@@ -233,6 +224,392 @@
       font-weight: 400;
     }
 
+    /* ================= สมุดเยี่ยมรุ่น (Class Wall) ================= */
+    .wall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .wall-header h2 {
+      margin-bottom: 0;
+    }
+
+    .wall-count-badge {
+      background: rgba(243, 198, 35, 0.14);
+      border: 1px solid rgba(243, 198, 35, 0.5);
+      color: #f3c623;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* กล่องยืนยันตัวตน */
+    .wall-identity-panel {
+      background: rgba(5, 14, 29, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wall-identity-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .wall-identity-text {
+      color: #f1f5f9;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    .wall-identity-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .wall-identity-badge.admin {
+      background: rgba(243, 198, 35, 0.18);
+      border-color: rgba(243, 198, 35, 0.65);
+      color: #fde68a;
+    }
+
+    .wall-google-btn {
+      background: #ffffff;
+      color: #1f2937;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .wall-google-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.96);
+    }
+
+    .wall-signout-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wall-signout-btn:hover {
+      border-color: #f3c623;
+      color: #f3c623;
+    }
+
+    .wall-claim-box {
+      display: none;
+      border-top: 1px dashed rgba(212, 175, 55, 0.35);
+      padding-top: 12px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wall-claim-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .wall-form {
+      background: rgba(5, 14, 29, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wall-select,
+    .wall-textarea {
+      width: 100%;
+      background: rgba(7, 19, 38, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .wall-select:focus,
+    .wall-textarea:focus {
+      border-color: #f3c623;
+      box-shadow: 0 0 0 2px rgba(243, 198, 35, 0.2);
+    }
+
+    .wall-select option {
+      background: #071326;
+      color: #ffffff;
+    }
+
+    .wall-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .wall-textarea:disabled,
+    .wall-select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .wall-form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wall-char-count {
+      color: #94a3b8;
+      font-size: 0.82rem;
+    }
+
+    .wall-submit-btn {
+      background: linear-gradient(180deg, #f5d76e 0%, #c8a246 100%);
+      color: #071326;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 26px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
+      transition: transform 0.2s, filter 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .wall-submit-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .wall-submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .wall-status {
+      font-size: 0.86rem;
+      min-height: 20px;
+      color: #e2e8f0;
+    }
+
+    .wall-status.ok { color: #86efac; }
+    .wall-status.err { color: #fca5a5; }
+
+    /* ตัวกรองตามห้อง */
+    .wall-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .wall-filter-btn {
+      background: rgba(5, 14, 29, 0.65);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wall-filter-btn:hover {
+      border-color: #f3c623;
+      color: #f3c623;
+    }
+
+    .wall-filter-btn.active {
+      background: #f3c623;
+      color: #071326;
+      border-color: #f3c623;
+      font-weight: 600;
+    }
+
+    /* รายการการ์ดข้อความ */
+    .wall-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wall-empty {
+      text-align: center;
+      color: #94a3b8;
+      padding: 28px 16px;
+      background: rgba(5, 14, 29, 0.45);
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      font-size: 0.94rem;
+    }
+
+    .wall-post {
+      background: rgba(5, 14, 29, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+
+    .wall-post:hover {
+      border-color: rgba(243, 198, 35, 0.7);
+    }
+
+    .wall-post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .wall-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wall-author {
+      color: #f3c623;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .wall-verified-tick {
+      color: #4ade80;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    .wall-room-tag {
+      background: rgba(243, 198, 35, 0.14);
+      border: 1px solid rgba(243, 198, 35, 0.45);
+      color: #fbe59b;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .wall-time {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .wall-message {
+      color: #f1f5f9;
+      font-size: 0.96rem;
+      font-weight: 300;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .wall-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wall-reactions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wall-react-btn {
+      background: rgba(11, 27, 52, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .wall-react-btn:hover {
+      border-color: #f3c623;
+      background: rgba(243, 198, 35, 0.14);
+    }
+
+    .wall-react-btn.reacted {
+      border-color: #f3c623;
+      background: rgba(243, 198, 35, 0.22);
+      color: #fff3b0;
+    }
+
+    .wall-delete-btn {
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wall-delete-btn:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
     /* ปรับขนาดบนหน้าจอมือถือ */
     @media (max-width: 600px) {
       header {
@@ -250,6 +627,9 @@
       }
       nav {
         justify-content: center;
+      }
+      .wall-claim-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -362,7 +742,608 @@
       </div>
     </section>
 
+    <!-- กล่องที่ 5: สมุดเยี่ยมรุ่น / กระดานฝากข้อความ (ยืนยันตัวตนด้วยบัญชี Google + ล็อกชื่อจริง) -->
+    <section class="gold-card" id="classWallSection">
+      <div class="wall-header">
+        <h2>
+          <img src="anchor-gold.png" alt="ตราสมอ" style="width:16px;height:auto;">
+          สมุดเยี่ยมรุ่น — กระดานฝากข้อความ พจน.๗๐
+        </h2>
+        <span id="wallCountBadge" class="wall-count-badge">0 ข้อความ</span>
+      </div>
+
+      <p style="margin-bottom:16px;">
+        พื้นที่สำหรับผู้บังคับบัญชาและเพื่อนร่วมรุ่นทั้ง ๔ ห้อง เข้ามาฝากข้อความทักทาย อวยพร หรือบันทึกความทรงจำดีๆ ร่วมกัน (ระบบล็อกชื่อตามบัญชี Google ที่ยืนยันตัวตนแล้ว ป้องกันการแอบอ้างชื่อเพื่อน)
+      </p>
+
+      <!-- แผงสถานะยืนยันตัวตน -->
+      <div class="wall-identity-panel">
+        <div class="wall-identity-row">
+          <div id="wallIdentityText" class="wall-identity-text">
+            🔒 กำลังตรวจสอบสถานะการเข้าสู่ระบบ...
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" id="wallGoogleBtn" class="wall-google-btn" style="display:none;" onclick="signInWithGoogleForWall()">
+              เข้าสู่ระบบด้วย Google
+            </button>
+            <button type="button" id="wallSignOutBtn" class="wall-signout-btn" style="display:none;" onclick="signOutFromWall()">
+              ออกจากบัญชี Google
+            </button>
+          </div>
+        </div>
+
+        <!-- กล่องผูกหมายเลขประจำตัว (แสดงเฉพาะบัญชี Google ที่ยังไม่เคยยืนยันตัวตน) -->
+        <div id="wallClaimBox" class="wall-claim-box">
+          <div style="font-size:0.86rem;color:#f3c623;font-weight:500;">
+            ยืนยันตัวตนครั้งแรก: เลือกชื่อและหมายเลขประจำตัวของคุณเพื่อผูกกับบัญชี Google นี้ (1 บัญชี = 1 หมายเลข)
+          </div>
+          <div class="wall-claim-row">
+            <select id="wallMemberSelect" class="wall-select">
+              <option value="">— กำลังโหลดรายชื่อจากฐานข้อมูล... —</option>
+            </select>
+            <button type="button" id="wallClaimBtn" class="wall-submit-btn" onclick="confirmWallIdentity()">
+              ยืนยันตัวตน
+            </button>
+          </div>
+          <div id="wallClaimError" class="wall-status err" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- ฟอร์มฝากข้อความ (ล็อกชื่อ/ห้องอัตโนมัติตามโปรไฟล์ที่ยืนยันแล้ว) -->
+      <form id="wallForm" class="wall-form" onsubmit="return submitWallPost(event)">
+        <textarea
+          id="wallMessageInput"
+          class="wall-textarea"
+          maxlength="500"
+          placeholder="พิมพ์ข้อความทักทาย ฝากความรู้สึก หรือคำอวยพรถึงเพื่อนร่วมรุ่น..."
+          disabled
+          required
+        ></textarea>
+        <div class="wall-form-footer">
+          <span id="wallCharCount" class="wall-char-count">0 / 500 ตัวอักษร</span>
+          <button type="submit" id="wallSubmitBtn" class="wall-submit-btn" disabled>ฝากข้อความ</button>
+        </div>
+        <div id="wallStatus" class="wall-status"></div>
+      </form>
+
+      <div class="wall-filters" role="group" aria-label="กรองข้อความตามห้อง">
+        <button type="button" class="wall-filter-btn active" data-room="all" onclick="setWallFilter('all')">ทั้งหมด</button>
+        <button type="button" class="wall-filter-btn" data-room="room1" onclick="setWallFilter('room1')">ห้อง ๑</button>
+        <button type="button" class="wall-filter-btn" data-room="room2" onclick="setWallFilter('room2')">ห้อง ๒</button>
+        <button type="button" class="wall-filter-btn" data-room="room3" onclick="setWallFilter('room3')">ห้อง ๓</button>
+        <button type="button" class="wall-filter-btn" data-room="room4" onclick="setWallFilter('room4')">ห้อง ๔</button>
+        <button type="button" class="wall-filter-btn" data-room="commander" onclick="setWallFilter('commander')">ผู้บังคับบัญชา</button>
+      </div>
+
+      <div id="wallList" class="wall-list">
+        <div class="wall-empty">กำลังโหลดข้อความจากกระดานรุ่น...</div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Firebase Compat SDK (เชื่อมต่อฐานข้อมูลเดียวกับทั้งเว็บ) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+      authDomain: "pnj70-ceb3c.firebaseapp.com",
+      databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "pnj70-ceb3c",
+      storageBucket: "pnj70-ceb3c.firebasestorage.app",
+      messagingSenderId: "68600044676",
+      appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+      measurementId: "G-64TJ55CZP9"
+    };
+
+    const ADMIN_UID = "oMYgJDeWl1UJYD8YvpPnp87p4qD2";
+    const GROUP_ORDER = ["room1", "room2", "room3", "room4", "commander"];
+    const ROOM_LABELS = {
+      room1: "ห้อง ๑",
+      room2: "ห้อง ๒",
+      room3: "ห้อง ๓",
+      room4: "ห้อง ๔",
+      commander: "ผู้บังคับบัญชา",
+      all: "ผู้ดูแลระบบ"
+    };
+    const GROUP_OPT_LABELS = {
+      room1: "ห้องเรียนที่ ๑",
+      room2: "ห้องเรียนที่ ๒",
+      room3: "ห้องเรียนที่ ๓",
+      room4: "ห้องเรียนที่ ๔",
+      commander: "ผู้บังคับบัญชา / ครูปกครอง"
+    };
+    const REACTIONS = [
+      { key: "salute", emoji: "🫡", label: "ทำความเคารพ" },
+      { key: "clap", emoji: "👏", label: "ปรบมือ" },
+      { key: "heart", emoji: "❤️", label: "ถูกใจ" }
+    ];
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(FIREBASE_CONFIG);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.database();
+    const wallRef = db.ref("classWall");
+
+    let currentAuthUser = null;
+    let verifiedProfile = null;
+    let wallFilter = "all";
+    let allWallPosts = [];
+    let membersListMap = {};
+    let membersLoaded = false;
+
+    const msgInput = document.getElementById("wallMessageInput");
+    const charCountEl = document.getElementById("wallCharCount");
+    msgInput.addEventListener("input", () => {
+      charCountEl.textContent = `${msgInput.value.length} / 500 ตัวอักษร`;
+    });
+
+    function thaiDigitsToArabic(val) {
+      const map = { "๐":"0","๑":"1","๒":"2","๓":"3","๔":"4","๕":"5","๖":"6","๗":"7","๘":"8","๙":"9" };
+      return String(val ?? "").replace(/[๐-๙]/g, d => map[d] || d);
+    }
+
+    function parseMemberNo(val) {
+      const num = parseInt(thaiDigitsToArabic(val).replace(/[^0-9]/g, ""), 10);
+      return Number.isNaN(num) ? 999999 : num;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatThaiTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleString("th-TH", {
+          day: "numeric",
+          month: "short",
+          year: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        }) + " น.";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setWallStatus(text, type = "") {
+      const el = document.getElementById("wallStatus");
+      el.textContent = text;
+      el.className = "wall-status" + (type ? " " + type : "");
+    }
+
+    function isRealGoogleUser(user) {
+      return !!(user && !user.isAnonymous && user.email && user.email !== "member@pnj70.com");
+    }
+
+    function getReactStorageKey() {
+      return currentAuthUser ? `pnj70_wall_reacts_${currentAuthUser.uid}` : "pnj70_wall_reacts_guest";
+    }
+
+    function loadMyReacts() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(getReactStorageKey()) || "[]"));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveMyReacts(setObj) {
+      try {
+        localStorage.setItem(getReactStorageKey(), JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    function updateIdentityUI() {
+      const textEl = document.getElementById("wallIdentityText");
+      const googleBtn = document.getElementById("wallGoogleBtn");
+      const signOutBtn = document.getElementById("wallSignOutBtn");
+      const claimBox = document.getElementById("wallClaimBox");
+      const submitBtn = document.getElementById("wallSubmitBtn");
+
+      if (verifiedProfile) {
+        const isAdmin = verifiedProfile.role === "admin";
+        const badgeLabel = isAdmin ? "🛡️ ผู้ดูแลระบบ" : "✅ ยืนยันตัวตนแล้ว";
+        const roomLabel = ROOM_LABELS[verifiedProfile.room] || verifiedProfile.room;
+        textEl.innerHTML = `<span class="wall-identity-badge${isAdmin ? " admin" : ""}">${badgeLabel}</span><strong>${escapeHtml(verifiedProfile.displayAuthor)}</strong> · ${escapeHtml(roomLabel)}`;
+        googleBtn.style.display = "none";
+        signOutBtn.style.display = "inline-block";
+        claimBox.style.display = "none";
+        msgInput.disabled = false;
+        submitBtn.disabled = false;
+      } else if (isRealGoogleUser(currentAuthUser)) {
+        textEl.innerHTML = `เข้าสู่ระบบด้วย <strong>${escapeHtml(currentAuthUser.email)}</strong> แล้ว — กรุณาเลือกหมายเลขประจำตัวของคุณด้านล่างเพื่อยืนยันสิทธิ์`;
+        googleBtn.style.display = "none";
+        signOutBtn.style.display = "inline-block";
+        claimBox.style.display = "flex";
+        msgInput.disabled = true;
+        submitBtn.disabled = true;
+        loadWallMembers();
+      } else {
+        textEl.innerHTML = `🔒 กรุณา <strong>เข้าสู่ระบบด้วยบัญชี Google</strong> และยืนยันหมายเลขประจำตัวของคุณก่อนฝากข้อความ (ชื่อจะถูกล็อกตามบัญชีจริง)`;
+        googleBtn.style.display = "inline-flex";
+        signOutBtn.style.display = "none";
+        claimBox.style.display = "none";
+        msgInput.disabled = true;
+        submitBtn.disabled = true;
+      }
+    }
+
+    async function loadOrCheckUserProfile(user) {
+      currentAuthUser = user;
+      verifiedProfile = null;
+
+      if (!user) {
+        updateIdentityUI();
+        return;
+      }
+
+      if (user.uid === ADMIN_UID) {
+        verifiedProfile = {
+          role: "admin",
+          no: "430",
+          name: "พ.จ.อ.ชัยณรงค์ นาคประสิทธิ์",
+          room: "room4",
+          email: user.email || "nuynavyseal703@gmail.com",
+          displayAuthor: "430 พ.จ.อ.ชัยณรงค์ นาคประสิทธิ์"
+        };
+        updateIdentityUI();
+        return;
+      }
+
+      if (isRealGoogleUser(user)) {
+        try {
+          const snap = await db.ref("users/" + user.uid).once("value");
+          const saved = snap.val();
+          if (saved && saved.no && saved.room && saved.displayAuthor) {
+            verifiedProfile = { role: "student", ...saved };
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      updateIdentityUI();
+    }
+
+    async function signInWithGoogleForWall() {
+      setWallStatus("");
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        const result = await auth.signInWithPopup(provider);
+        await loadOrCheckUserProfile(result.user);
+      } catch (err) {
+        console.error(err);
+        setWallStatus("เข้าสู่ระบบด้วย Google ไม่สำเร็จ (" + (err.code || "ยกเลิก") + ")", "err");
+      }
+    }
+
+    async function signOutFromWall() {
+      await auth.signOut();
+      verifiedProfile = null;
+      currentAuthUser = null;
+      updateIdentityUI();
+      renderWallPosts();
+    }
+
+    function loadWallMembers() {
+      if (membersLoaded) return;
+      const sel = document.getElementById("wallMemberSelect");
+      if (!sel) return;
+
+      db.ref("allMembersData").once("value").then(snap => {
+        const raw = snap.val();
+        if (!raw) {
+          sel.innerHTML = `<option value="">— โหลดรายชื่อไม่สำเร็จ —</option>`;
+          return;
+        }
+        const items = Array.isArray(raw) ? raw : Object.values(raw);
+        const byGroup = { room1: [], room2: [], room3: [], room4: [], commander: [] };
+        const seenKeys = new Set();
+        membersListMap = {};
+
+        items.forEach(m => {
+          if (!m || !m.group || !byGroup[m.group] || !m.name) return;
+          const cleanName = String(m.name).replace(/\s+/g, " ").replace(/พ\.จ\.อ\.\s+/g, "พ.จ.อ.").trim();
+          const noStr = thaiDigitsToArabic(m.no).trim();
+          const sortNo = parseMemberNo(m.no);
+          if (!cleanName || !noStr) return;
+
+          // กรองข้อมูลทดสอบตัวอย่างออก (เช่น 01 พ.จ.อ.วิชัย กล้าหาญ)
+          if (m.group === "room3" && (noStr === "01" || noStr === "1") && cleanName.includes("วิชัย กล้าหาญ")) return;
+          if (typeof m.photo === "string" && m.photo.includes("flaticon.com")) return;
+
+          // กันรายชื่อ/หมายเลขซ้ำในห้องเดียวกัน (เช่น 430, 431 ในห้อง 4)
+          const dedupKey = `${m.group}:${sortNo}`;
+          if (sortNo !== 999999 && seenKeys.has(dedupKey)) return;
+          seenKeys.add(dedupKey);
+
+          const entry = {
+            key: `${m.group}_${noStr}`,
+            group: m.group,
+            no: noStr,
+            name: cleanName,
+            nickname: m.nickname ? String(m.nickname).trim() : "",
+            sortNo,
+            order: typeof m.order === "number" ? m.order : sortNo
+          };
+          byGroup[m.group].push(entry);
+          membersListMap[entry.key] = entry;
+        });
+
+        let optsHtml = `<option value="">— เลือกรายชื่อและหมายเลขของคุณ (ห้อง ๑ – ห้อง ๔) —</option>`;
+        GROUP_ORDER.forEach(g => {
+          const list = byGroup[g];
+          if (!list.length) return;
+          list.sort((a, b) => (a.sortNo - b.sortNo) || (a.order - b.order) || a.name.localeCompare(b.name, "th"));
+          optsHtml += `<optgroup label="${GROUP_OPT_LABELS[g]} (${list.length} นาย)">`;
+          list.forEach(m => {
+            optsHtml += `<option value="${escapeHtml(m.key)}">${escapeHtml(m.no)} — ${escapeHtml(m.name)}</option>`;
+          });
+          optsHtml += `</optgroup>`;
+        });
+
+        sel.innerHTML = optsHtml;
+        membersLoaded = true;
+      }).catch(err => {
+        console.error(err);
+        sel.innerHTML = `<option value="">— โหลดรายชื่อไม่สำเร็จ (${escapeHtml(err.code || "error")}) —</option>`;
+      });
+    }
+
+    async function confirmWallIdentity() {
+      const user = currentAuthUser;
+      const errBox = document.getElementById("wallClaimError");
+      const btn = document.getElementById("wallClaimBtn");
+      const pickedKey = document.getElementById("wallMemberSelect").value;
+      errBox.style.display = "none";
+
+      if (!isRealGoogleUser(user)) {
+        errBox.textContent = "กรุณาเข้าสู่ระบบด้วยบัญชี Google ก่อนครับ";
+        errBox.style.display = "block";
+        return;
+      }
+      const member = membersListMap[pickedKey];
+      if (!member) {
+        errBox.textContent = "กรุณาเลือกชื่อและหมายเลขประจำตัวของคุณจากรายการครับ";
+        errBox.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "กำลังตรวจสอบ...";
+
+      try {
+        const claimRef = db.ref("claimedNumbers/" + member.no);
+        const claimSnap = await claimRef.once("value");
+        const existing = claimSnap.val();
+        if (existing && existing.uid && existing.uid !== user.uid) {
+          errBox.textContent = `❌ หมายเลข ${member.no} ถูกลงทะเบียนผูกกับบัญชี (${existing.email || "บัญชีอื่น"}) ไปแล้ว หากพบการแอบอ้างกรุณาติดต่อ Admin 430`;
+          errBox.style.display = "block";
+          return;
+        }
+
+        const displayAuthor = `${member.no} ${member.name}${member.nickname ? " (" + member.nickname + ")" : ""}`;
+        const profileData = {
+          uid: user.uid,
+          email: user.email || "",
+          no: member.no,
+          name: member.name,
+          nickname: member.nickname || "",
+          room: member.group,
+          displayAuthor,
+          verified: true,
+          verifiedAt: Date.now()
+        };
+
+        await claimRef.set({
+          uid: user.uid,
+          email: user.email || "",
+          name: member.name,
+          room: member.group,
+          claimedAt: Date.now()
+        });
+        await db.ref("users/" + user.uid).set(profileData);
+
+        verifiedProfile = { role: "student", ...profileData };
+        updateIdentityUI();
+        renderWallPosts();
+        setWallStatus(`✅ ยืนยันตัวตนสำเร็จ! ยินดีต้อนรับ ${displayAuthor}`, "ok");
+      } catch (err) {
+        console.error(err);
+        errBox.textContent = "ยืนยันตัวตนไม่สำเร็จ (" + (err.code || "error") + ")";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ยืนยันตัวตน";
+      }
+    }
+
+    function setWallFilter(room) {
+      wallFilter = room;
+      document.querySelectorAll(".wall-filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.room === room);
+      });
+      renderWallPosts();
+    }
+
+    function renderWallPosts() {
+      const listEl = document.getElementById("wallList");
+      const countBadge = document.getElementById("wallCountBadge");
+      const filtered = wallFilter === "all"
+        ? allWallPosts
+        : allWallPosts.filter(p => p.room === wallFilter);
+
+      countBadge.textContent = `${allWallPosts.length} ข้อความ`;
+
+      if (!currentAuthUser) {
+        listEl.innerHTML = `<div class="wall-empty">เข้าสู่ระบบเพื่อดูข้อความในสมุดเยี่ยมรุ่นครับ</div>`;
+        return;
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="wall-empty">ยังไม่มีข้อความในหมวดนี้ — มาเป็นคนแรกที่ฝากข้อความทักทายเพื่อนร่วมรุ่นกันครับ!</div>`;
+        return;
+      }
+
+      const isAdmin = verifiedProfile && verifiedProfile.role === "admin";
+      const myReacts = loadMyReacts();
+
+      listEl.innerHTML = filtered.map(post => {
+        const roomLabel = ROOM_LABELS[post.room] || "พจน.๗๐";
+        const ownerUid = post.authorUid || post.uid || "";
+        const canDelete = isAdmin || (verifiedProfile && currentAuthUser && ownerUid === currentAuthUser.uid);
+        const reactionsHtml = REACTIONS.map(r => {
+          const count = (post.reactions && Number(post.reactions[r.key])) || 0;
+          const reactToken = `${post.id}_${r.key}`;
+          const activeClass = myReacts.has(reactToken) ? " reacted" : "";
+          return `<button type="button" class="wall-react-btn${activeClass}" title="${r.label}" onclick="toggleWallReaction('${post.id}', '${r.key}')">${r.emoji} <span>${count}</span></button>`;
+        }).join("");
+
+        const verifiedBadge = post.verified ? `<span class="wall-verified-tick" title="ยืนยันตัวตนแล้ว">✓</span>` : "";
+
+        return `
+          <article class="wall-post">
+            <div class="wall-post-top">
+              <div class="wall-author-wrap">
+                <span class="wall-author">${escapeHtml(post.author)}</span>
+                ${verifiedBadge}
+                <span class="wall-room-tag">${escapeHtml(roomLabel)}</span>
+              </div>
+              <span class="wall-time">${escapeHtml(formatThaiTime(post.createdAt))}</span>
+            </div>
+            <div class="wall-message">${escapeHtml(post.message)}</div>
+            <div class="wall-actions">
+              <div class="wall-reactions">${reactionsHtml}</div>
+              ${canDelete ? `<button type="button" class="wall-delete-btn" onclick="deleteWallPost('${post.id}')">ลบ</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function submitWallPost(event) {
+      event.preventDefault();
+      if (!verifiedProfile) {
+        setWallStatus("กรุณาเข้าสู่ระบบด้วยบัญชี Google และยืนยันหมายเลขประจำตัวก่อนฝากข้อความครับ", "err");
+        return false;
+      }
+
+      const message = msgInput.value.trim();
+      if (!message) {
+        setWallStatus("กรุณาพิมพ์ข้อความก่อนกดฝากข้อความครับ", "err");
+        return false;
+      }
+
+      const btn = document.getElementById("wallSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "กำลังส่ง...";
+      setWallStatus("");
+
+      try {
+        const newRef = wallRef.push();
+        await newRef.set({
+          author: verifiedProfile.displayAuthor,
+          authorNo: verifiedProfile.no || "",
+          room: verifiedProfile.room === "all" ? "room4" : verifiedProfile.room,
+          message,
+          createdAt: firebase.database.ServerValue.TIMESTAMP,
+          authorUid: currentAuthUser.uid,
+          uid: currentAuthUser.uid,
+          verified: true,
+          reactions: { salute: 0, clap: 0, heart: 0 }
+        });
+
+        msgInput.value = "";
+        charCountEl.textContent = "0 / 500 ตัวอักษร";
+        setWallStatus("✅ ฝากข้อความเรียบร้อยแล้วครับ!", "ok");
+        setTimeout(() => setWallStatus(""), 3000);
+      } catch (err) {
+        console.error(err);
+        setWallStatus("ส่งข้อความไม่สำเร็จ (" + (err.code || "PERMISSION_DENIED") + ")", "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ฝากข้อความ";
+      }
+      return false;
+    }
+
+    async function toggleWallReaction(postId, reactKey) {
+      if (!verifiedProfile) {
+        setWallStatus("กรุณาเข้าสู่ระบบด้วยบัญชี Google และยืนยันตัวตนก่อนกดส่งกำลังใจครับ", "err");
+        return;
+      }
+      const myReacts = loadMyReacts();
+      const token = `${postId}_${reactKey}`;
+      const already = myReacts.has(token);
+      const delta = already ? -1 : 1;
+
+      try {
+        await db.ref(`classWall/${postId}/reactions/${reactKey}`).transaction(val => {
+          const next = (Number(val) || 0) + delta;
+          return next < 0 ? 0 : next;
+        });
+        if (already) {
+          myReacts.delete(token);
+        } else {
+          myReacts.add(token);
+        }
+        saveMyReacts(myReacts);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function deleteWallPost(postId) {
+      if (!verifiedProfile) return;
+      if (!confirm("ต้องการลบข้อความนี้ใช่หรือไม่?")) return;
+      try {
+        await db.ref(`classWall/${postId}`).remove();
+      } catch (err) {
+        alert("ลบข้อความไม่สำเร็จ: " + (err.message || "ไม่มีสิทธิ์ลบ"));
+      }
+    }
+
+    let listening = false;
+    function startWallListener() {
+      if (listening) return;
+      listening = true;
+      wallRef.orderByChild("createdAt").on("value", snap => {
+        const items = [];
+        snap.forEach(child => {
+          const val = child.val() || {};
+          items.push({ id: child.key, ...val });
+        });
+        items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allWallPosts = items;
+        renderWallPosts();
+      }, err => {
+        console.error(err);
+        document.getElementById("wallList").innerHTML =
+          `<div class="wall-empty">ไม่สามารถโหลดกระดานข้อความได้ (${escapeHtml(err.code || "permission_denied")})</div>`;
+      });
+    }
+
+    auth.onAuthStateChanged(async user => {
+      await loadOrCheckUserProfile(user);
+      if (user) {
+        startWallListener();
+      } else {
+        renderWallPosts();
+      }
+    });
+  </script>
 
 </body>
 </html>
