@@ -450,6 +450,44 @@
         width: 100%;
       }
     }
+    .dev-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(180deg, rgba(14, 34, 64, 0.96) 0%, rgba(7, 20, 42, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      text-align: center;
+    }
+
+    .dev-modal-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .dev-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F3D67B 0%, #D4AF37 60%, #B89122 100%);
+      color: #06142A;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .dev-call-btn:hover {
+      filter: brightness(1.06);
+    }
   </style>
 </head>
 <body>
@@ -577,6 +615,18 @@
     </div>
   </div>
 
+  <!-- ป๊อปอัปการ์ดผู้พัฒนาระบบ & ติดต่อ -->
+  <div class="login-overlay" id="devModal" role="dialog" aria-modal="true" aria-label="ผู้พัฒนาระบบและติดต่อ">
+    <div class="dev-modal-card">
+      <button type="button" class="login-close" onclick="closeDevModal()" aria-label="ปิด">×</button>
+      <img
+        src="dev-contact-430.jpg"
+        onerror="this.onerror=null; this.src='dev-card-v2.jpeg';"
+        alt="ผู้พัฒนาระบบ (430) พันจ่าเอก ชัยณรงค์ นาคประสิทธิ์"
+      />
+      <a class="dev-call-btn" href="tel:0985312773">📞 โทร. 098-531-2773</a>
+    </div>
+  </div>
   <script>
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
