@@ -211,26 +211,34 @@
 
     .search-box {
       width: 100%;
-      padding: 12px 20px 12px 46px;
+      padding: 13px 22px 13px 48px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      background: rgba(12, 29, 54, 0.72);
+      border: 2.5px solid #F5D76E;
+      background: rgba(8, 22, 44, 0.86);
       color: #fff;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       outline: none;
       backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow:
+        0 0 0 1px rgba(255, 244, 196, 0.35),
+        0 0 18px rgba(245, 215, 110, 0.38),
+        inset 0 1px 6px rgba(255, 235, 150, 0.16),
+        0 8px 24px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .search-box::placeholder {
-      color: rgba(203, 213, 225, 0.75);
+      color: rgba(226, 232, 240, 0.82);
     }
 
     .search-box:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22), 0 8px 24px rgba(0, 0, 0, 0.45);
+      border-color: #FFF0A8;
+      box-shadow:
+        0 0 0 2px rgba(255, 240, 168, 0.45),
+        0 0 28px rgba(245, 215, 110, 0.62),
+        inset 0 1px 8px rgba(255, 240, 168, 0.22),
+        0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     /* กล่องผลลัพธ์ค้นหา */
