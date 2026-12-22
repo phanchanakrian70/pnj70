@@ -550,7 +550,8 @@
   font-size: clamp(10px, 0.85vw, 13px);
   font-weight: 600;
   cursor: pointer;
-  z-index: 6;
+  z-index: 9999;
+    pointer-events: auto;
   white-space: nowrap;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   transition: all 0.2s ease;
@@ -884,15 +885,19 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLineModal();
     });
-    function logoutFromHome() {
-  if (typeof firebase !== 'undefined' && firebase.auth) {
-    firebase.auth().signOut().finally(() => {
-      alert('ออกจากระบบเรียบร้อยแล้วครับ');
-      location.reload();
-    });
-  } else {
-    location.reload();
-  }
+    
+async function logoutFromHome() {
+    if (!confirm('ต้องการออกจากระบบใช่หรือไม่?')) return;
+    try {
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+            await firebase.auth().signOut();
+        }
+    } catch (e) {
+        console.error('Logout error:', e);
+    }
+    try { localStorage.clear(); } catch (_) {}
+    try { sessionStorage.clear(); } catch (_) {}
+    window.location.href = 'index.html';
 }
   </script>
 </body>
