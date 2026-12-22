@@ -411,7 +411,22 @@ body.theme-legacy #legacyView {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     z-index: 5;
 }
-
+/* รูปกดลิงก์ไปห้องตัวเองได้เฉพาะหน้านักเรียนปกครอง */
+.photo-link-wrap {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    text-decoration: none;
+}
+a.photo-link-frame {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.photo-link-frame:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 215, 110, 0.52);
+}
 .photo-frame-modern {
     width: min(296px, 88%);
     aspect-ratio: 1 / 1;
@@ -1192,9 +1207,8 @@ if (!firebase.apps.length) {
 const urlParams = new URLSearchParams(window.location.search);
 const group = urlParams.get('group') || 'room1';
 const targetNo = urlParams.get('no');
-const isCommanderGroup = (group === 'commander');
-const isLegacyGroup = (group === 'admin');
-
+const isCommanderGroup = (group === 'commander' || group === 'admin');
+const isLegacyGroup = false;
 // ตั้งค่าธีมแยกตามกลุ่ม: room1-4 โฉมใหม่ | commander โฉมเกียรติยศ | admin โฉมเดิม
 document.body.classList.add(isLegacyGroup ? 'theme-legacy' : 'theme-rooms');
 if (isCommanderGroup) document.body.classList.add('theme-commander');
@@ -1207,7 +1221,7 @@ function toArabicDigits(val) {
 
 const groupTitles = {
     'commander': 'ผู้บังคับบัญชา',
-    'admin': 'ทำเนียบรุ่น นักเรียนปกครอง',
+    'admin': 'นักเรียนปกครอง',
     'room1': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๑',
     'room2': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๒',
     'room3': 'ทำเนียบรุ่น พันจ่านักเรียน ห้อง ๓',
@@ -1240,8 +1254,8 @@ if (isLegacyGroup) {
         iconEl.src = 'anchor-gold.png';
         iconEl.alt = 'ตราสมอทหารเรือ';
         iconEl.classList.add('brand-anchor-img');
-        document.getElementById('footerRibbonText').innerText = 'โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ';
-        document.title = 'ผู้บังคับบัญชา - โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ';
+      document.getElementById('footerRibbonText').innerText = (group === 'admin') ? 'ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐' : 'โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ';
+        document.title = activeTitle + ' - โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ';
     }
 }
 
@@ -1390,15 +1404,26 @@ function createModernRightHTML(member) {
     if (isCommanderGroup) {
         if (!member) return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
         const noArabic = toArabicDigits(member.no);
-        const photoSrc = member.photo ? member.photo : `photos/commander/${noArabic}.jpg`;
+        const photoSrc = member.photo ? member.photo : `photos/${member.group}/${noArabic}.jpg`;
         const posLabel = (member.unit || '').replace('ครูปกครองประจำห้อง', 'ครูประจำชั้นห้อง');
+        // เฉพาะนักเรียนปกครอง: หาห้องจริงจากหมายเลขเพื่อกดรูปแล้วลิงก์ตรงไปห้องตัวเอง
+        let roomHref = '';
+        if (group === 'admin') {
+            const matchInRoom = allMembersData.find(x =>
+                x && ['room1', 'room2', 'room3', 'room4'].includes(x.group) &&
+                toArabicDigits(x.no) === noArabic
+            );
+            if (matchInRoom) {
+                roomHref = `book.html?group=${encodeURIComponent(matchInRoom.group)}&no=${encodeURIComponent(noArabic)}`;
+            }
+        }
+        const imgTag = `<img src="${photoSrc}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='18px';" alt="${member.name || ''}">`;
+        const photoBlock = roomHref
+            ? `<a href="${roomHref}" class="photo-frame-modern photo-link-frame" title="คลิกเพื่อดูข้อมูลในห้องของหมายเลข ${noArabic}"><div class="photo-inner-crop">${imgTag}</div></a>`
+            : `<div class="photo-frame-modern"><div class="photo-inner-crop">${imgTag}</div></div>`;
         return `
             <div class="commander-right-border" aria-hidden="true"></div>
-            <div class="photo-frame-modern">
-                <div class="photo-inner-crop">
-                    <img src="${photoSrc}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='18px';" alt="${member.name || ''}">
-                </div>
-            </div>
+            ${photoBlock}
             <div class="member-name-modern">${member.name || ''}</div>
             <div class="anchor-divider">
                 <img src="anchor-gold.png" alt="">

@@ -1798,11 +1798,22 @@ url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;  border: 
                 const emailSub = (verifiedProfile && verifiedProfile.role === 'admin' && item.authorEmail)
                     ? `<div style="font-size:0.74rem; color:#94a3b8;">${escapeHtml(item.authorEmail)}</div>`
                     : '';
+                    const titleTxt = item.title || '';
+                let rowCrest = 'pnj-school-crest.png';
+                if (/ห้อง\s*(1|๑)/.test(titleTxt) || currentGroup === 'room1') rowCrest = 'ตราห้อง1.png';
+                else if (/ห้อง\s*(2|๒)/.test(titleTxt) || currentGroup === 'room2') rowCrest = 'ตราห้อง2.png';
+                else if (/ห้อง\s*(3|๓)/.test(titleTxt) || currentGroup === 'room3') rowCrest = 'ตราห้อง3.png';
+                else if (/ห้อง\s*(4|๔)/.test(titleTxt) || currentGroup === 'room4') rowCrest = 'ตราห้อง4.png';
+                else if (/นักเรียนปกครอง/.test(titleTxt) || currentGroup === 'admin') rowCrest = 'นักเรียนปกครอง.png';
+                else if (/ผู้บังคับบัญชา/.test(titleTxt) || currentGroup === 'commander') rowCrest = 'รูปตราผู้บังคับบัญชา.png';
                 return `
                     <tr>
                         <td>📅 ${escapeHtml(formatThaiDate(item.date))}</td>
-                        <td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)}</td>
-                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
+<td style="font-weight:600; color:#f8fafc;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+<img src="${rowCrest}" alt="" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(245,215,110,0.72); box-shadow:0 3px 10px rgba(0,0,0,0.55); flex-shrink:0;">                                <span>${escapeHtml(item.title)}</span>
+                            </div>
+                        </td>                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
                         <td>${escapeHtml(item.author || 'admin')}${emailSub}</td>
                         <td>
                             ${viewBtn}
@@ -1816,6 +1827,30 @@ url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;  border: 
         function openStoredFile(id) {
             const item = activityList.find(x => x.id === id);
             if (!item || !item.fileData) return;
+
+            if (item.fileData.startsWith('data:application/pdf')) {
+                try {
+                    const parts = item.fileData.split(',');
+                    const byteStr = atob(parts[1]);
+                    const len = byteStr.length;
+                    const bytes = new Uint8Array(len);
+                    for (let i = 0; i < len; i++) bytes[i] = byteStr.charCodeAt(i);
+                    const blob = new Blob([bytes], { type: 'application/pdf' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    const win = window.open(blobUrl, '_blank');
+                    if (!win) {
+                        const a = document.createElement('a');
+                        a.href = blobUrl;
+                        a.download = (item.title || 'document') + '.pdf';
+                        a.click();
+                    }
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+                } catch (e) {
+                    alert('ไม่สามารถเปิดไฟล์ PDF ได้: ' + e.message);
+                }
+                return;
+            }
+
             const win = window.open('', '_blank');
             if (!win) {
                 alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดดูไฟล์ครับ');
@@ -1836,13 +1871,6 @@ url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;  border: 
                 img.style.borderRadius = '10px';
                 img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.8)';
                 win.document.body.appendChild(img);
-            } else if (item.fileData.startsWith('data:application/pdf')) {
-                const frame = win.document.createElement('iframe');
-                frame.src = item.fileData;
-                frame.style.width = '100vw';
-                frame.style.height = '100vh';
-                frame.style.border = 'none';
-                win.document.body.appendChild(frame);
             }
         }
 
