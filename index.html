@@ -603,8 +603,9 @@
 
         <a class="hs hs-cta-enter"   href="directory.html" onclick="return openLogin(event, 'directory.html')" title="เข้าสู่เว็บไซต์ (เลือกห้อง)"></a>
         <a class="hs hs-cta-history" href="about.html"     title="ประวัติและที่มาของรุ่น"></a>
-      </nav>
-
+     </nav>
+      <div class="rtn-gold-lines" aria-hidden="true"></div>
+      <button type="button" class="hs-nav-logout" onclick="logoutFromHome()">ออกจากระบบ</button>
       <!-- แถบเมนูล่าง 4 ช่อง -->
       <nav class="bottom-dock" aria-label="เมนูลัด">
         <a class="dock-item" href="directory.html" onclick="return openLogin(event, 'directory.html')">
@@ -883,6 +884,16 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLineModal();
     });
+    function logoutFromHome() {
+  if (typeof firebase !== 'undefined' && firebase.auth) {
+    firebase.auth().signOut().finally(() => {
+      alert('ออกจากระบบเรียบร้อยแล้วครับ');
+      location.reload();
+    });
+  } else {
+    location.reload();
+  }
+}
   </script>
 </body>
 </html>
