@@ -615,3 +615,151 @@
         document.head.appendChild(s);
       });
     }
+    async function ensureFirebase() {
+      if (!window.firebase) {
+        await loadScript(BASE_GSTATIC + "firebase-app-compat.js");
+        await loadScript(BASE_GSTATIC + "firebase-auth-compat.js");
+      }
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+    }
+
+    async function openLogin(event, url) {
+      if (event) event.preventDefault();
+      targetUrl = url || "directory.html";
+
+      try {
+        await ensureFirebase();
+        const currentUser = await new Promise((resolve) => {
+          const unsub = firebase.auth().onAuthStateChanged((user) => {
+            unsub();
+            resolve(user);
+          });
+        });
+        if (currentUser) {
+          window.location.href = targetUrl;
+          return false;
+        }
+      } catch (e) {}
+
+      document.getElementById("loginModal").classList.add("active");
+      setTimeout(() => document.getElementById("sitePassword").focus(), 60);
+      return false;
+    }
+
+    function closeLogin() {
+      document.getElementById("loginModal").classList.remove("active");
+    }
+
+    function openDevModal(event) {
+      if (event) event.preventDefault();
+      document.getElementById("devModal").classList.add("active");
+      return false;
+    }
+
+    function closeDevModal() {
+      document.getElementById("devModal").classList.remove("active");
+    }
+
+    function togglePassword() {
+      const input = document.getElementById("sitePassword");
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("loginError");
+      el.innerText = msg;
+      el.style.display = "block";
+    }
+
+    function hideError() {
+      const el = document.getElementById("loginError");
+      el.style.display = "none";
+      el.innerText = "";
+    }
+
+    function startLockCooldown(seconds) {
+      if (lockTimer) clearInterval(lockTimer);
+      isLocked = true;
+      let remain = seconds;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+
+      const updateText = () => {
+        showError("กรอกรหัสผ่านผิดหลายครั้ง กรุณารอ " + remain + " วินาที แล้วลองใหม่อีกครั้งครับ");
+        btn.innerText = "รอ " + remain + " วินาที...";
+      };
+      updateText();
+
+      lockTimer = setInterval(() => {
+        remain -= 1;
+        if (remain <= 0) {
+          clearInterval(lockTimer);
+          lockTimer = null;
+          isLocked = false;
+          failedAttempts = 0;
+          btn.disabled = false;
+          btn.innerText = "ยืนยันรหัสผ่าน";
+          hideError();
+        } else {
+          updateText();
+        }
+      }, 1000);
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      if (isLocked) return false;
+
+      const pass = document.getElementById("sitePassword").value.trim();
+      const btn = document.getElementById("loginSubmitBtn");
+      if (!pass) {
+        showError("กรุณากรอกรหัสผ่านก่อนครับ");
+        return false;
+      }
+
+      hideError();
+      btn.disabled = true;
+      btn.innerText = "กำลังตรวจสอบ...";
+
+      try {
+        await ensureFirebase();
+        await firebase.auth().signInWithEmailAndPassword(MEMBER_EMAIL, pass);
+        window.location.href = targetUrl;
+      } catch (error) {
+        if (error.code === "auth/too-many-requests") {
+          showError("ขณะนี้มีผู้กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่อีกครั้งครับ");
+          btn.innerText = "ยืนยันรหัสผ่าน";
+          btn.disabled = false;
+          return false;
+        }
+
+        failedAttempts += 1;
+        if (failedAttempts >= 2) {
+          startLockCooldown(60);
+          return false;
+        }
+
+        showError("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้งครับ");
+        btn.innerText = "ยืนยันรหัสผ่าน";
+        btn.disabled = false;
+      }
+      return false;
+    }
+
+    document.getElementById("loginModal").addEventListener("click", function (e) {
+      if (e.target === this) closeLogin();
+    });
+    document.getElementById("devModal").addEventListener("click", function (e) {
+      if (e.target === this) closeDevModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeLogin();
+        closeDevModal();
+      }
+    });
+  </script>
+</body>
+</html>
