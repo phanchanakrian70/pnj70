@@ -973,14 +973,19 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
   mask-image: linear-gradient(270deg, #000 52%, transparent 100%) !important;
 }
 /* แบนเนอร์หัวข้อเต็มผืนไร้รอยต่อ + เส้นทองบางบน-ล่าง */
-/* แบนเนอร์หัวข้อเต็มผืนไร้รอยต่อ + เส้นทองบางบน-ล่าง (PC) */
 .topbar {
   background:
     linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) top / 68% 1px no-repeat,
     linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) bottom / 68% 1px no-repeat,
     radial-gradient(ellipse 42% 95% at 50% 50%, rgba(4, 12, 26, 0.58), rgba(4, 12, 26, 0.22) 70%, rgba(4, 12, 26, 0.12) 100%),
-    url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;
-  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;  border: 1px solid rgba(56, 189, 248, 0.28) !important;
+@media (max-width: 768px) {
+  .topbar {
+    background:
+      linear-gradient(180deg, rgba(4, 12, 26, 0.42), rgba(4, 12, 26, 0.62)),
+      url("topbar-navy-bg.jpg") center / cover no-repeat !important;
+  }
+}
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
 }
 
@@ -990,97 +995,31 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
   display: none !important;
   content: none !important;
 }
-
-/* บนมือถือ: สมอเรือทองชิดมุมบนซ้ายสุด + ใช้ภาพ 21:9 เห็นครบทั้งธงและเรือ */
-@media (max-width: 768px) {
+/* ปรับขนาดหัวข้อและปุ่มบน iPad (769px - 1280px) ไม่ให้ทับธงและเรือ */
+@media (min-width: 769px) and (max-width: 1280px) {
   .topbar {
-    position: relative !important;
-   
-    background:
-      linear-gradient(180deg, rgba(4, 12, 26, 0.56), rgba(4, 12, 26, 0.72)),
-      url("topbar-navy-bg.jpg") center / cover no-repeat !important;
-    padding: 18px 14px 16px !important;
-  }
-  .topbar-left {
-        position: static !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-  }
-  .topbar-left img {
-
-    position: absolute !important;
-    top: 4px !important;
-    left: 2px !important;
-    width: 34px !important;
-    height: 34px !important;
-    max-width: 34px !important;
-    max-height: 34px !important;
-    margin: 0 !important;
-    z-index: 5 !important;
-  }
-  .topbar-left h1,
-  .topbar-left .page-title,
-  .topbar-left div {
-    font-size: 1.05rem !important;
-    line-height: 1.35 !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
-  }
-}
-
-/* บน iPad (769px - 1400px): ขยายสมอทองวางระหว่างธงซ้ายกับเรือซ้าย + จัดหัวข้อกลางท้องฟ้าเป๊ะ */
-@media (min-width: 769px) and (max-width: 1400px) {
-  .topbar {
-    position: relative !important;
-    box-sizing: border-box !important;
-    padding: 16px 26% !important;
     background:
       linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) top / 68% 1px no-repeat,
       linear-gradient(90deg, transparent 0%, rgba(240, 215, 140, 0.78) 50%, transparent 100%) bottom / 68% 1px no-repeat,
-      radial-gradient(ellipse 38% 95% at 50% 50%, rgba(4, 12, 26, 0.80), rgba(4, 12, 26, 0.38) 68%, rgba(4, 12, 26, 0.12) 100%),
+      radial-gradient(ellipse 40% 95% at 50% 50%, rgba(4, 12, 26, 0.78), rgba(4, 12, 26, 0.35) 68%, rgba(4, 12, 26, 0.12) 100%),
       url("topbar-seamless-bg.jpg") center / 100% 100% no-repeat !important;
-  }
-  .topbar-left {
-    position: static !important;
-    max-width: 100% !important;
-    justify-content: center !important;
-    text-align: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
-  }
-  /* สมอเรือทองใหญ่ขึ้น ลอยอยู่ระหว่างธงซ้ายกับเรือซ้าย ยกขึ้นด้านบน */
-  .topbar-left img {
-    position: absolute !important;
-    top: 10px !important;
-    left: 11.5% !important;
-    width: 52px !important;
-    height: 52px !important;
-    max-width: 52px !important;
-    max-height: 52px !important;
-    margin: 0 !important;
-    z-index: 5 !important;
-  }
-  .topbar-right {
-    max-width: 100% !important;
-    justify-content: center !important;
-    text-align: center !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
+    padding: 16px 20% !important;
   }
   .topbar h1,
-  .topbar h2,
   .topbar .page-title,
-  .topbar-left span,
+  .topbar-left h1,
   .topbar-left div {
-    font-size: clamp(0.84rem, 1.35vw, 1.02rem) !important;
+    font-size: clamp(0.95rem, 1.7vw, 1.2rem) !important;
     line-height: 1.3 !important;
-    white-space: normal !important;
+  }
+  .topbar img {
+    max-width: 34px !important;
+    max-height: 34px !important;
   }
   #thaiDatePill,
   #topUserPill {
-    font-size: 0.75rem !important;
-    padding: 4px 10px !important;
+    font-size: 0.78rem !important;
+    padding: 5px 10px !important;
   }
 }
 </style>
@@ -1324,7 +1263,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
             firebase.initializeApp(firebaseConfig);
         }
 
-  const ADMIN_UID = 'oMYgJDeWl1UJYD8YvpPnp87p4qD2';
+        const ADMIN_UID = 'GdqpFItAFaU2VbBMq1oznkPZiqw2';
         const groupTitles = {
             all: 'รวมรุ่น พจน.๗๐',
             room1: 'ห้อง ๑',
@@ -1845,16 +1784,7 @@ border-top: 1px dashed ...;   /* หรือ border-bottom: 1px dashed ...; */ 
                 pdf:   { label: 'เอกสาร PDF', cls: 'type-pdf' },
                 video: { label: 'วิดีโอ', cls: 'type-video' }
             };
-const groupLogoMap = {
-    all: 'pnj-school-crest.png',
-    room1: 'ตราห้อง1.png',
-    room2: 'ตราห้อง2.png',
-    room3: 'ตราห้อง3.png',
-    room4: 'ตราห้อง4.png',
-    admin: 'นักเรียนปกครอง.png',
-    commander: 'รูปตราผู้บังคับบัญชา.png'
-};
-const roomLogoSrc = groupLogoMap[currentGroup] || 'pnj-school-crest.png';
+
             tbody.innerHTML = filtered.map(item => {
                 const t = typeMap[item.type] || typeMap.drive;
                 const hasFile = item.fileData && (item.fileData.startsWith('data:image/') || item.fileData.startsWith('data:application/pdf'));
@@ -1868,20 +1798,22 @@ const roomLogoSrc = groupLogoMap[currentGroup] || 'pnj-school-crest.png';
                 const emailSub = (verifiedProfile && verifiedProfile.role === 'admin' && item.authorEmail)
                     ? `<div style="font-size:0.74rem; color:#94a3b8;">${escapeHtml(item.authorEmail)}</div>`
                     : '';
-  const tText = item.title || '';
-let itemLogo = roomLogoSrc;
-if (currentGroup === 'all') {
-    if (/ห้อง\s*(๑|1)/.test(tText)) itemLogo = 'ตราห้อง1.png';
-    else if (/ห้อง\s*(๒|2)/.test(tText)) itemLogo = 'ตราห้อง2.png';
-    else if (/ห้อง\s*(๓|3)/.test(tText)) itemLogo = 'ตราห้อง3.png';
-    else if (/ห้อง\s*(๔|4)/.test(tText)) itemLogo = 'ตราห้อง4.png';
-    else if (/ปกครอง/.test(tText)) itemLogo = 'นักเรียนปกครอง.png';
-    else if (/ผู้บังคับบัญชา/.test(tText)) itemLogo = 'รูปตราผู้บังคับบัญชา.png';
-}              
-                    return `
+                    const titleTxt = item.title || '';
+                let rowCrest = 'pnj-school-crest.png';
+                if (/ห้อง\s*(1|๑)/.test(titleTxt) || currentGroup === 'room1') rowCrest = 'ตราห้อง1.png';
+                else if (/ห้อง\s*(2|๒)/.test(titleTxt) || currentGroup === 'room2') rowCrest = 'ตราห้อง2.png';
+                else if (/ห้อง\s*(3|๓)/.test(titleTxt) || currentGroup === 'room3') rowCrest = 'ตราห้อง3.png';
+                else if (/ห้อง\s*(4|๔)/.test(titleTxt) || currentGroup === 'room4') rowCrest = 'ตราห้อง4.png';
+                else if (/นักเรียนปกครอง/.test(titleTxt) || currentGroup === 'admin') rowCrest = 'นักเรียนปกครอง.png';
+                else if (/ผู้บังคับบัญชา/.test(titleTxt) || currentGroup === 'commander') rowCrest = 'รูปตราผู้บังคับบัญชา.png';
+                return `
                     <tr>
                         <td>📅 ${escapeHtml(formatThaiDate(item.date))}</td>
-<td style="font-weight:600; color:#f8fafc;">${escapeHtml(item.title)} <img src="${itemLogo}" alt="" style="width:52px; height:52px; object-fit:contain; vertical-align:middle; margin-left:8px;"></td><td><span class="badge-type ${t.cls}">${t.label}</span></td>    
+<td style="font-weight:600; color:#f8fafc;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+<img src="${rowCrest}" alt="" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:1.5px solid rgba(245,215,110,0.72); box-shadow:0 3px 10px rgba(0,0,0,0.55); flex-shrink:0;">                                <span>${escapeHtml(item.title)}</span>
+                            </div>
+                        </td>                        <td><span class="badge-type ${t.cls}">${t.label}</span></td>
                         <td>${escapeHtml(item.author || 'admin')}${emailSub}</td>
                         <td>
                             ${viewBtn}
@@ -1893,56 +1825,55 @@ if (currentGroup === 'all') {
         }
 
         function openStoredFile(id) {
-    const item = activityList.find(x => x.id === id);
-    if (!item || !item.fileData) return;
+            const item = activityList.find(x => x.id === id);
+            if (!item || !item.fileData) return;
 
-    // กรณีเป็นไฟล์ PDF: แปลงเป็น Blob URL ก่อนเปิด เพื่อไม่ให้ Chrome/Edge ขึ้นหน้า about:blank
-    if (item.fileData.startsWith('data:application/pdf')) {
-        try {
-            const base64 = item.fileData.split(',')[1];
-            const binary = atob(base64);
-            const len = binary.length;
-            const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binary.charCodeAt(i);
-            }
-            const blob = new Blob([bytes], { type: 'application/pdf' });
-            const blobUrl = URL.createObjectURL(blob);
-            const win = window.open(blobUrl, '_blank');
-            if (!win) {
-                alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดไฟล์ครับ');
+            if (item.fileData.startsWith('data:application/pdf')) {
+                try {
+                    const parts = item.fileData.split(',');
+                    const byteStr = atob(parts[1]);
+                    const len = byteStr.length;
+                    const bytes = new Uint8Array(len);
+                    for (let i = 0; i < len; i++) bytes[i] = byteStr.charCodeAt(i);
+                    const blob = new Blob([bytes], { type: 'application/pdf' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    const win = window.open(blobUrl, '_blank');
+                    if (!win) {
+                        const a = document.createElement('a');
+                        a.href = blobUrl;
+                        a.download = (item.title || 'document') + '.pdf';
+                        a.click();
+                    }
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+                } catch (e) {
+                    alert('ไม่สามารถเปิดไฟล์ PDF ได้: ' + e.message);
+                }
                 return;
             }
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-            return;
-        } catch (err) {
-            alert('ไม่สามารถเปิดไฟล์ PDF นี้ได้ กรุณาลองใหม่อีกครั้งครับ');
-            return;
-        }
-    }
 
-    // กรณีเป็นรูปภาพ: เปิดดูเต็มจอเหมือนเดิม
-    const win = window.open('', '_blank');
-    if (!win) {
-        alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดไฟล์ครับ');
-        return;
-    }
-    win.document.title = item.title || 'ไฟล์กิจกรรม';
-    win.document.body.style.margin = '0';
-    if (item.fileData.startsWith('data:image/')) {
-        win.document.body.style.background = '#040d1d';
-        win.document.body.style.display = 'flex';
-        win.document.body.style.alignItems = 'center';
-        win.document.body.style.justifyContent = 'center';
-        win.document.body.style.minHeight = '100vh';
-        const img = win.document.createElement('img');
-        img.src = item.fileData;
-        img.style.maxWidth = '100%';
-        img.style.maxHeight = '100vh';
-        img.style.objectFit = 'contain';
-        win.document.body.appendChild(img);
-    }
-}
+            const win = window.open('', '_blank');
+            if (!win) {
+                alert('กรุณาอนุญาตป๊อปอัป (Pop-up) เพื่อเปิดดูไฟล์ครับ');
+                return;
+            }
+            win.document.title = item.title || 'ไฟล์กิจกรรม';
+            win.document.body.style.margin = '0';
+            if (item.fileData.startsWith('data:image/')) {
+                win.document.body.style.background = '#040d1d';
+                win.document.body.style.display = 'flex';
+                win.document.body.style.alignItems = 'center';
+                win.document.body.style.justifyContent = 'center';
+                win.document.body.style.minHeight = '100vh';
+                const img = win.document.createElement('img');
+                img.src = item.fileData;
+                img.style.maxWidth = '95vw';
+                img.style.maxHeight = '95vh';
+                img.style.borderRadius = '10px';
+                img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.8)';
+                win.document.body.appendChild(img);
+            }
+        }
+
         function saveActivity() {
             if (!requireUploaderAuth()) return;
             const date = document.getElementById('actDate').value;
