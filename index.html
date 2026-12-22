@@ -562,9 +562,264 @@
   color: #fff6d1;
   box-shadow: 0 0 12px rgba(245, 215, 110, 0.45);
 }
-  </style>
+/* ================= ป๊อปอัปไว้อาลัย + สไลด์โชว์ 3 ภาพ (ดึงคืนจากของเดิม) ================= */
+.tribute-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    background: #12161e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+.tribute-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    max-height: 100%;
+    line-height: 0;
+}
+.tribute-img {
+    display: block;
+    max-width: 96vw;
+    max-height: 94vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
+}
+.tribute-enter-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 4.8%;
+    transform: translateX(-50%);
+    width: 24.5%;
+    height: 8.5%;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.popup-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 16, 0.93);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100000;
+    padding: 16px;
+}
+.popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    background: linear-gradient(180deg, #102542 0%, #071324 100%);
+    border: 3px solid #d4af37;
+    border-radius: 18px;
+    padding: 16px 20px 18px;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.95), 0 0 28px rgba(212, 175, 55, 0.45);
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+}
+.popup-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+.popup-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffe680;
+    flex: 1;
+    text-align: center;
+    padding-left: 36px;
+    line-height: 1.35;
+}
+.popup-close-x {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+    color: #fff;
+    border: 2px solid #ffe680;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.popup-close-x.locked { opacity: 0.25; pointer-events: none; }
+.popup-carousel {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    background: #040b16;
+    overflow: hidden;
+}
+.popup-slide { display: none; width: 100%; }
+.popup-slide.active { display: block; }
+.popup-slide img {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: #040b16;
+}
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(10, 25, 48, 0.9);
+    color: #ffe680;
+    border: 2px solid #d4af37;
+    font-size: 1.4rem;
+    font-weight: 900;
+    cursor: pointer;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.carousel-arrow.prev { left: 12px; }
+.carousel-arrow.next { right: 12px; }
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+.carousel-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 1.5px solid #d4af37;
+    background: rgba(212, 175, 55, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+.carousel-dot.active {
+    width: 28px;
+    background: linear-gradient(90deg, #ffe680, #d4af37);
+}
+.btn-popup-enter {
+    margin-top: 12px;
+    background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+    color: #ffe680;
+    border: 2.5px solid #ffe680;
+    border-radius: 50px;
+    padding: 10px 48px;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+  /* ป๊อปอัปแถบยาวไร้ขอบเหลือง พื้นหลังกองเรือรบแสงทองซ้าย-ขวา */
+#welcomePopup {
+    background: rgba(6, 12, 24, 0.88) !important;
+    padding: 0 !important;
+}
+#welcomePopup .popup-box {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding: 0 0 16px !important;
+    overflow: hidden;
+    background:
+        linear-gradient(to right, rgba(10, 18, 32, 0.12) 0%, rgba(10, 18, 32, 0.65) 50%, rgba(10, 18, 32, 0.12) 100%),
+        url('popup-bg-fleet.jpg') 102% center / auto 100% no-repeat !important;
+}
+#welcomePopup .popup-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 50%;
+    background:
+        linear-gradient(to right, rgba(10, 18, 32, 0.12) 0%, rgba(10, 18, 32, 0.65) 100%),
+        url('popup-bg-fleet.jpg') -14vw center / auto 100% no-repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+#welcomePopup .popup-box > * {
+    position: relative;
+    z-index: 1;
+}
+#welcomePopup .popup-top {
+    background: rgba(8, 22, 48, 0.88) !important;
+    padding: 12px 20px !important;
+    margin: 0 !important;
+}
+#welcomePopup .popup-carousel,
+#welcomePopup .popup-slide {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+#welcomePopup .popup-slide img {
+    max-width: 62vw !important;
+    max-height: 54vh !important;
+    width: auto !important;
+}
+#welcomePopup .popup-footer,
+#welcomePopup .popup-box > button {
+    display: none !important;
+}
+</style>
 </head>
 <body>
+  <!-- ด่านที่ 1: ป๊อปอัปถวายความอาลัย -->
+<div id="royalTributePopup" class="tribute-overlay">
+    <div class="tribute-wrap">
+        <img src="royal-tribute.jpg" alt="สถิตในดวงใจตราบนิจนิรันดร์" class="tribute-img">
+        <button type="button" class="tribute-enter-btn" onclick="enterFromTribute()" aria-label="เข้าสู่เว็บไซต์"></button>
+    </div>
+</div>
+
+<!-- ด่านที่ 2: ป๊อปอัปสไลด์โชว์ 3 ภาพ -->
+<div id="welcomePopup" class="popup-modal-overlay">
+    <div class="popup-box">
+        <div class="popup-top">
+            <div id="welcomeSlideTitle" class="popup-title">พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน</div>
+            <button type="button" id="welcomeCloseBtn" class="popup-close-x locked" title="ปิดหน้าต่าง" onclick="closeWelcome()">✕</button>
+        </div>
+        <div class="popup-carousel">
+            <button type="button" class="carousel-arrow prev" aria-label="ภาพก่อนหน้า" onclick="changeWelcomeSlide(-1)">❮</button>
+            <div class="popup-slide active" data-title="พิธีถวายราชสักการะ และกิจกรรมเนื่องในโอกาสสำคัญ พันจ่านักเรียน">
+                <img src="S__6119432.jpg" alt="พิธีถวายราชสักการะ พันจ่านักเรียน">
+            </div>
+            <div class="popup-slide" data-title="ผู้บังคับบัญชาและพันจ่านักเรียน หลักสูตรพันจ่านักเรียน ประจำปีงบประมาณ ๒๕๗๐ (พื้นที่สัตหีบ)">
+                <img src="popup-banner-sattahip.jpg" alt="ผู้บังคับบัญชาและพันจ่านักเรียน พื้นที่สัตหีบ">
+            </div>
+            <div class="popup-slide" data-title="โครงการศึกษาดูงานนอกสถานที่ ณ เรือนหมอพลอย ประจำปีงบประมาณ ๒๕๗๐">
+                <img src="S__6119433.jpg" alt="ศึกษาดูงาน ณ เรือนหมอพลอย">
+            </div>
+            <button type="button" class="carousel-arrow next" aria-label="ภาพถัดไป" onclick="changeWelcomeSlide(1)">❯</button>
+        </div>
+        <div class="carousel-dots">
+            <button type="button" class="carousel-dot active" aria-label="ภาพที่ 1" onclick="goToWelcomeSlide(0)"></button>
+            <button type="button" class="carousel-dot" aria-label="ภาพที่ 2" onclick="goToWelcomeSlide(1)"></button>
+            <button type="button" class="carousel-dot" aria-label="ภาพที่ 3" onclick="goToWelcomeSlide(2)"></button>
+        </div>
+        <button type="button" class="btn-popup-enter" onclick="closeWelcome()">เข้าสู่เว็บไซต์</button>
+    </div>
+</div>
 
   <main class="hero-shell">
     <section class="stage" aria-label="หน้าแรกทำเนียบรุ่นพันจ่านักเรียน พจน.๗๐">
@@ -899,6 +1154,73 @@ async function logoutFromHome() {
     try { sessionStorage.clear(); } catch (_) {}
     window.location.href = 'index.html';
 }
+/* ================= ควบคุมป๊อปอัปไว้อาลัย + สไลด์โชว์ 3 ภาพ ================= */
+let welcomeSlideIndex = 0;
+let welcomeSlideTimer = null;
+let welcomeCloseUnlocked = false;
+
+function enterFromTribute() {
+    const tribute = document.getElementById('royalTributePopup');
+    const welcome = document.getElementById('welcomePopup');
+    if (tribute) tribute.style.display = 'none';
+    if (welcome) welcome.style.display = 'flex';
+    welcomeCloseUnlocked = false;
+    const closeBtn = document.getElementById('welcomeCloseBtn');
+    if (closeBtn) closeBtn.classList.add('locked');
+    showWelcomeSlide(0);
+    resetWelcomeAutoSlide();
+}
+
+function showWelcomeSlide(index) {
+    const slides = document.querySelectorAll('#welcomePopup .popup-slide');
+    const dots = document.querySelectorAll('#welcomePopup .carousel-dot');
+    const titleEl = document.getElementById('welcomeSlideTitle');
+    const closeBtn = document.getElementById('welcomeCloseBtn');
+    if (!slides.length) return;
+    welcomeSlideIndex = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === welcomeSlideIndex));
+    dots.forEach((d, i) => d.classList.toggle('active', i === welcomeSlideIndex));
+    if (titleEl && slides[welcomeSlideIndex].dataset.title) {
+        titleEl.textContent = slides[welcomeSlideIndex].dataset.title;
+    }
+    if (welcomeSlideIndex === slides.length - 1) {
+        welcomeCloseUnlocked = true;
+        if (closeBtn) closeBtn.classList.remove('locked');
+    }
+}
+
+function resetWelcomeAutoSlide() {
+    if (welcomeSlideTimer) clearInterval(welcomeSlideTimer);
+    welcomeSlideTimer = setInterval(() => {
+        const popup = document.getElementById('welcomePopup');
+        if (popup && popup.style.display !== 'none') {
+            showWelcomeSlide(welcomeSlideIndex + 1);
+        } else {
+            clearInterval(welcomeSlideTimer);
+        }
+    }, 3000);
+}
+
+function changeWelcomeSlide(step) { showWelcomeSlide(welcomeSlideIndex + step); resetWelcomeAutoSlide(); }
+function goToWelcomeSlide(index) { showWelcomeSlide(index); resetWelcomeAutoSlide(); }
+
+function closeWelcome() {
+    if (!welcomeCloseUnlocked) return;
+    if (welcomeSlideTimer) { clearInterval(welcomeSlideTimer); welcomeSlideTimer = null; }
+    document.getElementById('welcomePopup').style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('skipPopup') === '1') {
+        const tribute = document.getElementById('royalTributePopup');
+        const welcome = document.getElementById('welcomePopup');
+        if (tribute) tribute.style.display = 'none';
+        if (welcome) welcome.style.display = 'none';
+    } else {
+        showWelcomeSlide(0);
+    }
+});
   </script>
 </body>
 </html>
