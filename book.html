@@ -613,9 +613,7 @@ function createPageHTML(member) {
     }
     const photoHtml = `
         <div class="photo-frame">
-            <img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">
-        </div>
-    `;
+<img src="${member.photo ? member.photo : `photos/${member.group}/${toArabicDigits(member.no)}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}">    `;
     if (member.group === 'commander') {
         const roomLabel = (member.unit || '').replace('ครูปกครองประจำห้อง', 'ครูประจำชั้นห้อง');
         return `
