@@ -35,13 +35,13 @@
     }
 
     /* พื้นหลังภาพนิ่งเรือรบ + ทะเลสีกรมท่า (ไม่ใช้วิดีโอ) */
-    .page-bg {
+   .page-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        linear-gradient(180deg, rgba(5, 17, 36, 0.86) 0%, rgba(7, 24, 50, 0.72) 48%, rgba(5, 17, 36, 0.90) 100%),
-        url('ship-bg.png') center 62% / cover no-repeat,
+        linear-gradient(180deg, rgba(5, 17, 36, 0.72) 0%, rgba(7, 24, 50, 0.48) 50%, rgba(5, 17, 36, 0.82) 100%),
+        url('ship-bg.png') center 58% / cover no-repeat,
         radial-gradient(circle at 50% 30%, #0e2a54 0%, #051124 100%);
     }
 
@@ -200,10 +200,11 @@
       transform: translateY(-50%);
       width: 18px;
       height: 18px;
-      stroke: rgba(243, 214, 123, 0.85);
+      stroke: #F3D67B;
       fill: none;
       stroke-width: 2;
       pointer-events: none;
+      z-index: 2;
     }
 
     .search-box {
@@ -370,6 +371,9 @@
       height: 120px;
       object-fit: contain;
       margin-bottom: 10px;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 96%);
+      mask-image: radial-gradient(circle, #000 62%, transparent 96%);
       filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
       transition: transform 0.22s ease;
     }
