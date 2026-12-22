@@ -690,19 +690,7 @@
       if (event) event.preventDefault();
       targetUrl = url || "directory.html";
 
-      try {
-        await ensureFirebase();
-        const currentUser = await new Promise((resolve) => {
-          const unsub = firebase.auth().onAuthStateChanged((user) => {
-            unsub();
-            resolve(user);
-          });
-        });
-        if (currentUser) {
-          window.location.href = targetUrl;
-          return false;
-        }
-      } catch (e) {}
+      
 
       document.getElementById("loginModal").classList.add("active");
       setTimeout(() => document.getElementById("sitePassword").focus(), 60);
