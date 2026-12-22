@@ -112,25 +112,9 @@
       padding-left: 0.2cqw;
     }
 
-    .brand-label .b-line1 {
-      font-size: 1.05cqw;
-      font-weight: 600;
-      color: #F8FAFC;
-      letter-spacing: 0.01em;
-    }
-
-    .brand-label .b-line2 {
-      font-size: 1.02cqw;
-      font-weight: 600;
-      color: #F8FAFC;
-    }
-
-    .brand-label .b-line3 {
-      font-size: 0.62cqw;
-      font-weight: 400;
-      color: rgba(226, 232, 240, 0.78);
-      margin-top: 0.1cqw;
-    }
+    .brand-label .b-line1 { font-size: 1.05cqw; font-weight: 600; color: #F8FAFC; letter-spacing: 0.01em; }
+    .brand-label .b-line2 { font-size: 1.02cqw; font-weight: 600; color: #F8FAFC; }
+    .brand-label .b-line3 { font-size: 0.62cqw; font-weight: 400; color: rgba(226, 232, 240, 0.78); margin-top: 0.1cqw; }
 
     /* วิดีโอธงราชนาวี: อยู่ใต้แถบเมนูด้านบน และขยับไปฝั่งขวาพอดี */
     .flag-video-wrap {
@@ -183,11 +167,7 @@
     }
 
     /* เมนูบน 4 ปุ่ม */
-    .hs-nav {
-      top: 2.55%;
-      height: 4.10%;
-      border-radius: 999px;
-    }
+    .hs-nav { top: 2.55%; height: 4.10%; border-radius: 999px; }
     .hs-nav-home    { left: 37.65%; width: 6.10%; }
     .hs-nav-about   { left: 44.05%; width: 5.05%; }
     .hs-nav-dev     { left: 49.45%; width: 7.25%; }
@@ -268,7 +248,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
-    /* ป๊อปอัปกรอกรหัสผ่านเข้าสู่ระบบ (โทนกรมท่า–ทอง) */
+    /* พื้นหลังมืดของป๊อปอัป (ใช้ร่วมกันทั้งกล่องรหัสผ่านและกล่องผู้พัฒนา) */
     .login-overlay {
       position: fixed;
       inset: 0;
@@ -277,7 +257,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: rgba(3, 10, 24, 0.80);
+      background: rgba(3, 10, 24, 0.82);
       backdrop-filter: blur(8px);
     }
 
@@ -285,6 +265,7 @@
       display: flex;
     }
 
+    /* กล่องกรอกรหัสผ่าน */
     .login-card {
       position: relative;
       width: 100%;
@@ -301,25 +282,26 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
-      color: #E2E8F0;
-      font-size: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(6, 20, 42, 0.85);
+      color: #F8FAFC;
+      font-size: 20px;
       line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 2;
       transition: all 0.18s ease;
     }
 
     .login-close:hover {
       border-color: var(--gold-light);
       color: var(--gold-light);
-      background: rgba(243, 214, 123, 0.12);
+      background: rgba(243, 214, 123, 0.16);
     }
 
     .login-crest {
@@ -340,35 +322,28 @@
       transform: scale(1.06);
     }
 
-    .login-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #F8FAFC;
-      margin-bottom: 4px;
-    }
+    .login-title { font-size: 1.2rem; font-weight: 700; color: #F8FAFC; margin-bottom: 4px; }
+    .login-sub { font-size: 0.86rem; color: rgba(226, 232, 240, 0.78); margin-bottom: 20px; }
 
-    .login-sub {
-      font-size: 0.86rem;
-      color: rgba(226, 232, 240, 0.78);
-      margin-bottom: 20px;
-    }
-
-    .pw-wrap {
-      position: relative;
-      margin-bottom: 12px;
-    }
+    .pw-wrap { position: relative; margin-bottom: 12px; }
 
     .pw-input {
       width: 100%;
-      padding: 12px 44px 12px 14px;
+      padding: 12px 44px;
+      text-align: center;
+      letter-spacing: 0.22em;
       border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.42);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       background: rgba(4, 13, 29, 0.85);
       color: #F8FAFC;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 1rem;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pw-input::placeholder {
+      letter-spacing: 0;
     }
 
     .pw-input:focus {
@@ -383,7 +358,7 @@
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: rgba(226, 232, 240, 0.72);
+      color: rgba(226, 232, 240, 0.75);
       cursor: pointer;
       padding: 4px;
       display: flex;
@@ -391,9 +366,7 @@
       justify-content: center;
     }
 
-    .pw-toggle:hover {
-      color: var(--gold-light);
-    }
+    .pw-toggle:hover { color: var(--gold-light); }
 
     .login-error {
       display: none;
@@ -405,7 +378,7 @@
       border-radius: 8px;
       padding: 8px 10px;
       margin-bottom: 12px;
-      text-align: left;
+      text-align: center;
     }
 
     .login-btn {
@@ -428,28 +401,10 @@
       box-shadow: 0 10px 24px rgba(212, 175, 55, 0.48);
     }
 
-    .login-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .login-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .login-foot { margin-top: 14px; font-size: 0.78rem; color: rgba(203, 213, 225, 0.65); }
 
-    .login-foot {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: rgba(203, 213, 225, 0.65);
-    }
-
-    @media (max-width: 768px) {
-      .hero-shell {
-        min-height: 100svh;
-        padding: 12px 0;
-        align-items: center;
-      }
-      .stage {
-        width: 100%;
-      }
-    }
+    /* กล่องการ์ดผู้พัฒนาระบบ & ติดต่อ (แนวนอน 16:9 เต็มตา) */
     .dev-modal-card {
       position: relative;
       width: 100%;
@@ -475,7 +430,7 @@
       justify-content: center;
       gap: 8px;
       margin-top: 12px;
-      padding: 10px 24px;
+      padding: 10px 26px;
       border-radius: 999px;
       background: linear-gradient(135deg, #F3D67B 0%, #D4AF37 60%, #B89122 100%);
       color: #06142A;
@@ -483,10 +438,21 @@
       font-size: 0.95rem;
       text-decoration: none;
       box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
     .dev-call-btn:hover {
+      transform: translateY(-1px);
       filter: brightness(1.06);
+    }
+
+    @media (max-width: 768px) {
+      .hero-shell {
+        min-height: 100svh;
+        padding: 12px 0;
+        align-items: center;
+      }
+      .stage { width: 100%; }
     }
   </style>
 </head>
@@ -516,24 +482,17 @@
 
       <!-- วิดีโอธงราชนาวีโบกสะบัด -->
       <div class="flag-video-wrap">
-        <video
-          class="flag-video"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="auto"
-        >
+        <video class="flag-video" autoplay loop muted playsinline preload="auto">
           <source src="flag-video.mp4" type="video/mp4" />
         </video>
       </div>
 
       <!-- พื้นที่กดลิงก์เมนูบนและปุ่มกลาง -->
       <nav class="hotspots" aria-label="เมนูหลัก">
-        <a class="hs hs-nav hs-nav-home"    href="index.html"        title="หน้าหลัก"></a>
-        <a class="hs hs-nav hs-nav-about"   href="about.html"        title="เกี่ยวกับรุ่น"></a>
-        <a class="hs hs-nav hs-nav-dev"     href="about.html#dev"    title="ผู้พัฒนาระบบ"></a>
-        <a class="hs hs-nav hs-nav-contact" href="about.html#contact" title="ติดต่อ"></a>
+        <a class="hs hs-nav hs-nav-home"    href="index.html" title="หน้าหลัก"></a>
+        <a class="hs hs-nav hs-nav-about"   href="about.html" title="เกี่ยวกับรุ่น"></a>
+        <a class="hs hs-nav hs-nav-dev"     href="#dev" onclick="return openDevModal(event)" title="ผู้พัฒนาระบบ"></a>
+        <a class="hs hs-nav hs-nav-contact" href="#dev" onclick="return openDevModal(event)" title="ติดต่อ"></a>
 
         <a class="hs hs-cta-enter"   href="directory.html" onclick="return openLogin(event, 'directory.html')" title="เข้าสู่เว็บไซต์ (เลือกห้อง)"></a>
         <a class="hs hs-cta-history" href="about.html"     title="ประวัติและที่มาของรุ่น"></a>
@@ -569,7 +528,7 @@
           <span>คลังภาพกิจกรรม</span>
         </a>
 
-        <a class="dock-item" href="about.html#dev">
+        <a class="dock-item" href="#dev" onclick="return openDevModal(event)">
           <img src="nuy_navy_badge.png" alt="NUY NAVY" class="dock-badge" />
           <span>ผู้พัฒนาระบบ & ติดต่อ</span>
         </a>
@@ -599,7 +558,7 @@
             required
           />
           <button type="button" class="pw-toggle" onclick="togglePassword()" aria-label="แสดงหรือซ่อนรหัสผ่าน">
-            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
@@ -607,7 +566,6 @@
         </div>
 
         <div class="login-error" id="loginError"></div>
-
         <button type="submit" class="login-btn" id="loginSubmitBtn">ยืนยันรหัสผ่าน</button>
       </form>
 
@@ -627,6 +585,7 @@
       <a class="dev-call-btn" href="tel:0985312773">📞 โทร. 098-531-2773</a>
     </div>
   </div>
+
   <script>
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
@@ -646,7 +605,6 @@
     let failedAttempts = 0;
     let lockTimer = null;
     let isLocked = false;
-    let firebaseReady = false;
 
     function loadScript(src) {
       return new Promise((resolve, reject) => {
@@ -657,143 +615,3 @@
         document.head.appendChild(s);
       });
     }
-
-    async function ensureFirebase() {
-      if (!window.firebase) {
-        await loadScript(BASE_GSTATIC + "firebase-app-compat.js");
-        await loadScript(BASE_GSTATIC + "firebase-auth-compat.js");
-      }
-      if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
-      }
-      firebaseReady = true;
-    }
-
-    async function openLogin(event, url) {
-      if (event) event.preventDefault();
-      targetUrl = url || "directory.html";
-
-      // เช็กก่อนว่าเคยล็อกอินค้างอยู่แล้วหรือไม่
-      try {
-        await ensureFirebase();
-        const currentUser = await new Promise((resolve) => {
-          const unsub = firebase.auth().onAuthStateChanged((user) => {
-            unsub();
-            resolve(user);
-          });
-        });
-        if (currentUser) {
-          window.location.href = targetUrl;
-          return false;
-        }
-      } catch (e) {
-        // หากโหลด Firebase ยังไม่สำเร็จ ให้เปิดกล่องล็อกอินตามปกติ
-      }
-
-      const modal = document.getElementById("loginModal");
-      const input = document.getElementById("sitePassword");
-      modal.classList.add("active");
-      setTimeout(() => input.focus(), 60);
-      return false;
-    }
-
-    function closeLogin() {
-      document.getElementById("loginModal").classList.remove("active");
-    }
-
-    function togglePassword() {
-      const input = document.getElementById("sitePassword");
-      input.type = input.type === "password" ? "text" : "password";
-    }
-
-    function showError(msg) {
-      const el = document.getElementById("loginError");
-      el.innerText = msg;
-      el.style.display = "block";
-    }
-
-    function hideError() {
-      const el = document.getElementById("loginError");
-      el.style.display = "none";
-      el.innerText = "";
-    }
-
-    function startLockCooldown(seconds) {
-      if (lockTimer) clearInterval(lockTimer);
-      isLocked = true;
-      let remain = seconds;
-      const btn = document.getElementById("loginSubmitBtn");
-      btn.disabled = true;
-
-      const updateText = () => {
-        showError("กรอกรหัสผ่านผิดหลายครั้ง กรุณารอ " + remain + " วินาที แล้วลองใหม่อีกครั้งครับ");
-        btn.innerText = "รอ " + remain + " วินาที...";
-      };
-      updateText();
-
-      lockTimer = setInterval(() => {
-        remain -= 1;
-        if (remain <= 0) {
-          clearInterval(lockTimer);
-          lockTimer = null;
-          isLocked = false;
-          failedAttempts = 0;
-          btn.disabled = false;
-          btn.innerText = "ยืนยันรหัสผ่าน";
-          hideError();
-        } else {
-          updateText();
-        }
-      }, 1000);
-    }
-
-    async function handleLogin(event) {
-      event.preventDefault();
-      if (isLocked) return false;
-
-      const pass = document.getElementById("sitePassword").value.trim();
-      const btn = document.getElementById("loginSubmitBtn");
-      if (!pass) {
-        showError("กรุณากรอกรหัสผ่านก่อนครับ");
-        return false;
-      }
-
-      hideError();
-      btn.disabled = true;
-      btn.innerText = "กำลังตรวจสอบ...";
-
-      try {
-        await ensureFirebase();
-        await firebase.auth().signInWithEmailAndPassword(MEMBER_EMAIL, pass);
-        window.location.href = targetUrl;
-      } catch (error) {
-        if (error.code === "auth/too-many-requests") {
-          showError("ขณะนี้มีผู้กรอกรหัสผิดหลายครั้ง กรุณารอ 1 นาทีแล้วลองใหม่อีกครั้งครับ");
-          btn.innerText = "ยืนยันรหัสผ่าน";
-          btn.disabled = false;
-          return false;
-        }
-
-        failedAttempts += 1;
-        if (failedAttempts >= 2) {
-          startLockCooldown(60);
-          return false;
-        }
-
-        showError("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้งครับ");
-        btn.innerText = "ยืนยันรหัสผ่าน";
-        btn.disabled = false;
-      }
-      return false;
-    }
-
-    // คลิกนอกกล่องหรือกด Esc เพื่อปิดป๊อปอัป
-    document.getElementById("loginModal").addEventListener("click", function (e) {
-      if (e.target === this) closeLogin();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLogin();
-    });
-  </script>
-</body>
-</html>
