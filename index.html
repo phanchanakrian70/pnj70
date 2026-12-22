@@ -781,6 +781,118 @@
 #welcomePopup .popup-box > button {
     display: none !important;
 }
+/* แถบข้อความวิ่งใต้ป๊อปอัปสไลด์ 3 รูป (ฉบับสมบูรณ์) */
+#welcomePopup .popup-box {
+    padding: 0 !important;
+}
+.popup-ticker-bar {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(4, 14, 30, 0.96) 0%, rgba(10, 28, 56, 0.95) 50%, rgba(4, 14, 30, 0.96) 100%);
+    border-top: 1.5px solid rgba(232, 207, 134, 0.65);
+    padding: 8px 0;
+    margin-top: 10px;
+}
+.popup-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: popupTickerScroll 24s linear infinite;
+}
+.popup-ticker-bar:hover .popup-ticker-track {
+    animation-play-state: paused;
+}
+.popup-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 46px;
+    color: #f8e59d;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+.popup-ticker-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.2px solid rgba(232, 207, 134, 0.9);
+    box-shadow: 0 0 10px rgba(245, 215, 110, 0.5);
+    flex-shrink: 0;
+}
+.popup-ticker-sep {
+    color: #e8cf86;
+    opacity: 0.8;
+    font-weight: 700;
+}
+@keyframes popupTickerScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+/* แถบข้อความวิ่งใต้ป๊อปอัปสไลด์ 3 รูป (1 ก้อนวิ่งเดี่ยว + จุดอยู่กลาง) */
+#welcomePopup .popup-box {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+}
+#welcomePopup .carousel-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 10px 0 6px !important;
+}
+.popup-ticker-bar {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(4, 14, 30, 0.96) 0%, rgba(10, 28, 56, 0.95) 50%, rgba(4, 14, 30, 0.96) 100%);
+    border-top: 1.5px solid rgba(232, 207, 134, 0.65);
+    padding: 8px 0;
+}
+.popup-ticker-track {
+    display: flex;
+    width: max-content;
+    animation: popupTickerSingle 18s linear infinite;
+}
+.popup-ticker-bar:hover .popup-ticker-track {
+    animation-play-state: paused;
+}
+.popup-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #f8e59d;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+.popup-ticker-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.2px solid rgba(232, 207, 134, 0.9);
+    box-shadow: 0 0 10px rgba(245, 215, 110, 0.5);
+    flex-shrink: 0;
+}
+.popup-ticker-sep {
+    color: #e8cf86;
+    opacity: 0.85;
+    font-weight: 700;
+}
+@keyframes popupTickerSingle {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
 </style>
 </head>
 <body>
@@ -809,13 +921,28 @@
             </div>
             <div class="popup-slide" data-title="โครงการศึกษาดูงานนอกสถานที่ ณ เรือนหมอพลอย ประจำปีงบประมาณ ๒๕๗๐">
                 <img src="S__6119433.jpg" alt="ศึกษาดูงาน ณ เรือนหมอพลอย">
+
             </div>
             <button type="button" class="carousel-arrow next" aria-label="ภาพถัดไป" onclick="changeWelcomeSlide(1)">❯</button>
         </div>
         <div class="carousel-dots">
+         
             <button type="button" class="carousel-dot active" aria-label="ภาพที่ 1" onclick="goToWelcomeSlide(0)"></button>
             <button type="button" class="carousel-dot" aria-label="ภาพที่ 2" onclick="goToWelcomeSlide(1)"></button>
             <button type="button" class="carousel-dot" aria-label="ภาพที่ 3" onclick="goToWelcomeSlide(2)"></button>
+            <!-- แถบข้อความวิ่งผู้พัฒนาระบบ (วิ่งเดี่ยวจากขวาไปซ้าย) -->
+        <div class="popup-ticker-bar" aria-label="ผู้พัฒนาระบบและดูแลระบบ">
+            <div class="popup-ticker-track">
+                <div class="popup-ticker-item">
+                    <img src="nuy_navy_badge.png" alt="NUY NAVY" class="popup-ticker-logo">
+                    <span>430 พันจ่าเอก ชัยณรงค์ นาคประสิทธิ์</span>
+                    <span class="popup-ticker-sep">/</span>
+                    <span>ผู้พัฒนาระบบ / ดูแลระบบ</span>
+                    <span class="popup-ticker-sep">/</span>
+                    <span>สอบถามติดต่อแก้ไขรายงานปัญหาขัดข้อง โทร 0985312773</span>
+                </div>
+            </div>
+        </div>
         </div>
         <button type="button" class="btn-popup-enter" onclick="closeWelcome()">เข้าสู่เว็บไซต์</button>
     </div>
