@@ -1,75 +1,368 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เกี่ยวกับ - ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Sarabun', sans-serif; background-color: #0b192c; color: #ffffff; }
-        .topbar {
-            background: linear-gradient(180deg, #16335b 0%, #09172b 100%);
-            border-bottom: 3px solid #d4af37;
-            padding: 15px 20px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
-        .topbar h1 { font-size: 1.3rem; color: #ffe680; }
-        .nav-links { display: flex; gap: 15px; }
-        .nav-links a {
-            color: #ffffff; text-decoration: none; font-weight: 700;
-            padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.5);
-        }
-        .nav-links a:hover, .nav-links a.active { background: #d4af37; color: #0b192c; }
-        .container { max-width: 800px; margin: 40px auto; padding: 25px; background: #102542; border: 2px solid #d4af37; border-radius: 14px; }
-        h2 { color: #ffe680; margin-bottom: 15px; font-size: 1.6rem; }
-        p { line-height: 1.7; font-size: 1.1rem; margin-bottom: 15px; }
-    </style>
-</head>
-<body>
-    <header class="topbar">
-        <h1>ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐</h1>
-        <nav class="nav-links">
-            <a href="index.html">หน้าแรก</a>
-            <a href="directory.html">ทำเนียบรุ่น</a>
-            <a href="about.html" class="active">เกี่ยวกับ</a>
-            <a href="others.html">อื่นๆ</a>
-        </nav>
-    </header>
-    <main class="container">
-        <h2>เกี่ยวกับทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</h2>
-        <p>พื้นที่สำหรับใส่ประวัติความเป็นมาของรุ่น วัตถุประสงค์การจัดทำทำเนียบรุ่น หรือคำกล่าวของผู้บังคับบัญชาและประธานรุ่น</p>
-    </main>
-    </main>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script>
-    // ซ่อนหน้าเว็บชั่วคราวระหว่างตรวจสอบสิทธิ์
-    document.body.style.display = "none";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
-    authDomain: "pnj70-ceb3c.firebaseapp.com",
-    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "pnj70-ceb3c",
-    storageBucket: "pnj70-ceb3c.firebasestorage.app",
-    messagingSenderId: "68600044676",
-    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
-    measurementId: "G-64TJ55CZP9"
-    };
-
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกี่ยวกับ - ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
     }
 
-    firebase.auth().onAuthStateChanged((user) => {
-      if (user) {
-        document.body.style.display = "block";
-      } else {
-        window.location.href = "index.html";
+    body {
+      background-color: #071326;
+      background-image: radial-gradient(circle at 50% 0%, #0e2445 0%, #071326 60%, #040b17 100%);
+      color: #ffffff;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* แถบเมนูด้านบน (Navbar) */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #050e1d;
+      border-bottom: 2px solid #d4af37;
+      flex-wrap: wrap;
+      gap: 15px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+    }
+
+    .logo-title {
+      color: #f3c623;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      padding: 6px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    nav a:hover {
+      border-color: #f3c623;
+      color: #f3c623;
+    }
+
+    nav a.active {
+      background-color: #f3c623;
+      color: #071326;
+      font-weight: 600;
+      border-color: #f3c623;
+    }
+
+    /* พื้นที่เนื้อหาหลัก */
+    .container {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* กล่องการ์ดกรอบทอง */
+    .gold-card {
+      background-color: rgba(11, 27, 52, 0.88);
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-emblem-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-emblem {
+      height: 125px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(243, 198, 35, 0.35));
+    }
+
+    .gold-card h1 {
+      color: #f3c623;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 12px;
+      text-align: center;
+    }
+
+    .gold-card h2 {
+      color: #f3c623;
+      font-size: 1.25rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gold-card p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+
+    .gold-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* รายการข้อมูลพร้อมไอคอนสมอเรือ */
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: #e2e8f0;
+      font-weight: 300;
+    }
+
+    .bullet-anchor {
+      width: 16px;
+      height: auto;
+      margin-top: 4px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .info-list strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* เส้นขีดเว้นว่างสำหรับระยะเวลาฝึกอบรม */
+    .blank-line {
+      display: inline-block;
+      width: 180px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.7);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* กล่องคติพจน์เด่น */
+    .motto-box {
+      background: linear-gradient(90deg, rgba(243, 198, 35, 0.14) 0%, rgba(11, 27, 52, 0.4) 100%);
+      border-left: 4px solid #f3c623;
+      padding: 15px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 15px 0;
+    }
+
+    .motto-text {
+      color: #f3c623;
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    /* หัวข้อย่อยคณะครูปกครองและคณะกรรมการ */
+    .sub-section-title {
+      color: #f3c623;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* กริดรายชื่อ */
+    .committee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .member-item {
+      background-color: rgba(5, 14, 29, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .member-role {
+      color: #f3c623;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .member-name {
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    /* ปรับขนาดบนหน้าจอมือถือ */
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 20px;
+        justify-content: center;
       }
-    });
-  </script>
+      .gold-card {
+        padding: 20px;
+      }
+      .gold-card h1 {
+        font-size: 1.3rem;
+      }
+      .hero-emblem {
+        height: 100px;
+      }
+      nav {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบเมนูด้านบน -->
+  <header>
+    <a href="index.html?skipPopup=1" class="brand-group">
+      <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ" class="nav-logo">
+      <div class="logo-title">ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐</div>
+    </a>
+    <nav>
+      <a href="index.html?skipPopup=1">หน้าแรก</a>
+      <a href="directory.html">ทำเนียบรุ่น</a>
+      <a href="about.html" class="active">เกี่ยวกับ</a>
+      <a href="others.html">อื่นๆ</a>
+    </nav>
+  </header>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="container">
+
+    <!-- กล่องที่ 1: ตราโรงเรียนพันจ่า + บทนำและวัตถุประสงค์ -->
+    <section class="gold-card">
+      <div class="hero-emblem-wrap">
+        <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ" class="hero-emblem">
+      </div>
+      <h1>เกี่ยวกับทำเนียบรุ่นพันจ่านักเรียน ประจำปีงบประมาณ ๒๕๗๐</h1>
+      <p>
+        <strong>พันจ่านักเรียน ประจำปีงบประมาณ ๒๕๗๐ (พื้นที่สัตหีบ)</strong> เป็นการรวมตัวของเหล่านายทหารประทวนชั้นยศพันจ่าเอก จากหลากหลายหน่วยขึ้นตรงกองทัพเรือ ที่ผ่านการคัดเลือกเข้าสู่การอบรมเพื่อเตรียมความพร้อมในการเลื่อนฐานะเป็นนายทหารสัญญาบัตร ณ โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ พื้นที่สัตหีบ (โรงเรียนชุมพลทหารเรือ ตำบลบางเสร่ อำเภอสัตหีบ จังหวัดชลบุรี)
+      </p>
+      <p>
+        เว็บไซต์ทำเนียบรุ่นแห่งนี้จัดทำขึ้นเพื่อเป็นศูนย์กลางในการเชื่อมโยงเครือข่ายมิตรภาพ ช่องทางการติดต่อสื่อสารของเพื่อนร่วมรุ่นทั้ง ๔ ห้องเรียน รวมถึงบันทึกความทรงจำอันทรงคุณค่า ตลอดระยะเวลาการฝึกอบรมร่วมกัน
+      </p>
+    </section>
+
+    <!-- กล่องที่ 2: ข้อมูลหลักสูตรและพื้นที่การฝึกอบรม -->
+    <section class="gold-card">
+      <h2>ข้อมูลหลักสูตรและพื้นที่การฝึกอบรม</h2>
+      <ul class="info-list">
+        <li>
+          <img src="anchor-gold.png" alt="ตราสมอ" class="bullet-anchor">
+          <div><strong>ระยะเวลาการฝึกอบรม:</strong> ๖ ตุลาคม ๒๕๖๙ – ๒๘ ธันวาคม ๒๕๖๙</div>
+        </li>
+        <li>
+          <img src="anchor-gold.png" alt="ตราสมอ" class="bullet-anchor">
+          <div><strong>สถานที่ฝึกอบรม:</strong> โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ พื้นที่สัตหีบ (ใช้อาคารเรียนโรงเรียนชุมพลทหารเรือ ต.บางเสร่ อ.สัตหีบ จ.ชลบุรี) ซึ่งเป็นพื้นที่ฝึกประวัติศาสตร์ที่เปิดดำเนินการอบรมหลักสูตรพันจ่านักเรียนอย่างต่อเนื่องมาตั้งแต่ปี พ.ศ. ๒๕๓๙</div>
+        </li>
+        <li>
+          <img src="anchor-gold.png" alt="ตราสมอ" class="bullet-anchor">
+          <div><strong>หัวใจสำคัญของการฝึก:</strong> มุ่งเน้นการหล่อหลอมทั้งภาคทฤษฎีและการปฏิบัติ ครอบคลุมวิชาการทหารเรือ การอำนวยการ ระเบียบงานสารบรรณ กฎหมายทหาร ภาวะผู้นำ ระเบียบวินัย การทดสอบสมรรถภาพร่างกาย ตลอดจนการศึกษาดูงาน เพื่อสร้างความพร้อมในการปฏิบัติหน้าที่ระดับผู้บังคับหมวดและนายทหารสัญญาบัตรได้อย่างเต็มภาคภูมิ</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- กล่องที่ 3: อัตลักษณ์และคติพจน์ประจำรุ่น -->
+    <section class="gold-card">
+      <h2>อัตลักษณ์และคติพจน์ประจำรุ่น</h2>
+      <div class="motto-box">
+        <div class="motto-text">“ เกียรติวินัย ใจเป็นหนึ่ง ก้าวสู่สัญญาบัตรอย่างสง่างาม ”</div>
+      </div>
+      <p>
+        เป็นสัญลักษณ์แห่งความสามัคคี ความเสียสละ และความภาคภูมิใจในเกียรติภูมิของทหารเรือ ที่หลอมรวมความแตกต่างจากทุกสายวิทยาการให้เป็นหนึ่งเดียวภายใต้ร่มเงาของโรงเรียนพันจ่า พื้นที่สัตหีบ
+      </p>
+    </section>
+
+    <!-- กล่องที่ 4: ผู้บังคับบัญชาและคณะกรรมการนักเรียน -->
+    <section class="gold-card">
+      <h2>ผู้บังคับบัญชาและคณะกรรมการนักเรียน</h2>
+
+      <div class="sub-section-title">คณะครูปกครองประจำพื้นที่โรงเรียนพันจ่าสัตหีบ</div>
+      <div class="committee-grid">
+        <div class="member-item">
+          <span class="member-role">ผู้บังคับการโรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">หัวหน้าคณะครูปกครอง / ครูปกครองประจำพื้นที่สัตหีบ</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+      </div>
+
+      <div class="sub-section-title" style="margin-top: 25px;">คณะกรรมการนักเรียน ประจำปีงบประมาณ ๒๕๗๐ (พื้นที่สัตหีบ)</div>
+      <div class="committee-grid">
+        <div class="member-item">
+          <span class="member-role">ประธานรุ่น</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">รองประธานรุ่น</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">หัวหน้าห้องเรียนที่ ๑</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">หัวหน้าห้องเรียนที่ ๒</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">หัวหน้าห้องเรียนที่ ๓</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+        <div class="member-item">
+          <span class="member-role">หัวหน้าห้องเรียนที่ ๔</span>
+          <span class="member-name">[ยศ ชื่อ - นามสกุล]</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
 </body>
 </html>
