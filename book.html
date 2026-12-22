@@ -139,8 +139,8 @@ body.theme-legacy #legacyView {
     font-size: 0.88rem;
     font-weight: 700;
     color: #051124;
-    background: linear-gradient(180deg, #fff2b3 0%, #f5c842 52%, #c99416 100%);
-    border: 1px solid #fff6cf;
+    background: linear-gradient(180deg, #eed488 0%, #c8a246 52%, #a27c28 100%);
+    border: 1px solid #f4dfa0;
     box-shadow: 0 4px 14px rgba(212, 175, 55, 0.32);
     white-space: nowrap;
     transition: all 0.18s ease;
@@ -162,22 +162,22 @@ body.theme-legacy #legacyView {
     position: relative;
     flex: 1;
     width: 100%;
-    max-width: 1440px;
+    max-width: 1600px;
     margin: 0 auto;
-    padding: 20px 28px 24px;
+    padding: 18px 24px 22px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    gap: 18px;
+    gap: 16px;
 }
 
 /* ช่องค้นหา */
 .search-input-group {
     position: relative;
     width: 100%;
-    max-width: 490px;
-    margin-right: clamp(0px, 6vw, 90px);
+    max-width: 470px;
+    margin: 0 auto 18px;
     display: flex;
     align-items: center;
     z-index: 40;
@@ -276,15 +276,15 @@ body.theme-legacy #legacyView {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    padding-left: clamp(160px, 14vw, 210px);
-    padding-right: clamp(90px, 13vw, 220px);
+    padding-left: clamp(132px, 10.6vw, 174px);
+    padding-right: clamp(190px, 22vw, 390px);
 }
 
 .left-crest-float {
-    position: absolute;
-    left: 16px;
-    top: -66px;
-    width: clamp(138px, 12.2vw, 188px);
+    position: fixed;
+    left: 18px;
+    top: 84px;
+    width: clamp(110px, 8.6vw, 136px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -304,27 +304,31 @@ body.theme-legacy #legacyView {
     filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.78));
 }
 
+.card-stage {
+    position: relative;
+    width: 100%;
+}
 .yearbook-wrap {
     position: relative;
     flex: 1;
-    max-width: 940px;
+    max-width: 890px;
     perspective: 1800px;
 }
 
 .yearbook-card {
     position: relative;
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    border-radius: 20px;
-    background: linear-gradient(90deg, rgba(5, 20, 44, 0.82) 0%, rgba(8, 28, 58, 0.56) 56%, rgba(6, 20, 44, 0.28) 100%);
-    border: 1.6px solid rgba(245, 215, 110, 0.78);
-    backdrop-filter: blur(2.5px);
-    -webkit-backdrop-filter: blur(2.5px);
+    grid-template-columns: 1.15fr 0.85fr;
+    border-radius: 18px;
+    background: linear-gradient(125deg, rgba(16, 38, 66, 0.8) 0%, rgba(22, 48, 82, 0.58) 54%, rgba(18, 42, 74, 0.36) 100%);
+    border: 1.6px solid rgba(226, 196, 116, 0.84);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
     box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.62),
-        0 0 28px rgba(245, 215, 110, 0.18),
-        inset 0 1px 0 rgba(255, 242, 180, 0.38);
-    min-height: 490px;
+        0 22px 54px rgba(0, 0, 0, 0.62),
+        0 0 22px rgba(226, 196, 116, 0.12),
+        inset 0 1px 0 rgba(255, 242, 186, 0.32);
+    min-height: 472px;
     overflow: visible;
 }
 
@@ -332,19 +336,21 @@ body.theme-legacy #legacyView {
 .yearbook-card::after {
     content: "";
     position: absolute;
-    left: 16%;
-    right: 16%;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, transparent 0%, rgba(245, 215, 110, 0.35) 22%, #fff8cf 50%, rgba(245, 215, 110, 0.35) 78%, transparent 100%);
-    box-shadow:
-        0 0 10px 2px rgba(255, 232, 130, 0.9),
-        0 0 24px 6px rgba(245, 200, 66, 0.55);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 16px;
     pointer-events: none;
-    z-index: 6;
+    z-index: 7;
+    background:
+        radial-gradient(ellipse 36px 7px at 50% 50%, #fffbe0 0%, rgba(255, 226, 122, 0.72) 42%, transparent 74%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 226, 122, 0.15) 25%, #fff9d2 50%, rgba(255, 226, 122, 0.15) 75%, transparent 100%);
+    background-size: 100% 100%, 100% 2px;
+    background-repeat: no-repeat;
+    background-position: center, center;
 }
-.yearbook-card::before { top: -1px; }
-.yearbook-card::after { bottom: -1px; }
+.yearbook-card::before { top: -8px; }
+.yearbook-card::after { bottom: -8px; }
 
 .left-col {
     position: relative;
@@ -383,7 +389,7 @@ body.theme-legacy #legacyView {
 
 .right-col {
     position: relative;
-    padding: 36px 28px 30px;
+    padding: 46px 28px 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -393,12 +399,12 @@ body.theme-legacy #legacyView {
 
 .badge-no {
     position: absolute;
-    top: 16px;
-    right: 18px;
+    top: 10px;
+    right: 14px;
     min-width: 58px;
     padding: 4px 13px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #fff0a8 0%, #f5c842 55%, #c99416 100%);
+    background: linear-gradient(180deg, #eed488 0%, #c8a246 55%, #a27c28 100%);
     color: #051124;
     font-size: 0.92rem;
     font-weight: 800;
@@ -407,13 +413,13 @@ body.theme-legacy #legacyView {
 }
 
 .photo-frame-modern {
-    width: min(286px, 84%);
-    aspect-ratio: 0.96 / 1;
+    width: min(296px, 88%);
+    aspect-ratio: 1 / 1;
     border-radius: 14px;
     padding: 3.5px;
     background: linear-gradient(145deg, #fff2b3 0%, #d4af37 48%, #9c7615 100%);
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(245, 215, 110, 0.22);
-    margin: 8px auto 18px;
+    margin: 6px auto 16px;
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -422,17 +428,29 @@ body.theme-legacy #legacyView {
     height: 100%;
     border-radius: 11px;
     overflow: hidden;
-    background: #07142b;
+    background: #0b2144;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .photo-frame-modern img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
-    transform: scale(1.13);
-    transform-origin: center 48%;
+    transform: none;
     display: block;
-    background: #07142b;
+}
+.photo-frame-modern img.photo-cover {
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.07);
+    transform-origin: center 48%;
+}
+.photo-frame-modern img.photo-clean-430 {
+    object-fit: cover;
+    object-position: center top;
+    transform: none;
 }
 
 .member-name-modern {
@@ -495,8 +513,8 @@ body.theme-legacy #legacyView {
     box-shadow: 0 0 20px rgba(245, 215, 110, 0.58);
 }
 .nav-arrow-modern:disabled { opacity: 0.32; cursor: not-allowed; }
-#prevBtn { left: -66px; }
-#nextBtn { right: -66px; }
+#prevBtn { left: -56px; }
+#nextBtn { right: -24px; }
 
 .modern-flip-stage {
     position: absolute;
@@ -531,14 +549,14 @@ body.theme-legacy #legacyView {
     border-left: 1.5px solid rgba(245, 215, 110, 0.45);
 }
 
-.footer-ribbon-wrap { display: flex; justify-content: center; padding: 6px 16px 20px; }
+.footer-ribbon-wrap { display: flex; justify-content: center; width: 100%; padding: 26px 0 4px; }
 .footer-ribbon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     padding: 9px 44px;
-    background: linear-gradient(180deg, #fff2b3 0%, #e6be4c 48%, #b98917 100%);
+    background: linear-gradient(180deg, #ebd082 0%, #c8a246 50%, #a07a26 100%);
     color: #051124;
     font-size: clamp(0.86rem, 1.1vw, 1.02rem);
     font-weight: 800;
@@ -549,8 +567,10 @@ body.theme-legacy #legacyView {
 
 @media (max-width: 1180px) {
     .left-crest-float { display: none; }
+    .main-content { align-items: center; }
     .showcase-row { justify-content: center; padding-left: 0; padding-right: 0; }
-    .search-input-group { margin-right: 0; }
+    .search-input-group { margin-left: 0; }
+    .footer-ribbon-wrap { justify-content: center; padding-left: 16px; }
     #prevBtn { left: 10px; }
     #nextBtn { right: 10px; }
     .yearbook-wrap { padding: 0 58px; }
@@ -720,17 +740,6 @@ body.theme-legacy #legacyView {
         </header>
 
         <main class="main-content">
-            <div class="search-input-group" id="modernSearchBox">
-                <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
-                <button type="button" class="search-btn" onclick="triggerSearchFirst()" aria-label="ค้นหา">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                    </svg>
-                </button>
-                <div id="bookSearchResults" class="search-results-dropdown"></div>
-            </div>
-
             <section class="showcase-row" aria-label="สมุดทำเนียบรุ่น">
                 <!-- ตราประจำห้อง ๑-๔ อัตโนมัติตามห้องที่เปิด -->
                 <div class="left-crest-float" aria-hidden="true">
@@ -738,41 +747,54 @@ body.theme-legacy #legacyView {
                 </div>
 
                 <div class="yearbook-wrap">
-                    <div class="yearbook-card">
-                        <div class="left-col">
-                            <div id="leftPageBody">
-                                <div style="color:#b8c7db; padding:24px 0;">⏳ กำลังโหลดข้อมูล...</div>
-                            </div>
-                        </div>
-                        <div class="right-col">
-                            <span class="badge-no" id="rightPageNum">-</span>
-                            <div id="rightPage" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
-                        </div>
-                        <div class="modern-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
+                    <div class="search-input-group" id="modernSearchBox">
+                        <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
+                        <button type="button" class="search-btn" onclick="triggerSearchFirst()" aria-label="ค้นหา">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                            </svg>
+                        </button>
+                        <div id="bookSearchResults" class="search-results-dropdown"></div>
                     </div>
 
-                    <div class="mobile-pager">
-                        <button class="nav-arrow-modern" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="15 18 9 12 15 6"></polyline>
-                            </svg>
-                        </button>
-                        <button class="nav-arrow-modern" id="nextBtn" onclick="changeSpread(1)" aria-label="ถัดไป">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg>
-                        </button>
+                    <div class="card-stage">
+                        <div class="yearbook-card">
+                            <div class="left-col">
+                                <div id="leftPageBody">
+                                    <div style="color:#b8c7db; padding:24px 0;">⏳ กำลังโหลดข้อมูล...</div>
+                                </div>
+                            </div>
+                            <div class="right-col">
+                                <span class="badge-no" id="rightPageNum">-</span>
+                                <div id="rightPage" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+                            </div>
+                            <div class="modern-flip-stage" id="pageFlipStage" aria-hidden="true"></div>
+                        </div>
+
+                        <div class="mobile-pager">
+                            <button class="nav-arrow-modern" id="prevBtn" onclick="changeSpread(-1)" aria-label="ก่อนหน้า">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button class="nav-arrow-modern" id="nextBtn" onclick="changeSpread(1)" aria-label="ถัดไป">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
+
+                    <footer class="footer-ribbon-wrap">
+                        <div class="footer-ribbon">
+                            <img src="navy-anchor-icon.png" alt="" onerror="this.style.display='none'">
+                            <span>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</span>
+                        </div>
+                    </footer>
                 </div>
             </section>
         </main>
-
-        <footer class="footer-ribbon-wrap">
-            <div class="footer-ribbon">
-                <img src="navy-anchor-icon.png" alt="" onerror="this.style.display='none'">
-                <span>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</span>
-            </div>
-        </footer>
     </div>
 </div>
 
@@ -999,11 +1021,12 @@ function createLeftPageHTML(member) {
 
 function createModernRightHTML(member) {
     if (!member) return `<div style="margin:auto; color:#94a3b8;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div>`;
-    const photoSrc = member.photo ? member.photo : `photos/${member.group}/${toArabicDigits(member.no)}.jpg`;
+    const noArabic = toArabicDigits(member.no);
+    const photoSrc = member.photo ? member.photo : `photos/${member.group}/${noArabic}.jpg`;
     return `
         <div class="photo-frame-modern">
             <div class="photo-inner-crop">
-                <img src="${photoSrc}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.transform='none'; this.style.padding='18px';" alt="${member.name || ''}">
+                <img class="${noArabic === '430' ? 'photo-clean-430' : ''}" src="${photoSrc}" onload="if('${noArabic}'!=='430'){const r=this.naturalHeight/(this.naturalWidth||1); if(r>=0.85 && r<=1.42){this.classList.add('photo-cover');}}" onerror="this.onerror=null; this.src='school-crest.png'; this.classList.remove('photo-cover','photo-clean-430'); this.style.objectFit='contain'; this.style.transform='none'; this.style.padding='18px';" alt="${member.name || ''}">
             </div>
         </div>
         <div class="member-name-modern">${member.name || ''}</div>
