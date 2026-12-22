@@ -484,9 +484,45 @@
       .navy-card h2 { font-size: 1.1rem; }
       .btn-gallery { font-size: 0.92rem; padding: 11px 22px; }
     }
-    /* ปรับโลโก้และข้อความ "โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ" ให้ใหญ่เด่นสมูท */
+    /* ขยายตราและข้อความ "โรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ" ให้ใหญ่เด่นสมูท */
 .topbar {
   padding: 12px 28px !important;
+}
+.brand-center {
+  gap: 15px !important;
+}
+.brand-crest {
+  width: 58px !important;
+  height: 58px !important;
+  flex-shrink: 0 !important;
+}
+.brand-crest img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #f5d76e !important;
+  box-shadow: 0 0 18px rgba(245, 215, 110, 0.45) !important;
+}
+.brand-text strong {
+  display: block !important;
+  font-size: clamp(1.38rem, 1.9vw, 1.7rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.015em !important;
+  background: linear-gradient(180deg, #fff5c8 0%, #f3d67b 55%, #d4af37 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65)) !important;
+}
+.brand-text span {
+  display: block !important;
+  font-size: clamp(0.88rem, 1.05vw, 1.04rem) !important;
+  font-weight: 500 !important;
+  color: #dbe6f5 !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.25 !important;
 }
 .brand-center,
 .brand-lockup {
