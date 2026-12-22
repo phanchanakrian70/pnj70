@@ -56,6 +56,7 @@
       overflow: hidden;
       background: #06142A;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+      container-type: inline-size;
     }
 
     /* ภาพพื้นหลังหน้าแรก */
@@ -71,12 +72,72 @@
       pointer-events: none;
     }
 
-    /* วิดีโอธงราชนาวี: อยู่ใต้แถบเมนูด้านบน และเฟดขอบซ้าย–ล่าง–บน */
+    /* ตราโรงเรียนพันจ่าความคมชัดสูง */
+    .school-crest-hd {
+      position: absolute;
+      left: 12.42%;
+      top: 1.19%;
+      width: 3.80%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(243, 214, 123, 0.45), 0 4px 12px rgba(0, 0, 0, 0.45);
+      background: #06142A;
+    }
+
+    .school-crest-hd img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      display: block;
+    }
+
+    /* ชื่อโรงเรียนมุมซ้ายบน (ฟอนต์เว็บจริงคมชัด) */
+    .brand-label {
+      position: absolute;
+      left: 16.85%;
+      top: 1.25%;
+      width: 13.5%;
+      height: 6.7%;
+      z-index: 3;
+      background: linear-gradient(90deg, #001232 0%, #001232 82%, rgba(0, 18, 50, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.18;
+      pointer-events: none;
+      padding-left: 0.2cqw;
+    }
+
+    .brand-label .b-line1 {
+      font-size: 1.05cqw;
+      font-weight: 600;
+      color: #F8FAFC;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-label .b-line2 {
+      font-size: 1.02cqw;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .brand-label .b-line3 {
+      font-size: 0.62cqw;
+      font-weight: 400;
+      color: rgba(226, 232, 240, 0.78);
+      margin-top: 0.1cqw;
+    }
+
+    /* วิดีโอธงราชนาวี: อยู่ใต้แถบเมนูด้านบน และขยับไปฝั่งขวาพอดี */
     .flag-video-wrap {
       position: absolute;
       top: 9.6%;
-      right: 0;
-      width: 47%;
+      right: -5.5%;
+      width: 44%;
       height: 36%;
       z-index: 2;
       pointer-events: none;
@@ -100,7 +161,7 @@
       filter: contrast(1.06) saturate(1.08) brightness(0.95);
     }
 
-    /* พื้นที่กดลิงก์เมนูและปุ่มต่างๆ */
+    /* พื้นที่กดลิงก์เมนูบนและปุ่มกลาง */
     .hotspots {
       position: absolute;
       inset: 0;
@@ -110,31 +171,102 @@
     .hs {
       position: absolute;
       display: block;
-      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .hs:hover {
-      background: rgba(243, 214, 123, 0.10);
-      box-shadow: 0 0 0 1.5px rgba(243, 214, 123, 0.58), 0 0 22px rgba(212, 175, 55, 0.28);
+      background: rgba(243, 214, 123, 0.08);
+      border-color: rgba(243, 214, 123, 0.72);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
     }
 
-    /* เมนูบน */
-    .hs-nav-home    { top: 2.2%; left: 36.2%; width: 7.4%; height: 4.9%; }
-    .hs-nav-about   { top: 2.2%; left: 43.9%; width: 5.5%; height: 4.9%; }
-    .hs-nav-dev     { top: 2.2%; left: 49.7%; width: 7.3%; height: 4.9%; }
-    .hs-nav-contact { top: 2.2%; left: 57.3%; width: 4.9%; height: 4.9%; }
+    /* เมนูบน 4 ปุ่ม */
+    .hs-nav {
+      top: 2.55%;
+      height: 4.10%;
+      border-radius: 999px;
+    }
+    .hs-nav-home    { left: 37.65%; width: 6.10%; }
+    .hs-nav-about   { left: 44.05%; width: 5.05%; }
+    .hs-nav-dev     { left: 49.45%; width: 7.25%; }
+    .hs-nav-contact { left: 57.15%; width: 4.35%; }
 
     /* ปุ่มหลักและปุ่มรองใต้หัวข้อ */
-    .hs-cta-enter   { top: 30.8%; left: 12.1%; width: 9.8%; height: 5.5%; }
-    .hs-cta-history { top: 30.8%; left: 22.8%; width: 12.6%; height: 5.5%; border-radius: 10px; }
+    .hs-cta-enter   { top: 31.08%; left: 12.43%; width: 9.15%; height: 4.50%; border-radius: 999px; }
+    .hs-cta-history { top: 31.08%; left: 22.80%; width: 12.00%; height: 4.50%; border-radius: 999px; }
 
-    /* แถบเมนูล่าง 4 ช่อง */
-    .hs-dock-1 { bottom: 3.1%; left: 24.4%; width: 12.2%; height: 7.2%; border-radius: 10px; }
-    .hs-dock-2 { bottom: 3.1%; left: 36.8%; width: 11.4%; height: 7.2%; border-radius: 10px; }
-    .hs-dock-3 { bottom: 3.1%; left: 48.4%; width: 12.2%; height: 7.2%; border-radius: 10px; }
-    .hs-dock-4 { bottom: 3.1%; left: 60.8%; width: 14.8%; height: 7.2%; border-radius: 10px; }
+    /* แถบเมนูล่าง 4 ช่องแบบ HTML จริง คมชัด สะกดถูก 100% */
+    .bottom-dock {
+      position: absolute;
+      left: 24.55%;
+      top: 88.85%;
+      width: 50.85%;
+      height: 7.55%;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr 0.96fr 1.05fr 1.24fr;
+      align-items: stretch;
+      background: linear-gradient(180deg, rgba(16, 33, 56, 0.96) 0%, rgba(11, 24, 44, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 0.75cqw;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .dock-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6cqw;
+      color: #F8FAFC;
+      text-decoration: none;
+      font-size: 0.95cqw;
+      font-weight: 500;
+      padding: 0 0.6cqw;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dock-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background: rgba(243, 214, 123, 0.30);
+    }
+
+    .dock-item:hover {
+      background: rgba(243, 214, 123, 0.11);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(243, 214, 123, 0.75);
+    }
+
+    .dock-item svg {
+      width: 1.55cqw;
+      height: 1.55cqw;
+      flex-shrink: 0;
+      stroke: var(--gold-light);
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dock-badge {
+      width: 2.1cqw;
+      height: 2.1cqw;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(243, 214, 123, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
 
     @media (max-width: 768px) {
       .hero-shell {
@@ -160,6 +292,18 @@
         class="bg-art"
       />
 
+      <!-- ตราโรงเรียนพันจ่าความคมชัดสูง -->
+      <div class="school-crest-hd" aria-hidden="true">
+        <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า กรมยุทธศึกษาทหารเรือ" />
+      </div>
+
+      <!-- ชื่อโรงเรียนมุมซ้ายบน (ข้อความจริง คมชัด 100%) -->
+      <div class="brand-label">
+        <span class="b-line1">โรงเรียนพันจ่า</span>
+        <span class="b-line2">กรมยุทธศึกษาทหารเรือ</span>
+        <span class="b-line3">Naval Petty Officer School</span>
+      </div>
+
       <!-- วิดีโอธงราชนาวีโบกสะบัด -->
       <div class="flag-video-wrap">
         <video
@@ -174,20 +318,51 @@
         </video>
       </div>
 
-      <!-- พื้นที่กดลิงก์เมนูและปุ่มหลัก -->
+      <!-- พื้นที่กดลิงก์เมนูบนและปุ่มกลาง -->
       <nav class="hotspots" aria-label="เมนูหลัก">
-        <a class="hs hs-nav-home"    href="index.html"        title="หน้าหลัก"></a>
-        <a class="hs hs-nav-about"   href="about.html"        title="เกี่ยวกับรุ่น"></a>
-        <a class="hs hs-nav-dev"     href="about.html#dev"    title="ผู้พัฒนาระบบ"></a>
-        <a class="hs hs-nav-contact" href="about.html#contact" title="ติดต่อ"></a>
+        <a class="hs hs-nav hs-nav-home"    href="index.html"        title="หน้าหลัก"></a>
+        <a class="hs hs-nav hs-nav-about"   href="about.html"        title="เกี่ยวกับรุ่น"></a>
+        <a class="hs hs-nav hs-nav-dev"     href="about.html#dev"    title="ผู้พัฒนาระบบ"></a>
+        <a class="hs hs-nav hs-nav-contact" href="about.html#contact" title="ติดต่อ"></a>
 
         <a class="hs hs-cta-enter"   href="directory.html"    title="เข้าสู่เว็บไซต์ (เลือกห้อง)"></a>
         <a class="hs hs-cta-history" href="about.html"        title="ประวัติและที่มาของรุ่น"></a>
+      </nav>
 
-        <a class="hs hs-dock-1" href="directory.html"              title="ทำเนียบนักเรียน"></a>
-        <a class="hs hs-dock-2" href="book.html?group=commander"   title="ผู้บังคับบัญชา"></a>
-        <a class="hs hs-dock-3" href="gallery.html"                title="คลังภาพกิจกรรม"></a>
-        <a class="hs hs-dock-4" href="about.html#dev"              title="ผู้พัฒนาระบบ & ติดต่อ"></a>
+      <!-- แถบเมนูล่าง 4 ช่อง (ข้อความจริง คมชัด 100% + กรอบทองพอดีเป๊ะ) -->
+      <nav class="bottom-dock" aria-label="เมนูลัด">
+        <a class="dock-item" href="directory.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <circle cx="12" cy="9" r="2.2"></circle>
+            <path d="M8.5 14.5c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5"></path>
+          </svg>
+          <span>ทำเนียบนักเรียน</span>
+        </a>
+
+        <a class="dock-item" href="book.html?group=commander">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l6 2.5-6 2.5-6-2.5L12 3z"></path>
+            <path d="M8 7.5v3a4 4 0 0 0 8 0v-3"></path>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+          <span>ผู้บังคับบัญชา</span>
+        </a>
+
+        <a class="dock-item" href="gallery.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="M21 15l-4.5-4.5L7 20"></path>
+          </svg>
+          <span>คลังภาพกิจกรรม</span>
+        </a>
+
+        <a class="dock-item" href="about.html#dev">
+          <img src="nuy_navy_badge.png" alt="NUY NAVY" class="dock-badge" />
+          <span>ผู้พัฒนาระบบ & ติดต่อ</span>
+        </a>
       </nav>
 
     </section>
