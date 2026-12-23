@@ -780,9 +780,100 @@
 #welcomePopup .popup-box > button {
     display: none !important;
 }
+/* ด่านที่ 1: ป๊อปอัปยินดีต้อนรับ (intro-splash-bg.jpg) */
+.intro-splash-overlay {
+    position: fixed;
+    inset: 0;
+    background: #040d1d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100001;
+    cursor: pointer;
+    transition: opacity 0.45s ease;
+}
+.intro-splash-overlay.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+.intro-splash-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.intro-splash-hint {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(6, 16, 36, 0.78);
+    color: #f8e59d;
+    border: 1px solid rgba(232, 207, 134, 0.75);
+    border-radius: 999px;
+    padding: 8px 26px;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+/* เคอร์เซอร์พิมพ์ดีดสีทอง */
+.type-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    background: #f5d76e;
+    margin-left: 4px;
+    vertical-align: -0.08em;
+    box-shadow: 0 0 8px rgba(245, 215, 110, 0.85);
+    animation: typeBlink 0.7s steps(1) infinite;
+}
+@keyframes typeBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+.intro-splash-text {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 2;
+}
+.intro-splash-title {
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: clamp(1.6rem, 4.2vw, 3.3rem);
+    font-weight: 800;
+    line-height: 1.25;
+    background: linear-gradient(180deg, #fff6c9 0%, #f5d76e 50%, #c89d35 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
+}
+.intro-splash-sub {
+    margin-top: 6px;
+    font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    font-size: clamp(1.05rem, 2.3vw, 1.85rem);
+    font-weight: 600;
+    color: #f8e59d;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.4px;
+}
 </style>
 </head>
+
 <body>
+  <!-- ด่านที่ 1: ภาพยินดีต้อนรับก่อนเข้าหน้าถวายความอาลัย -->
+<div id="introSplashPopup" class="intro-splash-overlay" onclick="enterFromIntroSplash()">
+    <img src="intro-splash-bg.jpg" alt="ยินดีต้อนรับเข้าสู่ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐" class="intro-splash-img">
+    <div class="intro-splash-text">
+        <div class="intro-splash-title"><span id="introTypeLine1"></span></div>
+        <div class="intro-splash-sub"><span id="introTypeLine2"></span></div>
+    </div>
+</div>
   <!-- ด่านที่ 1: ป๊อปอัปถวายความอาลัย -->
 <div id="royalTributePopup" class="tribute-overlay">
     <div class="tribute-wrap">
@@ -1214,6 +1305,73 @@ document.addEventListener('DOMContentLoaded', () => {
         if (welcome) welcome.style.display = 'none';
     } else {
         showWelcomeSlide(0);
+    }
+});
+function enterFromIntroSplash() {
+    const intro = document.getElementById('introSplashPopup');
+    const tribute = document.getElementById('royalTributePopup');
+    if (intro) {
+        intro.classList.add('hide');
+        setTimeout(() => { intro.style.display = 'none'; }, 450);
+    }
+    if (tribute) tribute.style.display = 'flex';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const intro = document.getElementById('introSplashPopup');
+    const tribute = document.getElementById('royalTributePopup');
+    const welcome = document.getElementById('welcomePopup');
+    if (params.get('skipPopup') === '1') {
+        if (intro) intro.style.display = 'none';
+        if (tribute) tribute.style.display = 'none';
+        if (welcome) welcome.style.display = 'none';
+        return;
+    }
+    if (intro) intro.style.display = 'flex';
+    if (tribute) tribute.style.display = 'none';
+    if (welcome) welcome.style.display = 'none';
+});
+function runIntroTypewriter() {
+    const l1 = document.getElementById('introTypeLine1');
+    const l2 = document.getElementById('introTypeLine2');
+    if (!l1 || !l2) return;
+
+    const text1 = 'ยินดีต้อนรับทุกท่านเข้าสู่';
+    const text2 = 'ทำเนียบรุ่นพันจ่านักเรียน พจน.๗๐ ประจำปีงบประมาณ ๒๕๗๐';
+    const cursor = document.createElement('span');
+    cursor.className = 'type-cursor';
+
+    l1.textContent = '';
+    l2.textContent = '';
+    l1.after(cursor);
+
+    let i = 0;
+    const step1 = setInterval(() => {
+        l1.textContent = text1.slice(0, ++i);
+        if (i >= text1.length) {
+            clearInterval(step1);
+            l2.after(cursor);
+            let j = 0;
+            const step2 = setInterval(() => {
+                l2.textContent = text2.slice(0, ++j);
+                if (j >= text2.length) {
+                    clearInterval(step2);
+                    setTimeout(() => cursor.remove(), 1200);
+                }
+            }, 45);
+        }
+    }, 60);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('skipPopup') !== '1') {
+        runIntroTypewriter();
+        if (params.get('skipPopup') !== '1') {
+    runIntroTypewriter();
+    setTimeout(enterFromIntroSplash, 8000);
+  }
     }
 });
   </script>
