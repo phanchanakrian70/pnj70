@@ -451,6 +451,59 @@
       .lb-prev { left: 8px; }
       .lb-next { right: 8px; }
     }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 134, 0.5);
+      background: rgba(12, 35, 64, 0.75);
+      color: var(--gold);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-btn.is-admin {
+      background: linear-gradient(135deg, rgba(232, 207, 134, 0.25), rgba(200, 162, 70, 0.2));
+      border-color: var(--gold);
+    }
+
+    .card-admin-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(232, 207, 134, 0.15);
+    }
+
+    .card-act-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 207, 134, 0.35);
+      background: rgba(4, 16, 36, 0.85);
+      color: var(--gold);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .card-act-btn.del {
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fca5a5;
+    }
   </style>
 </head>
 <body>
@@ -459,7 +512,10 @@
       <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า" class="brand-logo" />
       <span>คลังภาพกิจกรรม พจน.๗๐</span>
     </div>
-    <a class="back-btn" href="index.html?skipPopup=1">← กลับหน้าแรก</a>
+    <div class="topbar-actions">
+      <button type="button" class="admin-btn" id="adminAuthBtn">🔒 แอดมิน</button>
+      <a class="back-btn" href="index.html?skipPopup=1">← กลับหน้าแรก</a>
+    </div>
   </header>
 
   <section class="hero">
@@ -472,7 +528,6 @@
     <button class="filter-btn" data-cat="พิธีสำคัญ">พิธีสำคัญ</button>
     <button class="filter-btn" data-cat="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</button>
     <button class="filter-btn" data-cat="กิจกรรมรุ่น">กิจกรรมรุ่น</button>
-    <button class="upload-open-btn" id="openUploadBtn">+ อัปโหลดรูปภาพ</button>
   </div>
 
   <main class="gallery-grid" id="galleryGrid"></main>
@@ -511,6 +566,32 @@
         </div>
         <div class="form-error" id="uploadError"></div>
         <button type="submit" class="submit-btn">เพิ่มรูปเข้าแกลเลอรี</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Modal แก้ไขรูปภาพ (เฉพาะแอดมิน) -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>แก้ไขข้อมูลรูปภาพ (แอดมิน)</h2>
+        <button class="lb-icon-btn" id="closeEditBtn" title="ปิด">✕</button>
+      </div>
+      <form id="editForm">
+        <div class="form-group">
+          <label for="editCatInput">หมวดหมู่</label>
+          <select id="editCatInput">
+            <option value="พิธีสำคัญ">พิธีสำคัญ</option>
+            <option value="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</option>
+            <option value="กิจกรรมรุ่น">กิจกรรมรุ่น</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editTitleInput">ชื่อภาพ / คำอธิบาย</label>
+          <input type="text" id="editTitleInput" maxlength="80" required />
+        </div>
+        <button type="submit" class="submit-btn">บันทึกการแก้ไข</button>
       </form>
     </div>
   </div>
@@ -554,6 +635,7 @@
     let activeCategory = 'all';
     let filteredPhotos = [...GALLERY_PHOTOS];
     let currentIndex = 0;
+    let isAdmin = false;
 
     const grid = document.getElementById('galleryGrid');
     const lightbox = document.getElementById('lightbox');
@@ -603,14 +685,20 @@
         : safeList.filter(p => p.cat === activeCategory);
 
       grid.innerHTML = filteredPhotos.map((p, idx) => `
-        <div class="photo-card" onclick="openLightbox(${idx})">
+        <div class="photo-card" onclick="handleCardClick(${idx})">
           <div class="photo-thumb">
             <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
           </div>
           <div class="photo-info">
             <div class="photo-tag">${escapeHtml(p.cat)}</div>
             <div class="photo-title">${escapeHtml(p.title)}</div>
-                      </div>
+            ${isAdmin ? `
+              <div class="card-admin-bar" onclick="event.stopPropagation()">
+                <button type="button" class="card-act-btn" onclick="openEditModal(${idx})">✏️ แก้ไข</button>
+                <button type="button" class="card-act-btn del" onclick="deletePhoto(${idx})">🗑️ ลบ</button>
+              </div>
+            ` : ''}
+          </div>
         </div>
       `).join('');
     }
@@ -790,6 +878,85 @@
       renderAuthorOptions(e.target.value);
     });
 
+
+    // สิทธิ์แอดมิน (แก้ไข / ลบรูปภาพ)
+    const ADMIN_EMAIL = 'nuynavyseal703@gmail.com';
+    const ADMIN_UID = 'oMYgJDeWl1UJYD8YvpPnp87p4qD2';
+    let editingRealIndex = -1;
+
+    const adminAuthBtn = document.getElementById('adminAuthBtn');
+    const editModal = document.getElementById('editModal');
+    const editForm = document.getElementById('editForm');
+
+    function updateAdminUI() {
+      if (!adminAuthBtn) return;
+      if (isAdmin) {
+        adminAuthBtn.textContent = '👑 แอดมิน (แก้ไข/ลบได้)';
+        adminAuthBtn.classList.add('is-admin');
+      } else {
+        adminAuthBtn.textContent = '🔒 แอดมิน';
+        adminAuthBtn.classList.remove('is-admin');
+      }
+      renderGrid();
+    }
+
+    if (typeof firebase !== 'undefined') {
+      firebase.auth().onAuthStateChanged((user) => {
+        isAdmin = !!(user && (
+          user.uid === ADMIN_UID ||
+          (user.email && user.email.toLowerCase() === ADMIN_EMAIL)
+        ));
+        updateAdminUI();
+      });
+
+      adminAuthBtn.addEventListener('click', () => {
+        if (isAdmin) {
+          if (confirm('ต้องการออกจากระบบแอดมินหรือไม่?')) {
+            firebase.auth().signOut();
+          }
+          return;
+        }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        firebase.auth().signInWithPopup(provider).catch(() => {
+          alert('ไม่สามารถเข้าสู่ระบบด้วย Google ได้ กรุณาเปิดผ่านเบราว์เซอร์ Chrome หรือ Safari');
+        });
+      });
+    }
+
+    function openEditModal(filteredIdx) {
+      if (!isAdmin) return;
+      const target = filteredPhotos[filteredIdx];
+      editingRealIndex = GALLERY_PHOTOS.indexOf(target);
+      if (editingRealIndex === -1) return;
+      document.getElementById('editCatInput').value = target.cat;
+      document.getElementById('editTitleInput').value = target.title;
+      editModal.classList.add('open');
+    }
+
+    function deletePhoto(filteredIdx) {
+      if (!isAdmin) return;
+      const target = filteredPhotos[filteredIdx];
+      const realIdx = GALLERY_PHOTOS.indexOf(target);
+      if (realIdx === -1) return;
+      if (!confirm(`ต้องการลบรูป "${target.title}" ออกจากแกลเลอรีหรือไม่?`)) return;
+      GALLERY_PHOTOS.splice(realIdx, 1);
+      renderGrid();
+    }
+
+    document.getElementById('closeEditBtn').onclick = () => editModal.classList.remove('open');
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) editModal.classList.remove('open');
+    });
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAdmin || editingRealIndex === -1) return;
+      GALLERY_PHOTOS[editingRealIndex].cat = document.getElementById('editCatInput').value;
+      GALLERY_PHOTOS[editingRealIndex].title = document.getElementById('editTitleInput').value.trim();
+      editModal.classList.remove('open');
+      renderGrid();
+    });
+
     loadRosterFromFirebase();
 
     renderGrid();
@@ -801,11 +968,22 @@
     const uploadError = document.getElementById('uploadError');
     const uploadForm = document.getElementById('uploadForm');
 
-    document.getElementById('openUploadBtn').onclick = () => {
-      uploadError.style.display = 'none';
-      uploadForm.reset();
-      uploadModal.classList.add('open');
-    };
+    let uploadTargetRealIndex = -1;
+
+    function handleCardClick(idx) {
+      const target = filteredPhotos[idx];
+      if (!target) return;
+      if (target.src === 'go-banner.jpeg') {
+        uploadTargetRealIndex = GALLERY_PHOTOS.indexOf(target);
+        uploadError.style.display = 'none';
+        uploadForm.reset();
+        document.getElementById('catInput').value = target.cat;
+        document.getElementById('titleInput').value = target.title;
+        uploadModal.classList.add('open');
+      } else {
+        openLightbox(idx);
+      }
+    }
     document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
     uploadModal.addEventListener('click', (e) => {
       if (e.target === uploadModal) uploadModal.classList.remove('open');
@@ -827,12 +1005,22 @@
 
       const reader = new FileReader();
       reader.onload = () => {
-        GALLERY_PHOTOS.unshift({
-          src: reader.result,
-          cat,
-          title,
-          author
-        });
+        if (uploadTargetRealIndex >= 0 && GALLERY_PHOTOS[uploadTargetRealIndex]) {
+          GALLERY_PHOTOS[uploadTargetRealIndex] = {
+            src: reader.result,
+            cat,
+            title,
+            author
+          };
+          uploadTargetRealIndex = -1;
+        } else {
+          GALLERY_PHOTOS.unshift({
+            src: reader.result,
+            cat,
+            title,
+            author
+          });
+        }
         uploadModal.classList.remove('open');
         renderGrid();
       };
