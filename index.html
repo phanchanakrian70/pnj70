@@ -893,6 +893,18 @@
     0%   { transform: translateX(100vw); }
     100% { transform: translateX(-100%); }
 }
+/* ปรับหน้าจอมือถือ ไม่กระทบ PC และ iPad */
+@media (max-width: 600px) {
+  .hero-shell {
+    align-items: flex-start;
+  }
+
+  .stage {
+    aspect-ratio: auto;
+    min-height: 100vh;
+    box-shadow: none;
+  }
+}
 </style>
 </head>
 <body>
