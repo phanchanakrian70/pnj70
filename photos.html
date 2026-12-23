@@ -636,6 +636,7 @@
     let filteredPhotos = [...GALLERY_PHOTOS];
     let currentIndex = 0;
     let isAdmin = false;
+    let allRosterEntries = [];
 
     const grid = document.getElementById('galleryGrid');
     const lightbox = document.getElementById('lightbox');
@@ -791,7 +792,6 @@
       commander: 'ผู้บังคับบัญชา'
     };
 
-    let allRosterEntries = [];
 
     function thaiDigitsToArabic(str) {
       return String(str ?? '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
@@ -927,8 +927,14 @@
           return;
         }
         const provider = new firebase.auth.GoogleAuthProvider();
-        firebase.auth().signInWithPopup(provider).catch(() => {
-          alert('ไม่สามารถเข้าสู่ระบบด้วย Google ได้ กรุณาเปิดผ่านเบราว์เซอร์ Chrome หรือ Safari');
+        firebase.auth().signInWithPopup(provider).catch((err) => {
+          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+            firebase.auth().signInWithRedirect(provider);
+          } else {
+            firebase.auth().signInWithRedirect(provider).catch(() => {
+              alert('ไม่สามารถเข้าสู่ระบบด้วย Google ได้: ' + (err && err.code ? err.code : 'กรุณาลองเปิดใน Chrome หรือ Safari'));
+            });
+          }
         });
       });
     }
