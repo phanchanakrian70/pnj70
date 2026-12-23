@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คลังภาพกิจกรรม พจน.๗๐ — ตัวอย่างแกลเลอรี Lightbox</title>
+  <title>คลังภาพกิจกรรม พจน.๗๐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -17,11 +17,7 @@
       --text-muted: #b0c0d8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans Thai', sans-serif;
@@ -36,10 +32,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(4, 16, 36, 0.9);
+      background: rgba(4, 16, 36, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(232, 207, 134, 0.28);
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -57,8 +53,8 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid rgba(232, 207, 134, 0.85);
@@ -89,7 +85,7 @@
     /* หัวข้อหน้า */
     .hero {
       text-align: center;
-      padding: 36px 20px 20px;
+      padding: 32px 20px 14px;
       max-width: 820px;
       margin: 0 auto;
     }
@@ -107,13 +103,16 @@
       font-size: 0.95rem;
     }
 
-    /* ปุ่มกรองหมวดหมู่ */
-    .filter-bar {
+    /* ปุ่มกรองหมวดหมู่ + ปุ่มอัปโหลด */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 10px;
       padding: 16px 20px 26px;
+      max-width: 1180px;
+      margin: 0 auto;
     }
 
     .filter-btn {
@@ -140,67 +139,192 @@
       font-weight: 600;
     }
 
-    /* ตารางรูปภาพ */
+    .upload-open-btn {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .upload-open-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    /* ตารางรูปภาพ (แยกส่วนรูปกับข้อความชัดเจน ไม่มีตัวหนังสือซ้อนกัน) */
     .gallery-grid {
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .photo-card {
-      position: relative;
+      display: flex;
+      flex-direction: column;
       border-radius: 14px;
       overflow: hidden;
-      background: var(--navy-mid);
-      border: 1px solid rgba(232, 207, 134, 0.28);
+      background: rgba(12, 35, 64, 0.85);
+      border: 1px solid rgba(232, 207, 134, 0.3);
       cursor: pointer;
-      aspect-ratio: 4 / 3;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .photo-card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 14px 32px rgba(232, 207, 134, 0.2);
+      box-shadow: 0 14px 32px rgba(232, 207, 134, 0.22);
     }
 
-    .photo-card img {
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #06142b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center;
       display: block;
-      transition: transform 0.4s ease;
+      transition: transform 0.35s ease;
     }
 
-    .photo-card:hover img {
-      transform: scale(1.06);
+    .photo-card:hover .photo-thumb img {
+      transform: scale(1.05);
     }
 
-    .photo-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 28px 14px 12px;
-      background: linear-gradient(to top, rgba(4, 16, 36, 0.92), transparent);
-      font-size: 0.9rem;
-      color: var(--text-main);
+    .photo-info {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid rgba(232, 207, 134, 0.16);
     }
 
     .photo-tag {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--gold);
-      margin-bottom: 2px;
+      font-weight: 500;
+    }
+
+    .photo-title {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.4;
     }
 
     .photo-author {
+      font-size: 0.8rem;
+      color: #b7c8e0;
+      margin-top: 2px;
+    }
+
+    /* หน้าต่างอัปโหลดรูปภาพ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(2, 8, 20, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #0a1d38;
+      border: 1px solid rgba(232, 207, 134, 0.5);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 207, 134, 0.35);
+      background: rgba(4, 16, 36, 0.85);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .form-hint {
       font-size: 0.76rem;
-      color: #c7d6ec;
-      margin-top: 3px;
-      opacity: 0.92;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: #fca5a5;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06142b;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
     }
 
     /* หน้าต่างขยายใหญ่เต็มจอ (Lightbox) */
@@ -260,16 +384,11 @@
       justify-content: center;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s ease;
-    }
-
-    .lb-icon-btn:hover {
-      background: rgba(232, 207, 134, 0.22);
     }
 
     .lb-img-wrap {
       max-width: 92vw;
-      max-height: 76vh;
+      max-height: 74vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -277,7 +396,7 @@
 
     .lb-img-wrap img {
       max-width: 92vw;
-      max-height: 76vh;
+      max-height: 74vh;
       border-radius: 10px;
       border: 1px solid rgba(232, 207, 134, 0.35);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
@@ -298,11 +417,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease;
-    }
-
-    .lb-nav:hover {
-      background: rgba(232, 207, 134, 0.25);
     }
 
     .lb-prev { left: 16px; }
@@ -341,7 +455,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><img src="go-banner.jpeg" alt="ทำเนียบรุ่น พันจ่านักเรียน ประจำปี 2570" class="brand-logo" /><span>คลังภาพกิจกรรม พจน.๗๐</span></div>
+    <div class="brand">
+      <img src="pnj-school-crest.png" alt="ตราโรงเรียนพันจ่า" class="brand-logo" />
+      <span>คลังภาพกิจกรรม พจน.๗๐</span>
+    </div>
     <a class="back-btn" href="index.html?skipPopup=1">← กลับหน้าแรก</a>
   </header>
 
@@ -350,14 +467,53 @@
     <p>คลิกที่รูปภาพเพื่อขยายเต็มจอ • รองรับการปัดซ้าย–ขวาบนมือถือ และปุ่มลูกศรบนคอมพิวเตอร์</p>
   </section>
 
-  <div class="filter-bar" id="filterBar">
+  <div class="toolbar">
     <button class="filter-btn active" data-cat="all">ทั้งหมด</button>
     <button class="filter-btn" data-cat="พิธีสำคัญ">พิธีสำคัญ</button>
     <button class="filter-btn" data-cat="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</button>
     <button class="filter-btn" data-cat="กิจกรรมรุ่น">กิจกรรมรุ่น</button>
+    <button class="upload-open-btn" id="openUploadBtn">+ อัปโหลดรูปภาพ</button>
   </div>
 
   <main class="gallery-grid" id="galleryGrid"></main>
+
+  <!-- Modal อัปโหลดรูปจากมือถือ/คอมพิวเตอร์ -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>อัปโหลดรูปภาพกิจกรรม</h2>
+        <button class="lb-icon-btn" id="closeUploadBtn" title="ปิด">✕</button>
+      </div>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="fileInput">เลือกรูปภาพจากเครื่อง/มือถือ</label>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" required />
+          <div class="form-hint">รองรับเฉพาะไฟล์ภาพ (.jpg, .png, .webp, .gif) บล็อกไฟล์ .php และไฟล์อันตรายอัตโนมัติ</div>
+        </div>
+        <div class="form-group">
+          <label for="catInput">หมวดหมู่</label>
+          <select id="catInput">
+            <option value="พิธีสำคัญ">พิธีสำคัญ</option>
+            <option value="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</option>
+            <option value="กิจกรรมรุ่น">กิจกรรมรุ่น</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="titleInput">ชื่อภาพ / คำอธิบาย</label>
+          <input type="text" id="titleInput" placeholder="เช่น พิธีเปิดหลักสูตร พจน.๗๐" maxlength="80" required />
+        </div>
+        <div class="form-group">
+          <label for="authorSearch">ชื่อผู้ลงรูป (ค้นหาหรือเลือกจากรายชื่อรุ่น พจน.๗๐)</label>
+          <input type="text" id="authorSearch" placeholder="🔍 พิมพ์เลขประจำตัว หรือ ชื่อ เพื่อกรองรายชื่อ..." style="margin-bottom:8px;" />
+          <select id="authorSelect" required>
+            <option value="">— กำลังโหลดรายชื่อรุ่น พจน.๗๐... —</option>
+          </select>
+        </div>
+        <div class="form-error" id="uploadError"></div>
+        <button type="submit" class="submit-btn">เพิ่มรูปเข้าแกลเลอรี</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Lightbox เต็มจอ -->
   <div class="lightbox" id="lightbox">
@@ -377,39 +533,22 @@
 
     <div class="lb-caption">
       <div class="title" id="lbTitle"></div>
-      <div class="author" id="lbAuthor"></div>
       <div class="hint">ปัดซ้าย–ขวา หรือกดปุ่มลูกศร ← → เพื่อเปลี่ยนรูป</div>
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    // สร้างภาพตัวอย่าง SVG (พอเอาไปใช้จริง เปลี่ยนเป็นชื่อไฟล์รูปของคุณ เช่น 'photos/img01.jpg' ได้เลย)
-    function makeSampleSvg(label, sub, c1, c2) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${c1}" />
-              <stop offset="100%" stop-color="${c2}" />
-            </linearGradient>
-          </defs>
-          <rect width="960" height="720" fill="url(#g)" />
-          <circle cx="480" cy="290" r="95" fill="none" stroke="#e8cf86" stroke-width="5" opacity="0.6" />
-          <text x="480" y="308" text-anchor="middle" font-size="68" fill="#e8cf86">⚓</text>
-          <text x="480" y="455" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="bold" fill="#f8e59d">${label}</text>
-          <text x="480" y="508" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#c7d6ec">${sub}</text>
-        </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    // ⭐ รายการรูปภาพทั้งหมด (เวลาจะใช้จริง แค่แก้ตรง src เป็นชื่อไฟล์รูป เช่น 'photos/01.jpg')
+    // รายการรูปภาพเริ่มต้น (ใช้ go-banner.jpeg เป็นภาพปกแต่ละกล่อง)
     const GALLERY_PHOTOS = [
-      { src: makeSampleSvg('พิธีเปิดหลักสูตร พจน.๗๐', 'ตัวอย่างรูปที่ 1 • พิธีสำคัญ', '#071b36', '#163d6e'), cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐', author: 'พ.จ.อ. ชัยณรงค์ นาคประสิทธิ์' },
-      { src: makeSampleSvg('ซักซ้อมรับประกาศนียบัตร', 'ตัวอย่างรูปที่ 2 • ซักซ้อมรับประกาศ', '#0c2340', '#1d4978'), cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร', author: 'ฝ่ายประชาสัมพันธ์ รุ่น ๗๐' },
-      { src: makeSampleSvg('กิจกรรมรวมรุ่นห้อง 1–4', 'ตัวอย่างรูปที่ 3 • กิจกรรมรุ่น', '#061930', '#13375e'), cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง', author: 'ตัวแทนห้อง ๑' },
-      { src: makeSampleSvg('พิธีถวายราชสักการะ', 'ตัวอย่างรูปที่ 4 • พิธีสำคัญ', '#081d38', '#1f456e'), cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ', author: 'ตัวแทนห้อง ๒' },
-      { src: makeSampleSvg('ซ้อมเดินแถวรับประกาศ', 'ตัวอย่างรูปที่ 5 • ซักซ้อมรับประกาศ', '#09203d', '#224f80'), cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ', author: 'ตัวแทนห้อง ๓' },
-      { src: makeSampleSvg('ภาพหมู่ความทรงจำ พจน.๗๐', 'ตัวอย่างรูปที่ 6 • กิจกรรมรุ่น', '#05152b', '#173e6b'), cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐', author: 'ตัวแทนห้อง ๔' }
+      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐' },
+      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร' },
+      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง' },
+      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ' },
+      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ' },
+      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐' }
     ];
 
     let activeCategory = 'all';
@@ -424,17 +563,29 @@
     const lbCounter = document.getElementById('lbCounter');
     const lbDownload = document.getElementById('lbDownload');
 
-    // ระบบความปลอดภัย: อนุญาตเฉพาะไฟล์รูปภาพที่ปลอดภัยเท่านั้น (บล็อก .php, .js, .html, .exe, .sh ฯลฯ)
+    // ระบบความปลอดภัย: อนุญาตเฉพาะไฟล์รูปภาพที่ปลอดภัย (บล็อก .php, .js, .html, .exe, .sh ฯลฯ)
     function isSafeImageSrc(src) {
       if (typeof src !== 'string') return false;
       const clean = src.trim().toLowerCase();
-      if (clean.startsWith('data:image/')) return true;
+      if (clean.startsWith('data:image/jpeg;') || clean.startsWith('data:image/png;') ||
+          clean.startsWith('data:image/webp;') || clean.startsWith('data:image/gif;')) {
+        return true;
+      }
       if (clean.startsWith('javascript:') || clean.startsWith('vbscript:')) return false;
-      // ตัด query string และ hash ออกก่อนตรวจนามสกุล
       const pathOnly = clean.split('?')[0].split('#')[0];
       const blocked = /\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i;
       if (blocked.test(pathOnly)) return false;
       return /\.(jpe?g|png|webp|gif|avif)$/i.test(pathOnly);
+    }
+
+    function isSafeUploadFile(file) {
+      if (!file) return false;
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+      const name = (file.name || '').toLowerCase();
+      const blocked = /\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i;
+      if (blocked.test(name)) return false;
+      const okExt = /\.(jpe?g|png|webp|gif)$/i.test(name);
+      return allowedTypes.includes(file.type) && okExt;
     }
 
     function escapeHtml(str) {
@@ -454,12 +605,13 @@
 
       grid.innerHTML = filteredPhotos.map((p, idx) => `
         <div class="photo-card" onclick="openLightbox(${idx})">
-          <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
-          <div class="photo-caption">
-            <div class="photo-tag">${escapeHtml(p.cat)}</div>
-            <div>${escapeHtml(p.title)}</div>
-            ${p.author ? `<div class="photo-author">โดย ${escapeHtml(p.author)}</div>` : ''}
+          <div class="photo-thumb">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
           </div>
+          <div class="photo-info">
+            <div class="photo-tag">${escapeHtml(p.cat)}</div>
+            <div class="photo-title">${escapeHtml(p.title)}</div>
+                      </div>
         </div>
       `).join('');
     }
@@ -481,8 +633,7 @@
       lbImg.src = p.src;
       lbImg.alt = p.title;
       lbTitle.textContent = p.title;
-      lbAuthor.textContent = p.author ? `โดย ${p.author}` : '';
-      lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
+            lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
       lbDownload.href = p.src;
     }
 
@@ -503,7 +654,6 @@
       if (e.target === lightbox) closeLightbox();
     });
 
-    // ปุ่มลูกศรคีย์บอร์ด
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
@@ -511,7 +661,6 @@
       if (e.key === 'ArrowRight') showNext();
     });
 
-    // รองรับการปัดซ้าย-ขวาบนมือถือ
     let touchStartX = 0;
     const touchArea = document.getElementById('lbTouchArea');
     touchArea.addEventListener('touchstart', (e) => {
@@ -519,19 +668,176 @@
     }, { passive: true });
     touchArea.addEventListener('touchend', (e) => {
       const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        diff > 0 ? showPrev() : showNext();
-      }
+      if (Math.abs(diff) > 45) diff > 0 ? showPrev() : showNext();
     }, { passive: true });
 
-    // ปุ่มกรองหมวดหมู่
+    // กรองหมวดหมู่
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeCategory = btn.dataset.cat;
-        renderGrid();
+    
+    // โหลดรายชื่อนักเรียน/ผู้บังคับบัญชาทั้งหมดจาก Firebase (เหมือนหน้าสมุดเยี่ยมรุ่น about.html)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+      authDomain: "pnj70-ceb3c.firebaseapp.com",
+      databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "pnj70-ceb3c",
+      storageBucket: "pnj70-ceb3c.firebasestorage.app",
+      messagingSenderId: "68600044676",
+      appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+      measurementId: "G-64TJ55CZP9"
+    };
+
+    if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const GROUP_LABELS = {
+      room1: 'ห้อง ๑',
+      room2: 'ห้อง ๒',
+      room3: 'ห้อง ๓',
+      room4: 'ห้อง ๔',
+      commander: 'ผู้บังคับบัญชา'
+    };
+
+    let allRosterEntries = [];
+
+    function thaiDigitsToArabic(str) {
+      return String(str ?? '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
+    }
+
+    function parseMemberNo(no) {
+      const n = parseInt(thaiDigitsToArabic(no).replace(/[^0-9]/g, ''), 10);
+      return Number.isFinite(n) ? n : 999999;
+    }
+
+    function renderAuthorOptions(filterText = '') {
+      const sel = document.getElementById('authorSelect');
+      if (!sel) return;
+      const q = filterText.trim().toLowerCase();
+      const byGroup = { room1: [], room2: [], room3: [], room4: [], commander: [] };
+
+      allRosterEntries.forEach(entry => {
+        if (!q || entry.searchText.includes(q)) {
+          byGroup[entry.group].push(entry);
+        }
       });
+
+      const groupsHtml = Object.keys(GROUP_LABELS).map(g => {
+        const list = byGroup[g];
+        if (!list.length) return '';
+        const opts = list.map(e =>
+          `<option value="${escapeHtml(e.label)}">${escapeHtml(e.display)}</option>`
+        ).join('');
+        return `<optgroup label="${GROUP_LABELS[g]} (${list.length} คน)">${opts}</optgroup>`;
+      }).join('');
+
+      sel.innerHTML = groupsHtml
+        ? `<option value="">— กรุณาเลือกชื่อผู้ลงรูป —</option>${groupsHtml}`
+        : `<option value="">— ไม่พบรายชื่อที่ค้นหา —</option>`;
+    }
+
+    function loadRosterFromFirebase() {
+      const sel = document.getElementById('authorSelect');
+      if (!sel || typeof firebase === 'undefined') return;
+      const db = firebase.database();
+      db.ref('allMembersData').once('value').then(snap => {
+        const raw = snap.val();
+        if (!raw) {
+          sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ —</option>';
+          return;
+        }
+        const items = Array.isArray(raw) ? raw : Object.values(raw);
+        const seenKeys = new Set();
+        const entries = [];
+
+        items.forEach(m => {
+          if (!m || !m.group || !GROUP_LABELS[m.group] || !m.name) return;
+          const cleanName = String(m.name).replace(/\s+/g, ' ').replace(/พ\.จ\.อ\.\s+/g, 'พ.จ.อ.').trim();
+          const noStr = thaiDigitsToArabic(m.no).trim();
+          const sortNo = parseMemberNo(m.no);
+          if (!cleanName || !noStr) return;
+
+          // กรองข้อมูลทดสอบตัวอย่างออก
+          if (m.group === 'room3' && (noStr === '01' || noStr === '1') && cleanName.includes('วิชัย กล้าหาญ')) return;
+          if (typeof m.photo === 'string' && m.photo.includes('flaticon.com')) return;
+
+          // กันหมายเลขซ้ำในห้องเดียวกัน
+          const dedupKey = `${m.group}:${sortNo}`;
+          if (sortNo !== 999999 && seenKeys.has(dedupKey)) return;
+          seenKeys.add(dedupKey);
+
+          const display = `${noStr} ${cleanName} (${GROUP_LABELS[m.group]})`;
+          entries.push({
+            group: m.group,
+            sortNo,
+            display,
+            label: `${cleanName} (${GROUP_LABELS[m.group]})`,
+            searchText: `${noStr} ${cleanName} ${GROUP_LABELS[m.group]}`.toLowerCase()
+          });
+        });
+
+        entries.sort((a, b) => a.sortNo - b.sortNo);
+        allRosterEntries = entries;
+        renderAuthorOptions();
+      }).catch(() => {
+        sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ (ตรวจสอบการเชื่อมต่อ) —</option>';
+      });
+    }
+
+    document.getElementById('authorSearch').addEventListener('input', (e) => {
+      renderAuthorOptions(e.target.value);
+    });
+
+    loadRosterFromFirebase();
+
+    renderGrid();
+      });
+    });
+
+    // ระบบอัปโหลดรูปภาพจากเครื่อง/มือถือ
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadError = document.getElementById('uploadError');
+    const uploadForm = document.getElementById('uploadForm');
+
+    document.getElementById('openUploadBtn').onclick = () => {
+      uploadError.style.display = 'none';
+      uploadForm.reset();
+      uploadModal.classList.add('open');
+    };
+    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
+    uploadModal.addEventListener('click', (e) => {
+      if (e.target === uploadModal) uploadModal.classList.remove('open');
+    });
+
+    uploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      uploadError.style.display = 'none';
+      const file = document.getElementById('fileInput').files[0];
+      const cat = document.getElementById('catInput').value;
+      const title = document.getElementById('titleInput').value.trim();
+      const author = document.getElementById('authorSelect').value.trim();
+
+      if (!isSafeUploadFile(file)) {
+        uploadError.textContent = 'ไม่อนุญาตไฟล์นี้! กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)';
+        uploadError.style.display = 'block';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        GALLERY_PHOTOS.unshift({
+          src: reader.result,
+          cat,
+          title,
+          author
+        });
+        uploadModal.classList.remove('open');
+        renderGrid();
+      };
+      reader.readAsDataURL(file);
     });
 
     renderGrid();
