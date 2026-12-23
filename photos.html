@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังภาพกิจกรรม พจน.๗๐ — ตัวอย่างแกลเลอรี Lightbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #041024;
+      --navy-mid: #0c2340;
+      --gold: #e8cf86;
+      --gold-dark: #c8a246;
+      --text-main: #f4f6fa;
+      --text-muted: #b0c0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      background: radial-gradient(circle at top, #102b4e 0%, var(--navy-deep) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* แถบด้านบน */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 16, 36, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 207, 134, 0.28);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(232, 207, 134, 0.85);
+      box-shadow: 0 0 10px rgba(232, 207, 134, 0.35);
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 134, 0.55);
+      background: rgba(12, 35, 64, 0.7);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(232, 207, 134, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* หัวข้อหน้า */
+    .hero {
+      text-align: center;
+      padding: 36px 20px 20px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-family: 'Prompt', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(232, 207, 134, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ปุ่มกรองหมวดหมู่ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px 26px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 134, 0.35);
+      background: rgba(12, 35, 64, 0.65);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06142b;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ตารางรูปภาพ */
+    .gallery-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--navy-mid);
+      border: 1px solid rgba(232, 207, 134, 0.28);
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(232, 207, 134, 0.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(4, 16, 36, 0.92), transparent);
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .photo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .photo-author {
+      font-size: 0.76rem;
+      color: #c7d6ec;
+      margin-top: 3px;
+      opacity: 0.92;
+    }
+
+    /* หน้าต่างขยายใหญ่เต็มจอ (Lightbox) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 8, 20, 0.96);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lb-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lb-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 134, 0.45);
+      background: rgba(12, 35, 64, 0.75);
+      color: var(--gold);
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .lb-icon-btn:hover {
+      background: rgba(232, 207, 134, 0.22);
+    }
+
+    .lb-img-wrap {
+      max-width: 92vw;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img-wrap img {
+      max-width: 92vw;
+      max-height: 76vh;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 207, 134, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 134, 0.45);
+      background: rgba(12, 35, 64, 0.8);
+      color: var(--gold);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .lb-nav:hover {
+      background: rgba(232, 207, 134, 0.25);
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-caption {
+      margin-top: 14px;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lb-caption .title {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .lb-caption .author {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .lb-caption .hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .lb-nav { width: 38px; height: 38px; font-size: 1.15rem; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="go-banner.jpeg" alt="ทำเนียบรุ่น พันจ่านักเรียน ประจำปี 2570" class="brand-logo" /><span>คลังภาพกิจกรรม พจน.๗๐</span></div>
+    <a class="back-btn" href="index.html?skipPopup=1">← กลับหน้าแรก</a>
+  </header>
+
+  <section class="hero">
+    <h1>แกลเลอรีภาพกิจกรรมรุ่น พจน.๗๐</h1>
+    <p>คลิกที่รูปภาพเพื่อขยายเต็มจอ • รองรับการปัดซ้าย–ขวาบนมือถือ และปุ่มลูกศรบนคอมพิวเตอร์</p>
+  </section>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-cat="all">ทั้งหมด</button>
+    <button class="filter-btn" data-cat="พิธีสำคัญ">พิธีสำคัญ</button>
+    <button class="filter-btn" data-cat="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</button>
+    <button class="filter-btn" data-cat="กิจกรรมรุ่น">กิจกรรมรุ่น</button>
+  </div>
+
+  <main class="gallery-grid" id="galleryGrid"></main>
+
+  <!-- Lightbox เต็มจอ -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-topbar">
+      <span id="lbCounter">1 / 6</span>
+      <div class="lb-actions">
+        <a id="lbDownload" class="lb-icon-btn" download title="ดาวน์โหลดรูป">⬇</a>
+        <button id="lbClose" class="lb-icon-btn" title="ปิด (Esc)">✕</button>
+      </div>
+    </div>
+
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
+    <div class="lb-img-wrap" id="lbTouchArea">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป">›</button>
+
+    <div class="lb-caption">
+      <div class="title" id="lbTitle"></div>
+      <div class="author" id="lbAuthor"></div>
+      <div class="hint">ปัดซ้าย–ขวา หรือกดปุ่มลูกศร ← → เพื่อเปลี่ยนรูป</div>
+    </div>
+  </div>
+
+  <script>
+    // สร้างภาพตัวอย่าง SVG (พอเอาไปใช้จริง เปลี่ยนเป็นชื่อไฟล์รูปของคุณ เช่น 'photos/img01.jpg' ได้เลย)
+    function makeSampleSvg(label, sub, c1, c2) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="960" height="720" fill="url(#g)" />
+          <circle cx="480" cy="290" r="95" fill="none" stroke="#e8cf86" stroke-width="5" opacity="0.6" />
+          <text x="480" y="308" text-anchor="middle" font-size="68" fill="#e8cf86">⚓</text>
+          <text x="480" y="455" text-anchor="middle" font-family="sans-serif" font-size="40" font-weight="bold" fill="#f8e59d">${label}</text>
+          <text x="480" y="508" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#c7d6ec">${sub}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // ⭐ รายการรูปภาพทั้งหมด (เวลาจะใช้จริง แค่แก้ตรง src เป็นชื่อไฟล์รูป เช่น 'photos/01.jpg')
+    const GALLERY_PHOTOS = [
+      { src: makeSampleSvg('พิธีเปิดหลักสูตร พจน.๗๐', 'ตัวอย่างรูปที่ 1 • พิธีสำคัญ', '#071b36', '#163d6e'), cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐', author: 'พ.จ.อ. ชัยณรงค์ นาคประสิทธิ์' },
+      { src: makeSampleSvg('ซักซ้อมรับประกาศนียบัตร', 'ตัวอย่างรูปที่ 2 • ซักซ้อมรับประกาศ', '#0c2340', '#1d4978'), cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร', author: 'ฝ่ายประชาสัมพันธ์ รุ่น ๗๐' },
+      { src: makeSampleSvg('กิจกรรมรวมรุ่นห้อง 1–4', 'ตัวอย่างรูปที่ 3 • กิจกรรมรุ่น', '#061930', '#13375e'), cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง', author: 'ตัวแทนห้อง ๑' },
+      { src: makeSampleSvg('พิธีถวายราชสักการะ', 'ตัวอย่างรูปที่ 4 • พิธีสำคัญ', '#081d38', '#1f456e'), cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ', author: 'ตัวแทนห้อง ๒' },
+      { src: makeSampleSvg('ซ้อมเดินแถวรับประกาศ', 'ตัวอย่างรูปที่ 5 • ซักซ้อมรับประกาศ', '#09203d', '#224f80'), cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ', author: 'ตัวแทนห้อง ๓' },
+      { src: makeSampleSvg('ภาพหมู่ความทรงจำ พจน.๗๐', 'ตัวอย่างรูปที่ 6 • กิจกรรมรุ่น', '#05152b', '#173e6b'), cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐', author: 'ตัวแทนห้อง ๔' }
+    ];
+
+    let activeCategory = 'all';
+    let filteredPhotos = [...GALLERY_PHOTOS];
+    let currentIndex = 0;
+
+    const grid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbAuthor = document.getElementById('lbAuthor');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbDownload = document.getElementById('lbDownload');
+
+    // ระบบความปลอดภัย: อนุญาตเฉพาะไฟล์รูปภาพที่ปลอดภัยเท่านั้น (บล็อก .php, .js, .html, .exe, .sh ฯลฯ)
+    function isSafeImageSrc(src) {
+      if (typeof src !== 'string') return false;
+      const clean = src.trim().toLowerCase();
+      if (clean.startsWith('data:image/')) return true;
+      if (clean.startsWith('javascript:') || clean.startsWith('vbscript:')) return false;
+      // ตัด query string และ hash ออกก่อนตรวจนามสกุล
+      const pathOnly = clean.split('?')[0].split('#')[0];
+      const blocked = /\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i;
+      if (blocked.test(pathOnly)) return false;
+      return /\.(jpe?g|png|webp|gif|avif)$/i.test(pathOnly);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderGrid() {
+      const safeList = GALLERY_PHOTOS.filter(p => isSafeImageSrc(p.src));
+      filteredPhotos = activeCategory === 'all'
+        ? safeList
+        : safeList.filter(p => p.cat === activeCategory);
+
+      grid.innerHTML = filteredPhotos.map((p, idx) => `
+        <div class="photo-card" onclick="openLightbox(${idx})">
+          <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+          <div class="photo-caption">
+            <div class="photo-tag">${escapeHtml(p.cat)}</div>
+            <div>${escapeHtml(p.title)}</div>
+            ${p.author ? `<div class="photo-author">โดย ${escapeHtml(p.author)}</div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      currentIndex = idx;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightbox() {
+      const p = filteredPhotos[currentIndex];
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbTitle.textContent = p.title;
+      lbAuthor.textContent = p.author ? `โดย ${p.author}` : '';
+      lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
+      lbDownload.href = p.src;
+    }
+
+    function showPrev() {
+      currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    function showNext() {
+      currentIndex = (currentIndex + 1) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick = showPrev;
+    document.getElementById('lbNext').onclick = showNext;
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // ปุ่มลูกศรคีย์บอร์ด
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    });
+
+    // รองรับการปัดซ้าย-ขวาบนมือถือ
+    let touchStartX = 0;
+    const touchArea = document.getElementById('lbTouchArea');
+    touchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    touchArea.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        diff > 0 ? showPrev() : showNext();
+      }
+    }, { passive: true });
+
+    // ปุ่มกรองหมวดหมู่
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
