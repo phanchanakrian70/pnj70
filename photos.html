@@ -839,49 +839,6 @@
       reader.readAsDataURL(file);
     });
 
-    // ระบบอัปโหลดรูปภาพจากเครื่อง/มือถือ
-    const uploadModal = document.getElementById('uploadModal');
-    const uploadError = document.getElementById('uploadError');
-    const uploadForm = document.getElementById('uploadForm');
-
-    document.getElementById('openUploadBtn').onclick = () => {
-      uploadError.style.display = 'none';
-      uploadForm.reset();
-      uploadModal.classList.add('open');
-    };
-    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
-    uploadModal.addEventListener('click', (e) => {
-      if (e.target === uploadModal) uploadModal.classList.remove('open');
-    });
-
-    uploadForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      uploadError.style.display = 'none';
-      const file = document.getElementById('fileInput').files[0];
-      const cat = document.getElementById('catInput').value;
-      const title = document.getElementById('titleInput').value.trim();
-      const author = document.getElementById('authorInput').value.trim();
-
-      if (!isSafeUploadFile(file)) {
-        uploadError.textContent = 'ไม่อนุญาตไฟล์นี้! กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)';
-        uploadError.style.display = 'block';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        GALLERY_PHOTOS.unshift({
-          src: reader.result,
-          cat,
-          title,
-          author
-        });
-        uploadModal.classList.remove('open');
-        renderGrid();
-      };
-      reader.readAsDataURL(file);
-    });
-
     renderGrid();
   </script>
 </body>
