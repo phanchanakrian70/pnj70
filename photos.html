@@ -503,8 +503,11 @@
           <input type="text" id="titleInput" placeholder="เช่น พิธีเปิดหลักสูตร พจน.๗๐" maxlength="80" required />
         </div>
         <div class="form-group">
-          <label for="authorInput">ชื่อผู้ลงรูป</label>
-          <input type="text" id="authorInput" placeholder="เช่น พ.จ.อ. ชัยณรงค์ นาคประสิทธิ์" maxlength="60" required />
+          <label for="authorSearch">ชื่อผู้ลงรูป (ค้นหาหรือเลือกจากรายชื่อรุ่น พจน.๗๐)</label>
+          <input type="text" id="authorSearch" placeholder="🔍 พิมพ์เลขประจำตัว หรือ ชื่อ เพื่อกรองรายชื่อ..." style="margin-bottom:8px;" />
+          <select id="authorSelect" required>
+            <option value="">— กำลังโหลดรายชื่อรุ่น พจน.๗๐... —</option>
+          </select>
         </div>
         <div class="form-error" id="uploadError"></div>
         <button type="submit" class="submit-btn">เพิ่มรูปเข้าแกลเลอรี</button>
@@ -530,20 +533,22 @@
 
     <div class="lb-caption">
       <div class="title" id="lbTitle"></div>
-      <div class="author" id="lbAuthor"></div>
       <div class="hint">ปัดซ้าย–ขวา หรือกดปุ่มลูกศร ← → เพื่อเปลี่ยนรูป</div>
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     // รายการรูปภาพเริ่มต้น (ใช้ go-banner.jpeg เป็นภาพปกแต่ละกล่อง)
     const GALLERY_PHOTOS = [
-      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐', author: 'พ.จ.อ. ชัยณรงค์ นาคประสิทธิ์' },
-      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร', author: 'ฝ่ายประชาสัมพันธ์ รุ่น ๗๐' },
-      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง', author: 'ตัวแทนห้อง ๑' },
-      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ', author: 'ตัวแทนห้อง ๒' },
-      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ', author: 'ตัวแทนห้อง ๓' },
-      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐', author: 'ตัวแทนห้อง ๔' }
+      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐' },
+      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร' },
+      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง' },
+      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ' },
+      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ' },
+      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐' }
     ];
 
     let activeCategory = 'all';
@@ -606,8 +611,7 @@
           <div class="photo-info">
             <div class="photo-tag">${escapeHtml(p.cat)}</div>
             <div class="photo-title">${escapeHtml(p.title)}</div>
-            ${p.author ? `<div class="photo-author">โดย ${escapeHtml(p.author)}</div>` : ''}
-          </div>
+                      </div>
         </div>
       `).join('');
     }
@@ -629,8 +633,7 @@
       lbImg.src = p.src;
       lbImg.alt = p.title;
       lbTitle.textContent = p.title;
-      lbAuthor.textContent = p.author ? `โดย ${p.author}` : '';
-      lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
+            lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
       lbDownload.href = p.src;
     }
 
@@ -674,8 +677,167 @@
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeCategory = btn.dataset.cat;
-        renderGrid();
+    
+    // โหลดรายชื่อนักเรียน/ผู้บังคับบัญชาทั้งหมดจาก Firebase (เหมือนหน้าสมุดเยี่ยมรุ่น about.html)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+      authDomain: "pnj70-ceb3c.firebaseapp.com",
+      databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "pnj70-ceb3c",
+      storageBucket: "pnj70-ceb3c.firebasestorage.app",
+      messagingSenderId: "68600044676",
+      appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+      measurementId: "G-64TJ55CZP9"
+    };
+
+    if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const GROUP_LABELS = {
+      room1: 'ห้อง ๑',
+      room2: 'ห้อง ๒',
+      room3: 'ห้อง ๓',
+      room4: 'ห้อง ๔',
+      commander: 'ผู้บังคับบัญชา'
+    };
+
+    let allRosterEntries = [];
+
+    function thaiDigitsToArabic(str) {
+      return String(str ?? '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
+    }
+
+    function parseMemberNo(no) {
+      const n = parseInt(thaiDigitsToArabic(no).replace(/[^0-9]/g, ''), 10);
+      return Number.isFinite(n) ? n : 999999;
+    }
+
+    function renderAuthorOptions(filterText = '') {
+      const sel = document.getElementById('authorSelect');
+      if (!sel) return;
+      const q = filterText.trim().toLowerCase();
+      const byGroup = { room1: [], room2: [], room3: [], room4: [], commander: [] };
+
+      allRosterEntries.forEach(entry => {
+        if (!q || entry.searchText.includes(q)) {
+          byGroup[entry.group].push(entry);
+        }
       });
+
+      const groupsHtml = Object.keys(GROUP_LABELS).map(g => {
+        const list = byGroup[g];
+        if (!list.length) return '';
+        const opts = list.map(e =>
+          `<option value="${escapeHtml(e.label)}">${escapeHtml(e.display)}</option>`
+        ).join('');
+        return `<optgroup label="${GROUP_LABELS[g]} (${list.length} คน)">${opts}</optgroup>`;
+      }).join('');
+
+      sel.innerHTML = groupsHtml
+        ? `<option value="">— กรุณาเลือกชื่อผู้ลงรูป —</option>${groupsHtml}`
+        : `<option value="">— ไม่พบรายชื่อที่ค้นหา —</option>`;
+    }
+
+    function loadRosterFromFirebase() {
+      const sel = document.getElementById('authorSelect');
+      if (!sel || typeof firebase === 'undefined') return;
+      const db = firebase.database();
+      db.ref('allMembersData').once('value').then(snap => {
+        const raw = snap.val();
+        if (!raw) {
+          sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ —</option>';
+          return;
+        }
+        const items = Array.isArray(raw) ? raw : Object.values(raw);
+        const seenKeys = new Set();
+        const entries = [];
+
+        items.forEach(m => {
+          if (!m || !m.group || !GROUP_LABELS[m.group] || !m.name) return;
+          const cleanName = String(m.name).replace(/\s+/g, ' ').replace(/พ\.จ\.อ\.\s+/g, 'พ.จ.อ.').trim();
+          const noStr = thaiDigitsToArabic(m.no).trim();
+          const sortNo = parseMemberNo(m.no);
+          if (!cleanName || !noStr) return;
+
+          // กรองข้อมูลทดสอบตัวอย่างออก
+          if (m.group === 'room3' && (noStr === '01' || noStr === '1') && cleanName.includes('วิชัย กล้าหาญ')) return;
+          if (typeof m.photo === 'string' && m.photo.includes('flaticon.com')) return;
+
+          // กันหมายเลขซ้ำในห้องเดียวกัน
+          const dedupKey = `${m.group}:${sortNo}`;
+          if (sortNo !== 999999 && seenKeys.has(dedupKey)) return;
+          seenKeys.add(dedupKey);
+
+          const display = `${noStr} ${cleanName} (${GROUP_LABELS[m.group]})`;
+          entries.push({
+            group: m.group,
+            sortNo,
+            display,
+            label: `${cleanName} (${GROUP_LABELS[m.group]})`,
+            searchText: `${noStr} ${cleanName} ${GROUP_LABELS[m.group]}`.toLowerCase()
+          });
+        });
+
+        entries.sort((a, b) => a.sortNo - b.sortNo);
+        allRosterEntries = entries;
+        renderAuthorOptions();
+      }).catch(() => {
+        sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ (ตรวจสอบการเชื่อมต่อ) —</option>';
+      });
+    }
+
+    document.getElementById('authorSearch').addEventListener('input', (e) => {
+      renderAuthorOptions(e.target.value);
+    });
+
+    loadRosterFromFirebase();
+
+    renderGrid();
+      });
+    });
+
+    // ระบบอัปโหลดรูปภาพจากเครื่อง/มือถือ
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadError = document.getElementById('uploadError');
+    const uploadForm = document.getElementById('uploadForm');
+
+    document.getElementById('openUploadBtn').onclick = () => {
+      uploadError.style.display = 'none';
+      uploadForm.reset();
+      uploadModal.classList.add('open');
+    };
+    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
+    uploadModal.addEventListener('click', (e) => {
+      if (e.target === uploadModal) uploadModal.classList.remove('open');
+    });
+
+    uploadForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      uploadError.style.display = 'none';
+      const file = document.getElementById('fileInput').files[0];
+      const cat = document.getElementById('catInput').value;
+      const title = document.getElementById('titleInput').value.trim();
+      const author = document.getElementById('authorSelect').value.trim();
+
+      if (!isSafeUploadFile(file)) {
+        uploadError.textContent = 'ไม่อนุญาตไฟล์นี้! กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)';
+        uploadError.style.display = 'block';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        GALLERY_PHOTOS.unshift({
+          src: reader.result,
+          cat,
+          title,
+          author
+        });
+        uploadModal.classList.remove('open');
+        renderGrid();
+      };
+      reader.readAsDataURL(file);
     });
 
     // ระบบอัปโหลดรูปภาพจากเครื่อง/มือถือ
