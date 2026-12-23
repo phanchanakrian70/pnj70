@@ -907,6 +907,14 @@
           (user.email && user.email.toLowerCase() === ADMIN_EMAIL)
         ));
         updateAdminUI();
+        if (user) {
+          loadRosterFromFirebase();
+        } else {
+          const sel = document.getElementById('authorSelect');
+          if (sel && !allRosterEntries.length) {
+            sel.innerHTML = '<option value="">— กรุณาเข้าสู่ระบบหน้าแรกก่อนเพื่อโหลดรายชื่อ —</option>';
+          }
+        }
       });
 
       adminAuthBtn.addEventListener('click', () => {
