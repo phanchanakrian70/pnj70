@@ -1189,11 +1189,7 @@
 
       countBadge.textContent = `${allWallPosts.length} ข้อความ`;
 
-      if (!currentAuthUser && !verifiedProfile) {
-        listEl.innerHTML = `<div class="wall-empty">เข้าสู่ระบบเพื่อดูข้อความในสมุดเยี่ยมรุ่นครับ</div>`;
-        return;
-      }
-
+ 
       if (!filtered.length) {
         listEl.innerHTML = `<div class="wall-empty">ยังไม่มีข้อความในหมวดนี้ — มาเป็นคนแรกที่ฝากข้อความทักทายเพื่อนร่วมรุ่นกันครับ!</div>`;
         return;
