@@ -40,6 +40,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -62,24 +63,38 @@
       flex-shrink: 0;
     }
 
-    .back-btn {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-btn, .back-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(232, 207, 134, 0.55);
-      background: rgba(12, 35, 64, 0.7);
+      border: 1px solid rgba(232, 207, 134, 0.5);
+      background: rgba(12, 35, 64, 0.75);
       color: var(--gold);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.86rem;
       font-weight: 500;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .back-btn:hover {
+    .admin-btn:hover, .back-btn:hover {
       background: rgba(232, 207, 134, 0.16);
       transform: translateY(-1px);
+    }
+
+    .admin-btn.is-admin {
+      background: linear-gradient(135deg, rgba(232, 207, 134, 0.25), rgba(200, 162, 70, 0.2));
+      border-color: var(--gold);
     }
 
     /* หัวข้อหน้า */
@@ -103,7 +118,7 @@
       font-size: 0.95rem;
     }
 
-    /* ปุ่มกรองหมวดหมู่ + ปุ่มอัปโหลด */
+    /* ปุ่มกรองหมวดหมู่ */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -127,11 +142,7 @@
       transition: all 0.2s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
+    .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
     .filter-btn.active {
       background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
       color: #06142b;
@@ -139,32 +150,13 @@
       font-weight: 600;
     }
 
-    .upload-open-btn {
-      padding: 8px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #fff;
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .upload-open-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
-    }
-
-    /* ตารางรูปภาพ (แยกส่วนรูปกับข้อความชัดเจน ไม่มีตัวหนังสือซ้อนกัน) */
+    /* ตารางอัลบั้ม */
     .gallery-grid {
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 20px;
     }
 
@@ -187,6 +179,7 @@
     }
 
     .photo-thumb {
+      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
@@ -205,8 +198,19 @@
       transition: transform 0.35s ease;
     }
 
-    .photo-card:hover .photo-thumb img {
-      transform: scale(1.05);
+    .photo-card:hover .photo-thumb img { transform: scale(1.04); }
+
+    .count-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(4, 16, 36, 0.86);
+      border: 1px solid rgba(232, 207, 134, 0.65);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 600;
     }
 
     .photo-info {
@@ -217,268 +221,8 @@
       border-top: 1px solid rgba(232, 207, 134, 0.16);
     }
 
-    .photo-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    .photo-title {
-      font-size: 0.95rem;
-      color: var(--text-main);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-
-    .photo-author {
-      font-size: 0.8rem;
-      color: #b7c8e0;
-      margin-top: 2px;
-    }
-
-    /* หน้าต่างอัปโหลดรูปภาพ */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      background: rgba(2, 8, 20, 0.85);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: #0a1d38;
-      border: 1px solid rgba(232, 207, 134, 0.5);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .modal-header h2 {
-      font-family: 'Prompt', sans-serif;
-      font-size: 1.15rem;
-      color: var(--gold);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(232, 207, 134, 0.35);
-      background: rgba(4, 16, 36, 0.85);
-      color: var(--text-main);
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-size: 0.92rem;
-    }
-
-    .form-hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .form-error {
-      font-size: 0.82rem;
-      color: #fca5a5;
-      margin-top: 8px;
-      display: none;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #06142b;
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    /* หน้าต่างขยายใหญ่เต็มจอ (Lightbox) */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(2, 8, 20, 0.96);
-      backdrop-filter: blur(8px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      user-select: none;
-    }
-
-    .lightbox.open {
-      display: flex;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .lb-topbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--gold);
-      font-size: 0.95rem;
-    }
-
-    .lb-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lb-icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid rgba(232, 207, 134, 0.45);
-      background: rgba(12, 35, 64, 0.75);
-      color: var(--gold);
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .lb-img-wrap {
-      max-width: 92vw;
-      max-height: 74vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lb-img-wrap img {
-      max-width: 92vw;
-      max-height: 74vh;
-      border-radius: 10px;
-      border: 1px solid rgba(232, 207, 134, 0.35);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1px solid rgba(232, 207, 134, 0.45);
-      background: rgba(12, 35, 64, 0.8);
-      color: var(--gold);
-      font-size: 1.4rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lb-prev { left: 16px; }
-    .lb-next { right: 16px; }
-
-    .lb-caption {
-      margin-top: 14px;
-      text-align: center;
-      max-width: 720px;
-    }
-
-    .lb-caption .title {
-      font-size: 1rem;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .lb-caption .author {
-      font-size: 0.85rem;
-      color: var(--gold);
-      margin-top: 4px;
-    }
-
-    .lb-caption .hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    @media (max-width: 600px) {
-      .lb-nav { width: 38px; height: 38px; font-size: 1.15rem; }
-      .lb-prev { left: 8px; }
-      .lb-next { right: 8px; }
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .admin-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(232, 207, 134, 0.5);
-      background: rgba(12, 35, 64, 0.75);
-      color: var(--gold);
-      font-family: 'Noto Sans Thai', sans-serif;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .admin-btn.is-admin {
-      background: linear-gradient(135deg, rgba(232, 207, 134, 0.25), rgba(200, 162, 70, 0.2));
-      border-color: var(--gold);
-    }
+    .photo-tag { font-size: 0.75rem; color: var(--gold); font-weight: 500; }
+    .photo-title { font-size: 0.95rem; color: var(--text-main); font-weight: 500; line-height: 1.4; }
 
     .card-admin-bar {
       display: flex;
@@ -500,9 +244,210 @@
       cursor: pointer;
     }
 
-    .card-act-btn.del {
-      border-color: rgba(248, 113, 113, 0.55);
-      color: #fca5a5;
+    .card-act-btn.del { border-color: rgba(248, 113, 113, 0.55); color: #fca5a5; }
+
+    /* หน้าแกลเลอรีย่อยประจำอัลบั้ม */
+    .album-view {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: none;
+    }
+
+    .album-view.open { display: block; }
+
+    .album-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      margin: 22px 0 20px;
+      border-radius: 14px;
+      background: rgba(12, 35, 64, 0.78);
+      border: 1px solid rgba(232, 207, 134, 0.35);
+    }
+
+    .album-header-title h2 {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .album-header-title span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .add-photo-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .album-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      border-radius: 14px;
+      border: 1px dashed rgba(232, 207, 134, 0.35);
+      background: rgba(12, 35, 64, 0.4);
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(2, 8, 20, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0a1d38;
+      border: 1px solid rgba(232, 207, 134, 0.5);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .modal-header h2 {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.12rem;
+      color: var(--gold);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--gold); margin-bottom: 6px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 207, 134, 0.35);
+      background: rgba(4, 16, 36, 0.85);
+      color: var(--text-main);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .form-hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+    .form-error { font-size: 0.82rem; color: #fca5a5; margin-top: 8px; display: none; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #06142b;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 8, 20, 0.96);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--gold);
+    }
+
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
+
+    .lb-icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 134, 0.45);
+      background: rgba(12, 35, 64, 0.75);
+      color: var(--gold);
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .lb-img-wrap { max-width: 92vw; max-height: 74vh; display: flex; align-items: center; justify-content: center; }
+    .lb-img-wrap img { max-width: 92vw; max-height: 74vh; border-radius: 10px; border: 1px solid rgba(232, 207, 134, 0.35); }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 134, 0.45);
+      background: rgba(12, 35, 64, 0.8);
+      color: var(--gold);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    .lb-caption { margin-top: 14px; text-align: center; max-width: 720px; }
+    .lb-caption .title { font-size: 1rem; color: var(--text-main); font-weight: 500; }
+    .lb-caption .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+    @media (max-width: 600px) {
+      .lb-nav { width: 38px; height: 38px; font-size: 1.15rem; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
     }
   </style>
 </head>
@@ -519,76 +464,82 @@
     </div>
   </header>
 
-  <section class="hero">
-    <h1>แกลเลอรีภาพกิจกรรมรุ่น พจน.๗๐</h1>
-    <p>คลิกที่รูปภาพเพื่อขยายเต็มจอ • รองรับการปัดซ้าย–ขวาบนมือถือ และปุ่มลูกศรบนคอมพิวเตอร์</p>
-  </section>
+  <!-- มุมมองที่ 1: หน้ารวมอัลบั้มทั้งหมด -->
+  <div id="albumsHomeView">
+    <section class="hero">
+      <h1>แกลเลอรีภาพกิจกรรมรุ่น พจน.๗๐</h1>
+      <p>คลิกเลือกอัลบั้มเพื่อเข้าไปดูและเพิ่มรูปภาพหลายๆ รูปในหมวดนั้นๆ ได้เลย</p>
+    </section>
 
-  <div class="toolbar">
-    <button class="filter-btn active" data-cat="all">ทั้งหมด</button>
-    <button class="filter-btn" data-cat="พิธีสำคัญ">พิธีสำคัญ</button>
-    <button class="filter-btn" data-cat="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</button>
-    <button class="filter-btn" data-cat="กิจกรรมรุ่น">กิจกรรมรุ่น</button>
+    <div class="toolbar">
+      <button class="filter-btn active" data-cat="all">ทั้งหมด</button>
+      <button class="filter-btn" data-cat="พิธีสำคัญ">พิธีสำคัญ</button>
+      <button class="filter-btn" data-cat="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</button>
+      <button class="filter-btn" data-cat="กิจกรรมรุ่น">กิจกรรมรุ่น</button>
+    </div>
+
+    <main class="gallery-grid" id="galleryGrid"></main>
   </div>
 
-  <main class="gallery-grid" id="galleryGrid"></main>
+  <!-- มุมมองที่ 2: แกลเลอรีย่อยภายในอัลบั้มที่เลือก -->
+  <section class="album-view" id="albumView">
+    <div class="album-header-bar">
+      <div class="album-header-title">
+        <button type="button" class="back-btn" id="backToAlbumsBtn" style="margin-bottom:8px;">← กลับหน้ารวมอัลบั้ม</button>
+        <h2 id="albumViewTitle"></h2>
+        <span id="albumViewMeta"></span>
+      </div>
+      <button type="button" class="add-photo-btn" id="addPhotoToAlbumBtn">+ เพิ่มรูปในอัลบั้มนี้</button>
+    </div>
+    <div class="gallery-grid" id="albumPhotosGrid" style="padding:0;"></div>
+  </section>
 
-  <!-- Modal อัปโหลดรูปจากมือถือ/คอมพิวเตอร์ -->
+  <!-- Modal อัปโหลดรูป (เลือกได้หลายรูปพร้อมกัน) -->
   <div class="modal-overlay" id="uploadModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>อัปโหลดรูปภาพกิจกรรม</h2>
+        <h2>เพิ่มรูปเข้าอัลบั้ม</h2>
         <button class="lb-icon-btn" id="closeUploadBtn" title="ปิด">✕</button>
       </div>
       <form id="uploadForm">
         <div class="form-group">
-          <label for="fileInput">เลือกรูปภาพจากเครื่อง/มือถือ</label>
-          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" required />
+          <label for="fileInput">เลือกรูปภาพ (เลือกได้หลายรูปพร้อมกัน)</label>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" multiple required />
           <div class="form-hint">รองรับเฉพาะไฟล์ภาพ (.jpg, .png, .webp, .gif) บล็อกไฟล์ .php และไฟล์อันตรายอัตโนมัติ</div>
         </div>
         <div class="form-group">
-          <label for="catInput">หมวดหมู่</label>
-          <select id="catInput">
-            <option value="พิธีสำคัญ">พิธีสำคัญ</option>
-            <option value="ซักซ้อมรับประกาศ">ซักซ้อมรับประกาศ</option>
-            <option value="กิจกรรมรุ่น">กิจกรรมรุ่น</option>
-          </select>
+          <label for="titleInput">คำอธิบายภาพ (ไม่บังคับ)</label>
+          <input type="text" id="titleInput" placeholder="เช่น บรรยากาศช่วงเช้า" maxlength="80" />
         </div>
         <div class="form-group">
-          <label for="titleInput">ชื่อภาพ / คำอธิบาย</label>
-          <input type="text" id="titleInput" placeholder="เช่น พิธีเปิดหลักสูตร พจน.๗๐" maxlength="80" required />
-        </div>
-        <div class="form-group">
-          <label for="authorSearch">ชื่อผู้ลงรูป (ค้นหาหรือเลือกจากรายชื่อรุ่น พจน.๗๐)</label>
+          <label for="authorSearch">ชื่อผู้ลงรูป (บันทึกหลังบ้านเฉพาะแอดมินเห็น)</label>
           <input type="text" id="authorSearch" placeholder="🔍 พิมพ์เลขประจำตัว หรือ ชื่อ เพื่อกรองรายชื่อ..." style="margin-bottom:8px;" />
           <select id="authorSelect" required>
-            <option value="">— กำลังโหลดรายชื่อรุ่น พจน.๗๐... —</option>
+            <option value="">— กรุณาเข้าสู่ระบบหน้าแรกก่อนเพื่อโหลดรายชื่อ —</option>
           </select>
         </div>
         <div class="form-error" id="uploadError"></div>
-        <button type="submit" class="submit-btn">เพิ่มรูปเข้าแกลเลอรี</button>
+        <button type="submit" class="submit-btn">เพิ่มรูปเข้าอัลบั้มนี้</button>
       </form>
     </div>
   </div>
 
-
-
   <!-- Modal หลังบ้านดูรายชื่อผู้ลงรูป (เฉพาะแอดมิน) -->
   <div class="modal-overlay" id="adminLogModal">
-    <div class="modal-card" style="max-width:680px;max-height:82vh;overflow:auto;">
+    <div class="modal-card" style="max-width:740px;">
       <div class="modal-header">
-        <h2>📋 รายชื่อผู้ลงรูปภาพ (เฉพาะแอดมิน)</h2>
+        <h2>📋 รายชื่อผู้ลงรูปภาพทั้งหมด (เฉพาะแอดมิน)</h2>
         <button class="lb-icon-btn" id="closeLogBtn" title="ปิด">✕</button>
       </div>
-      <div id="adminLogBody" style="font-size:0.88rem;color:#e6eef8;"></div>
+      <div id="adminLogBody" style="font-size:0.86rem;color:#e6eef8;"></div>
     </div>
   </div>
 
-  <!-- Modal แก้ไขรูปภาพ (เฉพาะแอดมิน) -->
+  <!-- Modal แก้ไขอัลบั้ม (เฉพาะแอดมิน) -->
   <div class="modal-overlay" id="editModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>แก้ไขข้อมูลรูปภาพ (แอดมิน)</h2>
+        <h2>แก้ไขชื่อ/หมวดหมู่อัลบั้ม (แอดมิน)</h2>
         <button class="lb-icon-btn" id="closeEditBtn" title="ปิด">✕</button>
       </div>
       <form id="editForm">
@@ -601,7 +552,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label for="editTitleInput">ชื่อภาพ / คำอธิบาย</label>
+          <label for="editTitleInput">ชื่ออัลบั้ม</label>
           <input type="text" id="editTitleInput" maxlength="80" required />
         </div>
         <button type="submit" class="submit-btn">บันทึกการแก้ไข</button>
@@ -612,19 +563,17 @@
   <!-- Lightbox เต็มจอ -->
   <div class="lightbox" id="lightbox">
     <div class="lb-topbar">
-      <span id="lbCounter">1 / 6</span>
+      <span id="lbCounter">1 / 1</span>
       <div class="lb-actions">
         <a id="lbDownload" class="lb-icon-btn" download title="ดาวน์โหลดรูป">⬇</a>
         <button id="lbClose" class="lb-icon-btn" title="ปิด (Esc)">✕</button>
       </div>
     </div>
-
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
     <div class="lb-img-wrap" id="lbTouchArea">
       <img id="lbImg" src="" alt="" />
     </div>
     <button class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป">›</button>
-
     <div class="lb-caption">
       <div class="title" id="lbTitle"></div>
       <div class="hint">ปัดซ้าย–ขวา หรือกดปุ่มลูกศร ← → เพื่อเปลี่ยนรูป</div>
@@ -635,151 +584,16 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    // รายการรูปภาพเริ่มต้น (ใช้ go-banner.jpeg เป็นภาพปกแต่ละกล่อง)
-    const GALLERY_PHOTOS = [
-      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐' },
-      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซักซ้อมรับประกาศนียบัตร' },
-      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมรุ่น พจน.๗๐ ทั้ง 4 ห้อง' },
-      { src: 'go-banner.jpeg', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ' },
-      { src: 'go-banner.jpeg', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ' },
-      { src: 'go-banner.jpeg', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐' }
-    ];
+    const ADMIN_EMAIL = 'nuynavyseal703@gmail.com';
+    const ADMIN_UID = 'oMYgJDeWl1UJYD8YvpPnp87p4qD2';
+    const GROUP_LABELS = {
+      room1: 'ห้อง ๑',
+      room2: 'ห้อง ๒',
+      room3: 'ห้อง ๓',
+      room4: 'ห้อง ๔',
+      commander: 'ผู้บังคับบัญชา'
+    };
 
-    let activeCategory = 'all';
-    let filteredPhotos = [...GALLERY_PHOTOS];
-    let currentIndex = 0;
-    let isAdmin = false;
-    let allRosterEntries = [];
-
-    const grid = document.getElementById('galleryGrid');
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbTitle = document.getElementById('lbTitle');
-    const lbCounter = document.getElementById('lbCounter');
-    const lbDownload = document.getElementById('lbDownload');
-
-    // ระบบความปลอดภัย: อนุญาตเฉพาะไฟล์รูปภาพที่ปลอดภัย (บล็อก .php, .js, .html, .exe, .sh ฯลฯ)
-    function isSafeImageSrc(src) {
-      if (typeof src !== 'string') return false;
-      const clean = src.trim().toLowerCase();
-      if (clean.startsWith('data:image/jpeg;') || clean.startsWith('data:image/png;') ||
-          clean.startsWith('data:image/webp;') || clean.startsWith('data:image/gif;')) {
-        return true;
-      }
-      if (clean.startsWith('javascript:') || clean.startsWith('vbscript:')) return false;
-      const pathOnly = clean.split('?')[0].split('#')[0];
-      const blocked = /\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i;
-      if (blocked.test(pathOnly)) return false;
-      return /\.(jpe?g|png|webp|gif|avif)$/i.test(pathOnly);
-    }
-
-    function isSafeUploadFile(file) {
-      if (!file) return false;
-      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-      const name = (file.name || '').toLowerCase();
-      const blocked = /\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i;
-      if (blocked.test(name)) return false;
-      const okExt = /\.(jpe?g|png|webp|gif)$/i.test(name);
-      return allowedTypes.includes(file.type) && okExt;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderGrid() {
-      const safeList = GALLERY_PHOTOS.filter(p => isSafeImageSrc(p.src));
-      filteredPhotos = activeCategory === 'all'
-        ? safeList
-        : safeList.filter(p => p.cat === activeCategory);
-
-      grid.innerHTML = filteredPhotos.map((p, idx) => `
-        <div class="photo-card" onclick="handleCardClick(${idx})">
-          <div class="photo-thumb">
-            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" />
-          </div>
-          <div class="photo-info">
-            <div class="photo-tag">${escapeHtml(p.cat)}</div>
-            <div class="photo-title">${escapeHtml(p.title)}</div>
-            ${isAdmin ? `
-              <div class="card-admin-bar" onclick="event.stopPropagation()">
-                <button type="button" class="card-act-btn" onclick="openEditModal(${idx})">✏️ แก้ไข</button>
-                <button type="button" class="card-act-btn del" onclick="deletePhoto(${idx})">🗑️ ลบ</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openLightbox(idx) {
-      currentIndex = idx;
-      updateLightbox();
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-
-    function updateLightbox() {
-      const p = filteredPhotos[currentIndex];
-      lbImg.src = p.src;
-      lbImg.alt = p.title;
-      lbTitle.textContent = p.title;
-            lbCounter.textContent = `${currentIndex + 1} / ${filteredPhotos.length}`;
-      lbDownload.href = p.src;
-    }
-
-    function showPrev() {
-      currentIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
-      updateLightbox();
-    }
-
-    function showNext() {
-      currentIndex = (currentIndex + 1) % filteredPhotos.length;
-      updateLightbox();
-    }
-
-    document.getElementById('lbClose').onclick = closeLightbox;
-    document.getElementById('lbPrev').onclick = showPrev;
-    document.getElementById('lbNext').onclick = showNext;
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
-    });
-
-    let touchStartX = 0;
-    const touchArea = document.getElementById('lbTouchArea');
-    touchArea.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    touchArea.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) diff > 0 ? showPrev() : showNext();
-    }, { passive: true });
-
-    // กรองหมวดหมู่
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.dataset.cat;
-    
-    // โหลดรายชื่อนักเรียน/ผู้บังคับบัญชาทั้งหมดจาก Firebase (เหมือนหน้าสมุดเยี่ยมรุ่น about.html)
     const firebaseConfig = {
       apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
       authDomain: "pnj70-ceb3c.firebaseapp.com",
@@ -797,14 +611,48 @@
       }
     } catch (e) {}
 
-    const GROUP_LABELS = {
-      room1: 'ห้อง ๑',
-      room2: 'ห้อง ๒',
-      room3: 'ห้อง ๓',
-      room4: 'ห้อง ๔',
-      commander: 'ผู้บังคับบัญชา'
-    };
+    // โครงสร้างอัลบั้ม: แต่ละอัลบั้มเก็บ array ของรูปภาพ (photos) ได้ไม่จำกัด
+    const ALBUMS = [
+      { id: 'alb1', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb2', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซ้อมรับประกาศ', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb3', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมกลุ่มงานเลี้ยงและสันทนาการ', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb4', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb5', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb6', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐', cover: 'go-banner.jpeg', photos: [] }
+    ];
 
+    let activeCategory = 'all';
+    let filteredAlbums = [...ALBUMS];
+    let currentAlbum = null;
+    let currentLightboxIndex = 0;
+    let editingAlbum = null;
+    let isAdmin = false;
+    let allRosterEntries = [];
+
+    function isSafeImageSrc(src) {
+      if (typeof src !== 'string') return false;
+      const clean = src.trim().toLowerCase();
+      if (clean.startsWith('data:image/jpeg;') || clean.startsWith('data:image/png;') ||
+          clean.startsWith('data:image/webp;') || clean.startsWith('data:image/gif;')) return true;
+      if (clean.startsWith('javascript:') || clean.startsWith('vbscript:')) return false;
+      const pathOnly = clean.split('?')[0].split('#')[0];
+      if (/\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i.test(pathOnly)) return false;
+      return /\.(jpe?g|png|webp|gif|avif)$/i.test(pathOnly);
+    }
+
+    function isSafeUploadFile(file) {
+      if (!file) return false;
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+      const name = (file.name || '').toLowerCase();
+      if (/\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i.test(name)) return false;
+      return allowedTypes.includes(file.type) && /\.(jpe?g|png|webp|gif)$/i.test(name);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
 
     function thaiDigitsToArabic(str) {
       return String(str ?? '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d));
@@ -815,296 +663,358 @@
       return Number.isFinite(n) ? n : 999999;
     }
 
+    // แสดงหน้ารวมอัลบั้ม
+    function renderAlbums() {
+      const grid = document.getElementById('galleryGrid');
+      filteredAlbums = activeCategory === 'all' ? [...ALBUMS] : ALBUMS.filter(a => a.cat === activeCategory);
+      grid.innerHTML = filteredAlbums.map((a) => {
+        const coverSrc = a.cover;
+        return `
+          <div class="photo-card" onclick="openAlbum('${a.id}')">
+            <div class="photo-thumb">
+              <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(a.title)}" loading="lazy" />
+              <span class="count-badge">${a.photos.length} รูป</span>
+            </div>
+            <div class="photo-info">
+              <div class="photo-tag">${escapeHtml(a.cat)}</div>
+              <div class="photo-title">${escapeHtml(a.title)}</div>
+              ${isAdmin ? `
+                <div class="card-admin-bar" onclick="event.stopPropagation()">
+                  <button type="button" class="card-act-btn" onclick="openEditAlbum('${a.id}')">✏️ แก้ไข</button>
+                  <button type="button" class="card-act-btn del" onclick="deleteAlbum('${a.id}')">🗑️ ลบ</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // เปิดหน้าแกลเลอรีย่อยของอัลบั้มที่เลือก
+    function openAlbum(albumId) {
+      const album = ALBUMS.find(a => a.id === albumId);
+      if (!album) return;
+      currentAlbum = album;
+      document.getElementById('albumsHomeView').style.display = 'none';
+      document.getElementById('albumView').classList.add('open');
+      renderAlbumPhotos();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToAlbums() {
+      currentAlbum = null;
+      document.getElementById('albumView').classList.remove('open');
+      document.getElementById('albumsHomeView').style.display = 'block';
+      renderAlbums();
+    }
+
+    function renderAlbumPhotos() {
+      if (!currentAlbum) return;
+      document.getElementById('albumViewTitle').textContent = currentAlbum.title;
+      document.getElementById('albumViewMeta').textContent = `${currentAlbum.cat} • ทั้งหมด ${currentAlbum.photos.length} รูป`;
+      const grid = document.getElementById('albumPhotosGrid');
+
+      if (!currentAlbum.photos.length) {
+        grid.innerHTML = `<div class="album-empty">ยังไม่มีรูปภาพในอัลบั้มนี้<br/>กดปุ่ม <strong>+ เพิ่มรูปในอัลบั้มนี้</strong> ด้านบนขวาเพื่อเริ่มต้นได้เลยครับ</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentAlbum.photos.map((p, idx) => `
+        <div class="photo-card" onclick="openLightbox(${idx})">
+          <div class="photo-thumb">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title || currentAlbum.title)}" loading="lazy" />
+          </div>
+          <div class="photo-info">
+            <div class="photo-title">${escapeHtml(p.title || currentAlbum.title)}</div>
+            ${isAdmin ? `
+              <div class="card-admin-bar" onclick="event.stopPropagation()">
+                <button type="button" class="card-act-btn del" onclick="deletePhotoInAlbum(${idx})">🗑️ ลบรูปนี้</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    // Lightbox เต็มจอสำหรับรูปภายในอัลบั้มที่เปิดอยู่
+    const lightbox = document.getElementById('lightbox');
+    function openLightbox(idx) {
+      if (!currentAlbum || !currentAlbum.photos.length) return;
+      currentLightboxIndex = idx;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+    function updateLightbox() {
+      const p = currentAlbum.photos[currentLightboxIndex];
+      document.getElementById('lbImg').src = p.src;
+      document.getElementById('lbTitle').textContent = p.title || currentAlbum.title;
+      document.getElementById('lbCounter').textContent = `${currentLightboxIndex + 1} / ${currentAlbum.photos.length}`;
+      document.getElementById('lbDownload').href = p.src;
+    }
+    function showPrev() {
+      if (!currentAlbum) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentAlbum.photos.length) % currentAlbum.photos.length;
+      updateLightbox();
+    }
+    function showNext() {
+      if (!currentAlbum) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentAlbum.photos.length;
+      updateLightbox();
+    }
+
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick = showPrev;
+    document.getElementById('lbNext').onclick = showNext;
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    });
+    let touchStartX = 0;
+    document.getElementById('lbTouchArea').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.getElementById('lbTouchArea').addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) diff > 0 ? showPrev() : showNext();
+    }, { passive: true });
+
+    // กรองหมวดหมู่
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderAlbums();
+      });
+    });
+
+    document.getElementById('backToAlbumsBtn').onclick = backToAlbums;
+
+    // ระบบอัปโหลดรูปเข้าอัลบั้ม (รองรับหลายไฟล์พร้อมกัน)
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadForm = document.getElementById('uploadForm');
+    const uploadError = document.getElementById('uploadError');
+
+    document.getElementById('addPhotoToAlbumBtn').onclick = () => {
+      if (!currentAlbum) return;
+      uploadError.style.display = 'none';
+      uploadForm.reset();
+      if (allRosterEntries.length) renderAuthorOptions('');
+      uploadModal.classList.add('open');
+    };
+    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
+    uploadModal.addEventListener('click', e => { if (e.target === uploadModal) uploadModal.classList.remove('open'); });
+
+    uploadForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!currentAlbum) return;
+      uploadError.style.display = 'none';
+      const files = Array.from(document.getElementById('fileInput').files || []);
+      const title = document.getElementById('titleInput').value.trim();
+      const author = document.getElementById('authorSelect').value.trim();
+
+      if (!files.length) return;
+      for (const f of files) {
+        if (!isSafeUploadFile(f)) {
+          uploadError.textContent = `ไม่อนุญาตไฟล์ "${f.name}" กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)`;
+          uploadError.style.display = 'block';
+          return;
+        }
+      }
+
+      const nowStr = new Date().toLocaleString('th-TH');
+      const curEmail = (typeof firebase !== 'undefined' && firebase.auth().currentUser) ? (firebase.auth().currentUser.email || '') : '';
+      let done = 0;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          currentAlbum.photos.push({
+            src: reader.result,
+            title: title || currentAlbum.title,
+            author,
+            uploadedByEmail: curEmail,
+            uploadedAt: nowStr
+          });
+          done++;
+          if (done === files.length) {
+            uploadModal.classList.remove('open');
+            renderAlbumPhotos();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // สิทธิ์แอดมิน (แก้ไขอัลบั้ม / ลบอัลบั้ม / ลบรูป / ดูรายชื่อผู้ลงรูปหลังบ้าน)
+    const adminAuthBtn = document.getElementById('adminAuthBtn');
+    const adminLogBtn = document.getElementById('adminLogBtn');
+    const editModal = document.getElementById('editModal');
+    const editForm = document.getElementById('editForm');
+    const adminLogModal = document.getElementById('adminLogModal');
+
+    function updateAdminUI() {
+      if (isAdmin) {
+        adminAuthBtn.textContent = '👑 แอดมิน (แก้ไข/ลบได้)';
+        adminAuthBtn.classList.add('is-admin');
+        adminLogBtn.style.display = 'inline-flex';
+      } else {
+        adminAuthBtn.textContent = '🔒 แอดมิน';
+        adminAuthBtn.classList.remove('is-admin');
+        adminLogBtn.style.display = 'none';
+      }
+      currentAlbum ? renderAlbumPhotos() : renderAlbums();
+    }
+
+    function openEditAlbum(albumId) {
+      if (!isAdmin) return;
+      editingAlbum = ALBUMS.find(a => a.id === albumId);
+      if (!editingAlbum) return;
+      document.getElementById('editCatInput').value = editingAlbum.cat;
+      document.getElementById('editTitleInput').value = editingAlbum.title;
+      editModal.classList.add('open');
+    }
+
+    function deleteAlbum(albumId) {
+      if (!isAdmin) return;
+      const idx = ALBUMS.findIndex(a => a.id === albumId);
+      if (idx === -1) return;
+      if (!confirm(`ต้องการลบอัลบั้ม "${ALBUMS[idx].title}" และรูปทั้งหมดภายในหรือไม่?`)) return;
+      ALBUMS.splice(idx, 1);
+      renderAlbums();
+    }
+
+    function deletePhotoInAlbum(photoIdx) {
+      if (!isAdmin || !currentAlbum) return;
+      if (!confirm('ต้องการลบรูปภาพนี้หรือไม่?')) return;
+      currentAlbum.photos.splice(photoIdx, 1);
+      renderAlbumPhotos();
+    }
+
+    document.getElementById('closeEditBtn').onclick = () => editModal.classList.remove('open');
+    editModal.addEventListener('click', e => { if (e.target === editModal) editModal.classList.remove('open'); });
+    editForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isAdmin || !editingAlbum) return;
+      editingAlbum.cat = document.getElementById('editCatInput').value;
+      editingAlbum.title = document.getElementById('editTitleInput').value.trim();
+      editModal.classList.remove('open');
+      renderAlbums();
+    });
+
+    function openAdminLog() {
+      if (!isAdmin) return;
+      const allRows = [];
+      ALBUMS.forEach(a => {
+        a.photos.forEach(p => {
+          allRows.push({ album: a.title, cat: a.cat, title: p.title, author: p.author, email: p.uploadedByEmail, time: p.uploadedAt });
+        });
+      });
+      const body = document.getElementById('adminLogBody');
+      if (!allRows.length) {
+        body.innerHTML = '<div style="padding:24px;text-align:center;color:#b0c0d8;">ยังไม่มีรูปที่อัปโหลดใหม่ครับ</div>';
+      } else {
+        body.innerHTML = `
+          <table style="width:100%;border-collapse:collapse;text-align:left;">
+            <thead>
+              <tr style="border-bottom:1.5px solid rgba(232,207,134,0.45);color:#e8cf86;">
+                <th style="padding:8px 6px;">อัลบั้ม</th>
+                <th style="padding:8px 6px;">คำอธิบาย</th>
+                <th style="padding:8px 6px;">ผู้ลงรูป</th>
+                <th style="padding:8px 6px;">เวลา</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${allRows.map(r => `
+                <tr style="border-bottom:1px solid rgba(232,207,134,0.18);">
+                  <td style="padding:8px 6px;color:#e8cf86;">${escapeHtml(r.album)}</td>
+                  <td style="padding:8px 6px;">${escapeHtml(r.title || '—')}</td>
+                  <td style="padding:8px 6px;">${escapeHtml(r.author || '—')}${r.email ? `<div style="font-size:0.75rem;color:#9cb3d1;">${escapeHtml(r.email)}</div>` : ''}</td>
+                  <td style="padding:8px 6px;font-size:0.78rem;color:#b0c0d8;">${escapeHtml(r.time || '—')}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      }
+      adminLogModal.classList.add('open');
+    }
+
+    adminLogBtn.addEventListener('click', openAdminLog);
+    document.getElementById('closeLogBtn').onclick = () => adminLogModal.classList.remove('open');
+    adminLogModal.addEventListener('click', e => { if (e.target === adminLogModal) adminLogModal.classList.remove('open'); });
+
+    // โหลดรายชื่อจาก Firebase หลังล็อกอินเท่านั้น
     function renderAuthorOptions(filterText = '') {
       const sel = document.getElementById('authorSelect');
       if (!sel) return;
       const q = filterText.trim().toLowerCase();
       const byGroup = { room1: [], room2: [], room3: [], room4: [], commander: [] };
-
-      allRosterEntries.forEach(entry => {
-        if (!q || entry.searchText.includes(q)) {
-          byGroup[entry.group].push(entry);
-        }
-      });
-
-      const groupsHtml = Object.keys(GROUP_LABELS).map(g => {
+      allRosterEntries.forEach(e => { if (!q || e.searchText.includes(q)) byGroup[e.group].push(e); });
+      const html = Object.keys(GROUP_LABELS).map(g => {
         const list = byGroup[g];
         if (!list.length) return '';
-        const opts = list.map(e =>
-          `<option value="${escapeHtml(e.label)}">${escapeHtml(e.display)}</option>`
-        ).join('');
-        return `<optgroup label="${GROUP_LABELS[g]} (${list.length} คน)">${opts}</optgroup>`;
+        return `<optgroup label="${GROUP_LABELS[g]} (${list.length} คน)">${list.map(e => `<option value="${escapeHtml(e.label)}">${escapeHtml(e.display)}</option>`).join('')}</optgroup>`;
       }).join('');
-
-      sel.innerHTML = groupsHtml
-        ? `<option value="">— กรุณาเลือกชื่อผู้ลงรูป —</option>${groupsHtml}`
-        : `<option value="">— ไม่พบรายชื่อที่ค้นหา —</option>`;
+      sel.innerHTML = html ? `<option value="">— กรุณาเลือกชื่อผู้ลงรูป —</option>${html}` : '<option value="">— ไม่พบรายชื่อ —</option>';
     }
 
     function loadRosterFromFirebase() {
-      const sel = document.getElementById('authorSelect');
-      if (!sel || typeof firebase === 'undefined') return;
-      const db = firebase.database();
-      db.ref('allMembersData').once('value').then(snap => {
+      if (typeof firebase === 'undefined') return;
+      firebase.database().ref('allMembersData').once('value').then(snap => {
         const raw = snap.val();
-        if (!raw) {
-          sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ —</option>';
-          return;
-        }
+        if (!raw) return;
         const items = Array.isArray(raw) ? raw : Object.values(raw);
-        const seenKeys = new Set();
+        const seen = new Set();
         const entries = [];
-
         items.forEach(m => {
           if (!m || !m.group || !GROUP_LABELS[m.group] || !m.name) return;
           const cleanName = String(m.name).replace(/\s+/g, ' ').replace(/พ\.จ\.อ\.\s+/g, 'พ.จ.อ.').trim();
           const noStr = thaiDigitsToArabic(m.no).trim();
           const sortNo = parseMemberNo(m.no);
           if (!cleanName || !noStr) return;
-
-          // กรองข้อมูลทดสอบตัวอย่างออก
           if (m.group === 'room3' && (noStr === '01' || noStr === '1') && cleanName.includes('วิชัย กล้าหาญ')) return;
           if (typeof m.photo === 'string' && m.photo.includes('flaticon.com')) return;
-
-          // กันหมายเลขซ้ำในห้องเดียวกัน
-          const dedupKey = `${m.group}:${sortNo}`;
-          if (sortNo !== 999999 && seenKeys.has(dedupKey)) return;
-          seenKeys.add(dedupKey);
-
-          const display = `${noStr} ${cleanName} (${GROUP_LABELS[m.group]})`;
+          const dk = `${m.group}:${sortNo}`;
+          if (sortNo !== 999999 && seen.has(dk)) return;
+          seen.add(dk);
           entries.push({
-            group: m.group,
-            sortNo,
-            display,
+            group: m.group, sortNo,
+            display: `${noStr} ${cleanName} (${GROUP_LABELS[m.group]})`,
             label: `${cleanName} (${GROUP_LABELS[m.group]})`,
             searchText: `${noStr} ${cleanName} ${GROUP_LABELS[m.group]}`.toLowerCase()
           });
         });
-
         entries.sort((a, b) => a.sortNo - b.sortNo);
         allRosterEntries = entries;
         renderAuthorOptions();
-      }).catch(() => {
-        sel.innerHTML = '<option value="">— โหลดรายชื่อไม่สำเร็จ (ตรวจสอบการเชื่อมต่อ) —</option>';
       });
     }
 
-    document.getElementById('authorSearch').addEventListener('input', (e) => {
-      renderAuthorOptions(e.target.value);
-    });
-
-
-    // สิทธิ์แอดมิน (แก้ไข / ลบรูปภาพ)
-    const ADMIN_EMAIL = 'nuynavyseal703@gmail.com';
-    const ADMIN_UID = 'oMYgJDeWl1UJYD8YvpPnp87p4qD2';
-    let editingRealIndex = -1;
-
-    const adminAuthBtn = document.getElementById('adminAuthBtn');
-    const editModal = document.getElementById('editModal');
-    const editForm = document.getElementById('editForm');
-
-    function updateAdminUI() {
-      if (!adminAuthBtn) return;
-      const logBtn = document.getElementById('adminLogBtn');
-      if (isAdmin) {
-        adminAuthBtn.textContent = '👑 แอดมิน (แก้ไข/ลบได้)';
-        adminAuthBtn.classList.add('is-admin');
-        if (logBtn) logBtn.style.display = 'inline-flex';
-      } else {
-        adminAuthBtn.textContent = '🔒 แอดมิน';
-        adminAuthBtn.classList.remove('is-admin');
-        if (logBtn) logBtn.style.display = 'none';
-      }
-      renderGrid();
-    }
+    document.getElementById('authorSearch').addEventListener('input', e => renderAuthorOptions(e.target.value));
 
     if (typeof firebase !== 'undefined') {
-      firebase.auth().onAuthStateChanged((user) => {
-        isAdmin = !!(user && (
-          user.uid === ADMIN_UID ||
-          (user.email && user.email.toLowerCase() === ADMIN_EMAIL)
-        ));
+      firebase.auth().onAuthStateChanged(user => {
+        isAdmin = !!(user && (user.uid === ADMIN_UID || (user.email && user.email.toLowerCase() === ADMIN_EMAIL)));
         updateAdminUI();
-        if (user) {
-          // โหลดรายชื่อจาก Firebase หลังล็อกอินเท่านั้น (เพื่อความเป็นส่วนตัว)
-        } else {
-          const sel = document.getElementById('authorSelect');
-          if (sel && !allRosterEntries.length) {
-            sel.innerHTML = '<option value="">— กรุณาเข้าสู่ระบบหน้าแรกก่อนเพื่อโหลดรายชื่อ —</option>';
-          }
-        }
+        if (user) loadRosterFromFirebase();
       });
-
       adminAuthBtn.addEventListener('click', () => {
         if (isAdmin) {
-          if (confirm('ต้องการออกจากระบบแอดมินหรือไม่?')) {
-            firebase.auth().signOut();
-          }
+          if (confirm('ต้องการออกจากระบบแอดมินหรือไม่?')) firebase.auth().signOut();
           return;
         }
         const provider = new firebase.auth.GoogleAuthProvider();
-        firebase.auth().signInWithPopup(provider).catch((err) => {
-          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-            firebase.auth().signInWithRedirect(provider);
-          } else {
-            firebase.auth().signInWithRedirect(provider).catch(() => {
-              alert('ไม่สามารถเข้าสู่ระบบด้วย Google ได้: ' + (err && err.code ? err.code : 'กรุณาลองเปิดใน Chrome หรือ Safari'));
-            });
-          }
-        });
+        firebase.auth().signInWithPopup(provider).catch(() => firebase.auth().signInWithRedirect(provider));
       });
     }
 
-    function openEditModal(filteredIdx) {
-      if (!isAdmin) return;
-      const target = filteredPhotos[filteredIdx];
-      editingRealIndex = GALLERY_PHOTOS.indexOf(target);
-      if (editingRealIndex === -1) return;
-      document.getElementById('editCatInput').value = target.cat;
-      document.getElementById('editTitleInput').value = target.title;
-      editModal.classList.add('open');
-    }
+    window.openAlbum = openAlbum;
+    window.openEditAlbum = openEditAlbum;
+    window.deleteAlbum = deleteAlbum;
+    window.openLightbox = openLightbox;
+    window.deletePhotoInAlbum = deletePhotoInAlbum;
 
-    function deletePhoto(filteredIdx) {
-      if (!isAdmin) return;
-      const target = filteredPhotos[filteredIdx];
-      const realIdx = GALLERY_PHOTOS.indexOf(target);
-      if (realIdx === -1) return;
-      if (!confirm(`ต้องการลบรูป "${target.title}" ออกจากแกลเลอรีหรือไม่?`)) return;
-      GALLERY_PHOTOS.splice(realIdx, 1);
-      renderGrid();
-    }
-
-    document.getElementById('closeEditBtn').onclick = () => editModal.classList.remove('open');
-    editModal.addEventListener('click', (e) => {
-      if (e.target === editModal) editModal.classList.remove('open');
-    });
-
-    editForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!isAdmin || editingRealIndex === -1) return;
-      GALLERY_PHOTOS[editingRealIndex].cat = document.getElementById('editCatInput').value;
-      GALLERY_PHOTOS[editingRealIndex].title = document.getElementById('editTitleInput').value.trim();
-      editModal.classList.remove('open');
-      renderGrid();
-    });
-
-
-    // ฟังก์ชันเปิดดูรายชื่อผู้ลงรูปหลังบ้าน (เฉพาะแอดมิน)
-    const adminLogModal = document.getElementById('adminLogModal');
-    function openAdminLog() {
-      if (!isAdmin) return;
-      const body = document.getElementById('adminLogBody');
-      if (!body) return;
-      const rows = GALLERY_PHOTOS.map((p, i) => `
-        <tr style="border-bottom:1px solid rgba(232,207,134,0.18);">
-          <td style="padding:8px 6px;">${i + 1}</td>
-          <td style="padding:8px 6px;">${escapeHtml(p.title)}</td>
-          <td style="padding:8px 6px;color:#e8cf86;">${escapeHtml(p.cat)}</td>
-          <td style="padding:8px 6px;">${escapeHtml(p.author || '—')}${p.uploadedByEmail ? `<div style="font-size:0.75rem;color:#9cb3d1;">${escapeHtml(p.uploadedByEmail)}</div>` : ''}</td>
-          <td style="padding:8px 6px;font-size:0.78rem;color:#b0c0d8;">${escapeHtml(p.uploadedAt || 'ภาพเริ่มต้น')}</td>
-        </tr>
-      `).join('');
-      body.innerHTML = `
-        <table style="width:100%;border-collapse:collapse;text-align:left;">
-          <thead>
-            <tr style="border-bottom:1.5px solid rgba(232,207,134,0.45);color:#e8cf86;">
-              <th style="padding:8px 6px;">#</th>
-              <th style="padding:8px 6px;">ชื่อภาพ</th>
-              <th style="padding:8px 6px;">หมวดหมู่</th>
-              <th style="padding:8px 6px;">ผู้ลงรูป</th>
-              <th style="padding:8px 6px;">เวลา</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>`;
-      adminLogModal.classList.add('open');
-    }
-
-    document.getElementById('adminLogBtn')?.addEventListener('click', openAdminLog);
-    document.getElementById('closeLogBtn')?.addEventListener('click', () => adminLogModal.classList.remove('open'));
-    adminLogModal?.addEventListener('click', (e) => {
-      if (e.target === adminLogModal) adminLogModal.classList.remove('open');
-    });
-
-    // ผูกฟังก์ชันเข้า window เพื่อการันตีว่าปุ่ม แก้ไข / ลบ กดได้ทุกเบราว์เซอร์
-    window.openEditModal = openEditModal;
-    window.deletePhoto = deletePhoto;
-
-    loadRosterFromFirebase();
-
-    renderGrid();
-      });
-    });
-
-    // ระบบอัปโหลดรูปภาพจากเครื่อง/มือถือ
-    const uploadModal = document.getElementById('uploadModal');
-    const uploadError = document.getElementById('uploadError');
-    const uploadForm = document.getElementById('uploadForm');
-
-    let uploadTargetRealIndex = -1;
-
-    function handleCardClick(idx) {
-      const target = filteredPhotos[idx];
-      if (!target) return;
-      if (target.src === 'go-banner.jpeg') {
-        uploadTargetRealIndex = GALLERY_PHOTOS.indexOf(target);
-        uploadError.style.display = 'none';
-        uploadForm.reset();
-        document.getElementById('catInput').value = target.cat;
-        document.getElementById('titleInput').value = target.title;
-        if (allRosterEntries.length && typeof renderAuthorOptions === 'function') renderAuthorOptions('');
-        uploadModal.classList.add('open');
-      } else {
-        openLightbox(idx);
-      }
-    }
-    document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
-    uploadModal.addEventListener('click', (e) => {
-      if (e.target === uploadModal) uploadModal.classList.remove('open');
-    });
-
-    uploadForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      uploadError.style.display = 'none';
-      const file = document.getElementById('fileInput').files[0];
-      const cat = document.getElementById('catInput').value;
-      const title = document.getElementById('titleInput').value.trim();
-      const author = document.getElementById('authorSelect').value.trim();
-
-      if (!isSafeUploadFile(file)) {
-        uploadError.textContent = 'ไม่อนุญาตไฟล์นี้! กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)';
-        uploadError.style.display = 'block';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        const nowStr = new Date().toLocaleString('th-TH');
-        const curEmail = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser)
-          ? (firebase.auth().currentUser.email || '')
-          : '';
-        const newEntry = {
-          src: reader.result,
-          cat,
-          title,
-          author,
-          uploadedByEmail: curEmail,
-          uploadedAt: nowStr
-        };
-        if (uploadTargetRealIndex >= 0 && GALLERY_PHOTOS[uploadTargetRealIndex]) {
-          GALLERY_PHOTOS[uploadTargetRealIndex] = newEntry;
-          uploadTargetRealIndex = -1;
-        } else {
-          GALLERY_PHOTOS.unshift(newEntry);
-        }
-        uploadModal.classList.remove('open');
-        renderGrid();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    renderGrid();
+    renderAlbums();
   </script>
 </body>
 </html>
