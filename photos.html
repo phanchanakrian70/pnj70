@@ -622,12 +622,12 @@
 
     // โครงสร้างอัลบั้ม: แต่ละอัลบั้มเก็บ array ของรูปภาพ (photos) ได้ไม่จำกัด
     const ALBUMS = [
-      { id: 'alb1', cat: 'พิธีสำคัญ', title: 'พิธีเปิดหลักสูตรพันจ่านักเรียน พจน.๗๐', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb1', cat: 'พิธีสำคัญ', title: 'ศึกษาดูงานนอกสถานที่ พจน.70', cover: 'go-banner.jpeg', photos: [] },
       { id: 'alb2', cat: 'ซักซ้อมรับประกาศ', title: 'ภาพบรรยากาศการซ้อมรับประกาศ', cover: 'go-banner.jpeg', photos: [] },
-      { id: 'alb3', cat: 'กิจกรรมรุ่น', title: 'กิจกรรมสัมพันธ์รวมกลุ่มงานเลี้ยงและสันทนาการ', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb3', cat: 'กิจกรรมรุ่น', title: 'กิจกรรม งานเลี้ยง - สันทนาการ', cover: 'go-banner.jpeg', photos: [] },
       { id: 'alb4', cat: 'พิธีสำคัญ', title: 'พิธีถวายราชสักการะ เนื่องในโอกาสสำคัญ', cover: 'go-banner.jpeg', photos: [] },
-      { id: 'alb5', cat: 'ซักซ้อมรับประกาศ', title: 'การฝึกซ้อมระเบียบแถวเตรียมรับประกาศ', cover: 'go-banner.jpeg', photos: [] },
-      { id: 'alb6', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ พันจ่านักเรียน รุ่น ๗๐', cover: 'go-banner.jpeg', photos: [] }
+      { id: 'alb5', cat: 'ซักซ้อมรับประกาศ', title: 'กีฬาสีรุ่น พจน.70', cover: 'go-banner.jpeg', photos: [] },
+      { id: 'alb6', cat: 'กิจกรรมรุ่น', title: 'ภาพหมู่ความทรงจำ ภาพรวมรุ่นต่างๆ', cover: 'go-banner.jpeg', photos: [] }
     ];
 
     let activeCategory = 'all';
@@ -1054,6 +1054,12 @@
       if (!isAdmin || !editingAlbum) return;
       editingAlbum.cat = document.getElementById('editCatInput').value;
       editingAlbum.title = document.getElementById('editTitleInput').value.trim();
+      if (typeof firebase !== 'undefined') {
+        firebase.database().ref(`albumMeta/${editingAlbum.id}`).set({
+          cat: editingAlbum.cat,
+          title: editingAlbum.title
+        }).catch(() => {});
+      }
       editModal.classList.remove('open');
       renderAlbums();
     });
