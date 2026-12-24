@@ -1337,7 +1337,8 @@
           `<div class="wall-empty">ไม่สามารถโหลดกระดานข้อความได้ (${escapeHtml(err.code || "permission_denied")})</div>`;
       });
     }
-
+startWallListener();
+auth.onAuthStateChanged(async user => {
     auth.onAuthStateChanged(async user => {
       await loadOrCheckUserProfile(user);
       if (user) {
