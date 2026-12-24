@@ -513,6 +513,7 @@
       <span>คลังภาพกิจกรรม พจน.๗๐</span>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="admin-btn" id="adminLogBtn" style="display:none;">📋 รายชื่อผู้ลงรูป</button>
       <button type="button" class="admin-btn" id="adminAuthBtn">🔒 แอดมิน</button>
       <a class="back-btn" href="index.html?skipPopup=1">← กลับหน้าแรก</a>
     </div>
@@ -570,6 +571,18 @@
     </div>
   </div>
 
+
+
+  <!-- Modal หลังบ้านดูรายชื่อผู้ลงรูป (เฉพาะแอดมิน) -->
+  <div class="modal-overlay" id="adminLogModal">
+    <div class="modal-card" style="max-width:680px;max-height:82vh;overflow:auto;">
+      <div class="modal-header">
+        <h2>📋 รายชื่อผู้ลงรูปภาพ (เฉพาะแอดมิน)</h2>
+        <button class="lb-icon-btn" id="closeLogBtn" title="ปิด">✕</button>
+      </div>
+      <div id="adminLogBody" style="font-size:0.88rem;color:#e6eef8;"></div>
+    </div>
+  </div>
 
   <!-- Modal แก้ไขรูปภาพ (เฉพาะแอดมิน) -->
   <div class="modal-overlay" id="editModal">
@@ -892,12 +905,15 @@
 
     function updateAdminUI() {
       if (!adminAuthBtn) return;
+      const logBtn = document.getElementById('adminLogBtn');
       if (isAdmin) {
         adminAuthBtn.textContent = '👑 แอดมิน (แก้ไข/ลบได้)';
         adminAuthBtn.classList.add('is-admin');
+        if (logBtn) logBtn.style.display = 'inline-flex';
       } else {
         adminAuthBtn.textContent = '🔒 แอดมิน';
         adminAuthBtn.classList.remove('is-admin');
+        if (logBtn) logBtn.style.display = 'none';
       }
       renderGrid();
     }
@@ -973,6 +989,48 @@
       renderGrid();
     });
 
+
+    // ฟังก์ชันเปิดดูรายชื่อผู้ลงรูปหลังบ้าน (เฉพาะแอดมิน)
+    const adminLogModal = document.getElementById('adminLogModal');
+    function openAdminLog() {
+      if (!isAdmin) return;
+      const body = document.getElementById('adminLogBody');
+      if (!body) return;
+      const rows = GALLERY_PHOTOS.map((p, i) => `
+        <tr style="border-bottom:1px solid rgba(232,207,134,0.18);">
+          <td style="padding:8px 6px;">${i + 1}</td>
+          <td style="padding:8px 6px;">${escapeHtml(p.title)}</td>
+          <td style="padding:8px 6px;color:#e8cf86;">${escapeHtml(p.cat)}</td>
+          <td style="padding:8px 6px;">${escapeHtml(p.author || '—')}${p.uploadedByEmail ? `<div style="font-size:0.75rem;color:#9cb3d1;">${escapeHtml(p.uploadedByEmail)}</div>` : ''}</td>
+          <td style="padding:8px 6px;font-size:0.78rem;color:#b0c0d8;">${escapeHtml(p.uploadedAt || 'ภาพเริ่มต้น')}</td>
+        </tr>
+      `).join('');
+      body.innerHTML = `
+        <table style="width:100%;border-collapse:collapse;text-align:left;">
+          <thead>
+            <tr style="border-bottom:1.5px solid rgba(232,207,134,0.45);color:#e8cf86;">
+              <th style="padding:8px 6px;">#</th>
+              <th style="padding:8px 6px;">ชื่อภาพ</th>
+              <th style="padding:8px 6px;">หมวดหมู่</th>
+              <th style="padding:8px 6px;">ผู้ลงรูป</th>
+              <th style="padding:8px 6px;">เวลา</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+      adminLogModal.classList.add('open');
+    }
+
+    document.getElementById('adminLogBtn')?.addEventListener('click', openAdminLog);
+    document.getElementById('closeLogBtn')?.addEventListener('click', () => adminLogModal.classList.remove('open'));
+    adminLogModal?.addEventListener('click', (e) => {
+      if (e.target === adminLogModal) adminLogModal.classList.remove('open');
+    });
+
+    // ผูกฟังก์ชันเข้า window เพื่อการันตีว่าปุ่ม แก้ไข / ลบ กดได้ทุกเบราว์เซอร์
+    window.openEditModal = openEditModal;
+    window.deletePhoto = deletePhoto;
+
     loadRosterFromFirebase();
 
     renderGrid();
@@ -1022,21 +1080,23 @@
 
       const reader = new FileReader();
       reader.onload = () => {
+        const nowStr = new Date().toLocaleString('th-TH');
+        const curEmail = (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser)
+          ? (firebase.auth().currentUser.email || '')
+          : '';
+        const newEntry = {
+          src: reader.result,
+          cat,
+          title,
+          author,
+          uploadedByEmail: curEmail,
+          uploadedAt: nowStr
+        };
         if (uploadTargetRealIndex >= 0 && GALLERY_PHOTOS[uploadTargetRealIndex]) {
-          GALLERY_PHOTOS[uploadTargetRealIndex] = {
-            src: reader.result,
-            cat,
-            title,
-            author
-          };
+          GALLERY_PHOTOS[uploadTargetRealIndex] = newEntry;
           uploadTargetRealIndex = -1;
         } else {
-          GALLERY_PHOTOS.unshift({
-            src: reader.result,
-            cat,
-            title,
-            author
-          });
+          GALLERY_PHOTOS.unshift(newEntry);
         }
         uploadModal.classList.remove('open');
         renderGrid();
