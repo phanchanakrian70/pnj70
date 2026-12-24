@@ -504,8 +504,8 @@
       <form id="uploadForm">
         <div class="form-group">
           <label for="fileInput">เลือกรูปภาพ (เลือกได้หลายรูปพร้อมกัน)</label>
-          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" multiple required />
-          <div class="form-hint">รองรับเฉพาะไฟล์ภาพ (.jpg, .png, .webp, .gif) บล็อกไฟล์ .php และไฟล์อันตรายอัตโนมัติ</div>
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple required />
+          <div class="form-hint">รองรับไฟล์ภาพ (.jpg, .png, .webp, .gif) และวิดีโอ (.mp4, .webm, .mov) บล็อกไฟล์ .php และไฟล์อันตรายอัตโนมัติ</div>
         </div>
         <div class="form-group">
           <label for="titleInput">คำอธิบายภาพ (ไม่บังคับ)</label>
@@ -572,6 +572,7 @@
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="รูปก่อนหน้า">‹</button>
     <div class="lb-img-wrap" id="lbTouchArea">
       <img id="lbImg" src="" alt="" />
+      <video id="lbVideo" controls playsinline style="display:none;max-width:92vw;max-height:74vh;border-radius:10px;border:1px solid rgba(232,207,134,0.35);"></video>
     </div>
     <button class="lb-nav lb-next" id="lbNext" aria-label="รูปถัดไป">›</button>
     <div class="lb-caption">
@@ -642,10 +643,20 @@
 
     function isSafeUploadFile(file) {
       if (!file) return false;
-      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+      const allowedTypes = [
+        'image/jpeg', 'image/png', 'image/webp', 'image/gif',
+        'video/mp4', 'video/webm', 'video/quicktime'
+      ];
       const name = (file.name || '').toLowerCase();
       if (/\.(php\d?|phtml|phar|js|mjs|html?|svg|exe|bat|cmd|sh|py|rb|pl|asp|aspx|jsp)$/i.test(name)) return false;
-      return allowedTypes.includes(file.type) && /\.(jpe?g|png|webp|gif)$/i.test(name);
+      return allowedTypes.includes(file.type) && /\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i.test(name);
+    }
+
+    function isVideoItem(p) {
+      if (!p) return false;
+      if (p.isVideo) return true;
+      const s = String(p.src || '').toLowerCase();
+      return s.startsWith('data:video/') || /\.(mp4|webm|mov)(\?|#|$)/i.test(s);
     }
 
     function escapeHtml(str) {
@@ -721,7 +732,10 @@
       grid.innerHTML = currentAlbum.photos.map((p, idx) => `
         <div class="photo-card" onclick="openLightbox(${idx})">
           <div class="photo-thumb">
-            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title || currentAlbum.title)}" loading="lazy" />
+            ${isVideoItem(p)
+              ? `<video src="${escapeHtml(p.src)}" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000;"></video><span class="count-badge">▶ วิดีโอ</span>`
+              : `<img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.title || currentAlbum.title)}" loading="lazy" />`
+            }
           </div>
           <div class="photo-info">
             <div class="photo-title">${escapeHtml(p.title || currentAlbum.title)}</div>
@@ -743,10 +757,27 @@
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
-    function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+    function closeLightbox() {
+      const v = document.getElementById('lbVideo');
+      if (v) { v.pause(); v.src = ''; }
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
     function updateLightbox() {
       const p = currentAlbum.photos[currentLightboxIndex];
-      document.getElementById('lbImg').src = p.src;
+      const imgEl = document.getElementById('lbImg');
+      const vidEl = document.getElementById('lbVideo');
+      if (isVideoItem(p)) {
+        imgEl.style.display = 'none';
+        vidEl.style.display = 'block';
+        vidEl.src = p.src;
+      } else {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        vidEl.src = '';
+        imgEl.style.display = 'block';
+        imgEl.src = p.src;
+      }
       document.getElementById('lbTitle').textContent = p.title || currentAlbum.title;
       document.getElementById('lbCounter').textContent = `${currentLightboxIndex + 1} / ${currentAlbum.photos.length}`;
       document.getElementById('lbDownload').href = p.src;
@@ -817,7 +848,7 @@
       if (!files.length) return;
       for (const f of files) {
         if (!isSafeUploadFile(f)) {
-          uploadError.textContent = `ไม่อนุญาตไฟล์ "${f.name}" กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif)`;
+          uploadError.textContent = `ไม่อนุญาตไฟล์ "${f.name}" กรุณาเลือกเฉพาะไฟล์รูปภาพ (.jpg, .png, .webp, .gif) หรือวิดีโอ (.mp4, .webm, .mov)`;
           uploadError.style.display = 'block';
           return;
         }
@@ -832,6 +863,7 @@
         reader.onload = () => {
           currentAlbum.photos.push({
             src: reader.result,
+            isVideo: file.type.startsWith('video/'),
             title: title || currentAlbum.title,
             author,
             uploadedByEmail: curEmail,
