@@ -708,14 +708,28 @@
     }
 
     // โหลดรูปทั้งหมดจาก Firebase Realtime Database แบบเรียลไทม์ (รีเฟรชไม่หาย)
+    const RTDB_REST_BASE = 'https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+    function applyAlbumNode(a, node) {
+      a.photos = node ? Object.keys(node).map(key => ({ fbKey: key, ...node[key] })) : [];
+      if (currentAlbum && currentAlbum.id === a.id) renderAlbumPhotos();
+      else if (!currentAlbum) renderAlbums();
+    }
+
     function startAlbumSync() {
+      // โหลดแบบ REST fetch แยกทีละอัลบั้มก่อนเพื่อให้เด้งขึ้นไวที่สุดในทุกเบราว์เซอร์ (Edge / Chrome / Safari)
+      ALBUMS.forEach(a => {
+        fetch(`${RTDB_REST_BASE}/albumPhotos/${a.id}.json`)
+          .then(r => r.ok ? r.json() : null)
+          .then(node => { if (node) applyAlbumNode(a, node); })
+          .catch(() => {});
+      });
+
+      // และฟังอัปเดตสดผ่าน Firebase SDK ด้วย
       if (typeof firebase === 'undefined') return;
       ALBUMS.forEach(a => {
         firebase.database().ref(`albumPhotos/${a.id}`).on('value', snap => {
-          const node = snap.val();
-          a.photos = node ? Object.keys(node).map(key => ({ fbKey: key, ...node[key] })) : [];
-          if (currentAlbum && currentAlbum.id === a.id) renderAlbumPhotos();
-          else if (!currentAlbum) renderAlbums();
+          applyAlbumNode(a, snap.val());
         }, err => {
           console.warn(`albumPhotos/${a.id} read error:`, err && err.message);
         });
