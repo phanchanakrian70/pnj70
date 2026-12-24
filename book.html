@@ -610,6 +610,29 @@ a.photo-link-frame:hover {
     .mobile-pager { display: contents; }
 }
 
+/* เฉพาะหน้าจอ iPad / แท็บเล็ต (821px - 1180px) ไม่กระทบจอคอมหรือมือถือ */
+@media (min-width: 821px) and (max-width: 1180px) {
+    .search-input-group {
+        margin: 0 auto 18px !important;
+        max-width: 470px;
+    }
+    .yearbook-wrap {
+        padding: 0 66px !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+    }
+    #prevBtn {
+        left: -62px !important;
+    }
+    #nextBtn {
+        right: -62px !important;
+    }
+    .card-stage {
+        position: relative;
+    }
+}
+
+
 
 /* =====================================================================
    โฉมเกียรติยศเฉพาะสำหรับ ผู้บังคับบัญชา (commander) — ตรงตามแบบที่ 1 เป๊ะ
