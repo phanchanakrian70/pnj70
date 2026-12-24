@@ -511,12 +511,20 @@
           <label for="titleInput">คำอธิบายภาพ (ไม่บังคับ)</label>
           <input type="text" id="titleInput" placeholder="เช่น บรรยากาศช่วงเช้า" maxlength="80" />
         </div>
-        <div class="form-group">
-          <label for="authorSearch">ชื่อผู้ลงรูป (บันทึกหลังบ้านเฉพาะแอดมินเห็น)</label>
-          <input type="text" id="authorSearch" placeholder="🔍 พิมพ์เลขประจำตัว หรือ ชื่อ เพื่อกรองรายชื่อ..." style="margin-bottom:8px;" />
-          <select id="authorSelect" required>
-            <option value="">— กรุณาเข้าสู่ระบบหน้าแรกก่อนเพื่อโหลดรายชื่อ —</option>
-          </select>
+        <div class="form-group" id="uploadAuthBox">
+          <label>ยืนยันตัวตนผู้ลงรูป (ผูกบัญชี Google กันการสวมสิทธิ์)</label>
+          <div id="uploadNeedLogin" style="padding:12px;border-radius:10px;border:1px solid rgba(232,207,134,0.35);background:rgba(4,16,36,0.75);text-align:center;">
+            <div style="font-size:0.84rem;color:#cbd5e1;margin-bottom:10px;">กรุณาเข้าสู่ระบบด้วยบัญชี Google เพื่อยืนยันตัวตนก่อนลงรูป</div>
+            <button type="button" id="uploadGoogleLoginBtn" style="padding:9px 18px;border-radius:999px;border:none;background:#fff;color:#0f172a;font-family:'Noto Sans Thai',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;">เข้าสู่ระบบด้วย Google</button>
+          </div>
+          <div id="uploadVerifiedBadge" style="display:none;padding:10px 12px;border-radius:10px;border:1px solid rgba(74,222,128,0.45);background:rgba(20,83,45,0.28);color:#bbf7d0;font-size:0.88rem;"></div>
+          <div id="uploadClaimWrap" style="display:none;">
+            <div style="font-size:0.8rem;color:#f5d76e;margin-bottom:6px;">ครั้งแรกกรุณาเลือกหมายเลข/ชื่อของคุณเพื่อผูกกับบัญชี Google นี้ (ครั้งเดียวใช้ได้ทั้งเว็บ)</div>
+            <input type="text" id="authorSearch" placeholder="🔍 พิมพ์เลขประจำตัว หรือ ชื่อ เพื่อกรองรายชื่อ..." style="margin-bottom:8px;" />
+            <select id="authorSelect">
+              <option value="">— กำลังโหลดรายชื่อรุ่น พจน.๗๐... —</option>
+            </select>
+          </div>
         </div>
         <div class="form-error" id="uploadError"></div>
         <button type="submit" class="submit-btn">เพิ่มรูปเข้าอัลบั้มนี้</button>
@@ -629,6 +637,7 @@
     let editingAlbum = null;
     let isAdmin = false;
     let allRosterEntries = [];
+    let currentUserProfile = null;
 
     function isSafeImageSrc(src) {
       if (typeof src !== 'string') return false;
@@ -879,7 +888,7 @@
       if (!currentAlbum) return;
       uploadError.style.display = 'none';
       uploadForm.reset();
-      if (allRosterEntries.length) renderAuthorOptions('');
+      refreshUploadAuthUI();
       uploadModal.classList.add('open');
     };
     document.getElementById('closeUploadBtn').onclick = () => uploadModal.classList.remove('open');
@@ -891,7 +900,39 @@
       uploadError.style.display = 'none';
       const files = Array.from(document.getElementById('fileInput').files || []);
       const title = document.getElementById('titleInput').value.trim();
-      const author = document.getElementById('authorSelect').value.trim();
+      const curUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+      if (!curUser) {
+        uploadError.textContent = 'กรุณาเข้าสู่ระบบด้วยบัญชี Google ก่อนเพิ่มรูปภาพครับ';
+        uploadError.style.display = 'block';
+        return;
+      }
+      let author = '';
+      if (currentUserProfile && currentUserProfile.name) {
+        author = `${currentUserProfile.no ? currentUserProfile.no + ' ' : ''}${currentUserProfile.name}`;
+      } else {
+        const picked = document.getElementById('authorSelect').value.trim();
+        if (!picked) {
+          uploadError.textContent = 'กรุณาเลือกหมายเลขและชื่อของคุณเพื่อผูกกับบัญชี Google นี้ก่อนครับ';
+          uploadError.style.display = 'block';
+          return;
+        }
+        author = picked;
+        const found = allRosterEntries.find(x => x.label === picked);
+        const profileObj = {
+          uid: curUser.uid,
+          email: curUser.email || '',
+          name: found ? found.label : picked,
+          no: found ? String(found.sortNo) : '',
+          group: found ? found.group : '',
+          verified: true,
+          updatedAt: Date.now()
+        };
+        currentUserProfile = profileObj;
+        firebase.database().ref(`users/${curUser.uid}`).set(profileObj).catch(() => {});
+        if (found && found.sortNo !== 999999) {
+          firebase.database().ref(`claimedNumbers/${found.sortNo}`).set(curUser.uid).catch(() => {});
+        }
+      }
 
       if (!files.length) return;
       for (const f of files) {
@@ -1052,6 +1093,51 @@
     document.getElementById('closeLogBtn').onclick = () => adminLogModal.classList.remove('open');
     adminLogModal.addEventListener('click', e => { if (e.target === adminLogModal) adminLogModal.classList.remove('open'); });
 
+
+    // อัปเดตกล่องยืนยันตัวตนในหน้าต่างอัปโหลด (ผูก users/{uid} ตัวเดียวกับ about.html)
+    function refreshUploadAuthUI() {
+      const needLogin = document.getElementById('uploadNeedLogin');
+      const badge = document.getElementById('uploadVerifiedBadge');
+      const claimWrap = document.getElementById('uploadClaimWrap');
+      const user = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+
+      if (!needLogin || !badge || !claimWrap) return;
+      if (!user) {
+        needLogin.style.display = 'block';
+        badge.style.display = 'none';
+        claimWrap.style.display = 'none';
+      } else if (currentUserProfile && currentUserProfile.name) {
+        needLogin.style.display = 'none';
+        claimWrap.style.display = 'none';
+        badge.style.display = 'block';
+        badge.textContent = `✅ ยืนยันแล้ว: ${currentUserProfile.no ? currentUserProfile.no + ' ' : ''}${currentUserProfile.name}`;
+      } else {
+        needLogin.style.display = 'none';
+        badge.style.display = 'none';
+        claimWrap.style.display = 'block';
+        if (!allRosterEntries.length) loadRosterFromFirebase();
+        else renderAuthorOptions(document.getElementById('authorSearch').value || '');
+      }
+    }
+
+    function loadCurrentUserProfile(user) {
+      currentUserProfile = null;
+      if (!user || typeof firebase === 'undefined') { refreshUploadAuthUI(); return; }
+      firebase.database().ref(`users/${user.uid}`).once('value').then(snap => {
+        const val = snap.val();
+        if (val && val.name) {
+          currentUserProfile = val;
+        }
+        refreshUploadAuthUI();
+      }).catch(() => refreshUploadAuthUI());
+    }
+
+    document.getElementById('uploadGoogleLoginBtn')?.addEventListener('click', () => {
+      if (typeof firebase === 'undefined') return;
+      const provider = new firebase.auth.GoogleAuthProvider();
+      firebase.auth().signInWithPopup(provider).catch(() => firebase.auth().signInWithRedirect(provider));
+    });
+
     // โหลดรายชื่อจาก Firebase หลังล็อกอินเท่านั้น
     function renderAuthorOptions(filterText = '') {
       const sel = document.getElementById('authorSelect');
@@ -1105,6 +1191,7 @@
       firebase.auth().onAuthStateChanged(user => {
         isAdmin = !!(user && (user.uid === ADMIN_UID || (user.email && user.email.toLowerCase() === ADMIN_EMAIL)));
         updateAdminUI();
+        loadCurrentUserProfile(user);
         if (user) loadRosterFromFirebase();
       });
       adminAuthBtn.addEventListener('click', () => {
