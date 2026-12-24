@@ -1416,7 +1416,13 @@ function createLeftPageHTML(member) {
         const fallbackPhone = member.phone || (phoneMatch ? phoneMatch[1].trim() : '');
         if (fallbackPhone) phoneList = [fallbackPhone];
     }
-    const phoneText = phoneList.length ? phoneList.join(' / ') : '';
+    const phoneText = phoneList.length
+        ? phoneList.map(p => {
+            const cleanNum = toArabicDigits(p).replace(/[^0-9+]/g, '');
+            if (!cleanNum) return p;
+            return `<a href="tel:${cleanNum}" style="color:#ffe169; text-decoration:none; border-bottom:1px dashed rgba(255,225,105,0.6); font-weight:600; white-space:nowrap;" title="แตะเพื่อโทรออก ${cleanNum}">📞 ${p}</a>`;
+        }).join(' <span style="color:rgba(255,255,255,0.5);">/</span> ')
+        : '';
     const positionText = member.unit || rawQ1.replace(/\s*\|\s*(โทร\.?\s*)?.*/, '').trim();
     const batchText = member.batch ? toArabicDigits(member.batch) : (member.gen || '');
 
