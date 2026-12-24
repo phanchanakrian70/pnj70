@@ -778,7 +778,6 @@
       document.getElementById('albumView').classList.remove('open');
       document.getElementById('albumsHomeView').style.display = 'block';
       renderAlbums();
-    startAlbumSync();
     }
 
     function renderAlbumPhotos() {
@@ -1217,6 +1216,7 @@
     window.deletePhotoInAlbum = deletePhotoInAlbum;
 
     renderAlbums();
+    startAlbumSync();
   </script>
 </body>
 </html>
