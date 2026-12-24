@@ -1273,11 +1273,39 @@ firebase.auth().onAuthStateChanged(async (user) => {
     document.body.style.display = isLegacyGroup ? "flex" : "block";
 
     try {
-        const snapshot = await firebase.database().ref('/allMembersData').once('value');
+        const [snapshot, excelRes] = await Promise.all([
+            firebase.database().ref('/allMembersData').once('value'),
+            fetch('students_all_rooms.json', { cache: 'no-store' }).catch(() => null)
+        ]);
         const rawData = snapshot.val();
         allMembersData = Array.isArray(rawData)
             ? rawData.filter(Boolean)
             : (rawData ? Object.values(rawData).filter(Boolean) : []);
+
+        if (excelRes && excelRes.ok) {
+            const excelList = await excelRes.json();
+            const excelByNo = {};
+            excelList.forEach(item => {
+                if (item && item.no) excelByNo[toArabicDigits(item.no)] = item;
+            });
+            allMembersData = allMembersData.map(m => {
+                if (!m || !['room1', 'room2', 'room3', 'room4'].includes(m.group)) return m;
+                const key = toArabicDigits(m.no);
+                const ex = excelByNo[key];
+                if (!ex) return m;
+                return Object.assign({}, m, {
+                    name: ex.fullName || m.name || '',
+                    nickname: ex.nickname || m.nickname || '',
+                    origin: ex.origin || m.origin || '',
+                    batch: ex.batch || m.batch || '',
+                    branch: ex.branch || m.branch || '',
+                    unit: ex.position || m.unit || '',
+                    phones: Array.isArray(ex.phones) ? ex.phones : [],
+                    phone: (ex.phones && ex.phones.length) ? ex.phones.join(' , ') : (m.phone || ''),
+                    quote2: ex.message || m.quote2 || ''
+                });
+            });
+        }
 
         const getSortKey = (noVal) => {
             const s = toArabicDigits(noVal).replace(/\D/g, '');
@@ -1383,19 +1411,25 @@ function createLeftPageHTML(member) {
     `;
     const rawQ1 = member.quote1 || '';
     const phoneMatch = rawQ1.match(/โทร\.?\s*([0-9\-\s]+)/);
-    const phoneText = member.phone || (phoneMatch ? phoneMatch[1].trim() : '');
+    let phoneList = Array.isArray(member.phones) ? member.phones.filter(Boolean) : [];
+    if (!phoneList.length) {
+        const fallbackPhone = member.phone || (phoneMatch ? phoneMatch[1].trim() : '');
+        if (fallbackPhone) phoneList = [fallbackPhone];
+    }
+    const phoneText = phoneList.length ? phoneList.join(' / ') : '';
     const positionText = member.unit || rawQ1.replace(/\s*\|\s*(โทร\.?\s*)?.*/, '').trim();
+    const batchText = member.batch ? toArabicDigits(member.batch) : (member.gen || '');
 
     return `
         <div class="form-list">
             ${formRow('ยศ - ชื่อ - สกุล:', member.name)}
             ${formRow('ชื่อเล่น:', member.nickname)}
-            ${formRow('กำเนิด:', '')}
-            ${formRow('รุ่น:', member.batch ? toArabicDigits(member.batch) : (member.gen || ''))}
-            ${formRow('เทียบ นรจ. รุ่นที่:', member.equivBatch || member.compareBatch || '')}
+            ${formRow('กำเนิด:', member.origin || '')}
+            ${formRow('รุ่น:', batchText)}
+            ${formRow('พรรค - เหล่า:', member.branch || '')}
             ${formRow('ตำแหน่ง:', positionText)}
             ${formRow('หมายเลขโทรศัพท์:', phoneText)}
-            ${formRow('ข้อความถึงเพื่อน พจน.๗๐', member.quote2 ? `“ ${member.quote2} ”` : '', true)}
+            ${formRow('มีอะไรจะฝากถึงเพื่อนไหม:', member.quote2 ? `“ ${member.quote2} ”` : '', true)}
         </div>
     `;
 }
