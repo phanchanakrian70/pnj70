@@ -1320,7 +1320,7 @@
         }
 
         failedAttempts += 1;
-        if (failedAttempts >= 2) {
+        if (failedAttempts >= 15) {
           startLockCooldown(60);
           return false;
         }
